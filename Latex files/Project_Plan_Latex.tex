@@ -1,0 +1,384 @@
+
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[backend=bibtex]{biblatex}
+\usepackage{url}
+\addbibresource{references.bib}
+
+\begin{document}
+\begin{titlepage}
+\title{Project Plan: Building a Game}
+\author{Daljit Singh Dhillon}
+
+\centering
+    \vspace*{5cm}  % Adjust vertical spacing as needed
+
+    {\Huge \textbf{Cat-tack}} \\[0.5cm]  % Project Name in large bold text
+
+    {\LARGE \textbf{Project Plan}} \\[1cm]  % Subtitle in large text
+
+    {\large Daljit Singh Dhillon} \\[0.5cm]  % Your name
+
+    \textbf{CS3821 – Full Unit Project} \\[1cm]  % Course name
+	
+    \rule{\textwidth}{0.4mm}  % Horizontal line splitting the page
+
+    \vspace{1cm}  % Add some space after the line
+    
+    \textbf{Supervised By:} \\ 
+    \textbf{Dr Angeliki Koutsoukou Argyraki} \\[1cm]  % Supervisor's name
+
+    \textbf{Department of Computer Science} \\[0.5cm]  
+    \textbf{Royal Holloway, University of London} \\[2cm]  % University info
+    
+    \vfill
+\end{titlepage}
+
+\newpage
+
+\section{1. 	Abstract}
+Objective:
+The main objective of this project is to develop and deploy a playable horror game where the player must navigate through various rooms to collect keys while being pursued by an AI-controlled entity. The game will feature an immersive environment with mechanics for player movement, AI pathfinding, and player-object interactions.
+
+\subsection{Breakdown of the game concept:}
+	\begin{itemize}
+		\item The player navigates a map consisting of interconnected rooms to search for keys hidden in chests.
+		\item The player is pursued by an entity that initially moves randomly but follows the player once alerted (through sound or sight).
+		\item Chests may be boobytrapped, alerting the entity, requiring the player to hide to survive.
+		\item If the player is caught by the entity, the game ends.
+	\end{itemize}
+
+I want to ensure the development of the game lives up to standards and practices followed by industry professionals; I will be adhering to design philosophies (such as Flyweight, Observer, State, and Event Queue) in programming when making use of Unity \cite{unityDP}. Blender will be an additional tool to fine tune graphical assets and seamlessly implement them into Unity. \cite{Blender} The art of game design: A book on lenses (Jesse Schelle) teaches to think about design through lenses such as emotional impact and player experience; I can use these lenses to ensure that the game creates fear, tension, and suspense through effective pacing, sound, and visual elements. \cite{schelle}
+	
+\subsection{Individual project goals}
+	\begin{itemize}
+	\item Understand Game Development Ecosystem:
+		\begin{itemize}
+		\item The aim is to explore and gain hands-on experience in the game development ecosystem, specifically focusing on tools like Unity3D (for game design) and Blender (for 3D modelling and animations).
+		\end{itemize}
+	
+	\item Research Existing Games and Platforms:
+		\begin{itemize}
+		\item Analyse existing horror games, notably Outlast (a horror game containing concepts deeply relevant to my project), to understand mechanics, atmosphere, and AI behaviour.
+		\item Investigate the underlying technology platforms used in similar games to understand how these concepts are implemented.
+		\end{itemize}
+	
+	\item Game Design and Mechanics:
+		\begin{itemize}
+		\item Develop key mechanics such as player movement, AI pathfinding, key collection, and entity behaviour.
+		\item Explore sound design, entity alert systems, and hiding mechanisms.
+		\item Familiarize with design patterns such as Flyweight, Observer, State, and Event Queue.
+		\end{itemize}
+	
+	\item Tools and Technologies:
+		\begin{itemize}
+		\item Dive deep into Unity3D for game development, including asset management, physics engines, and animation systems.
+		\item Use Blender for creating 3D assets and animations, such as player models, entity models, and environment props.
+		\item Consider using additional frameworks and APIs (if necessary for progression).
+		\end{itemize}
+	
+	\item Game Optimization and Deployment:
+		\begin{itemize}
+		\item Learn about optimizing game performance, especially for AI pathfinding, rendering, and interactions.
+		\item Deploy the game to various platforms (PC by default, and ideally to mobile phones as well).
+		\end{itemize}
+	\end{itemize}
+
+
+\subsection{Inspirations from existing games \& documents from relevant authors:}
+	\begin{itemize}
+
+	\item  'Outlast' by developer Red Barrels inc. inspired how the player character interacts/moves in my project. The player will be unable to fight back against the pursuing entity and will need to rely on running/hiding in order to survive. In outlast, the player would need to solve puzzles in order to progress through the game, much like in my project where the player will need to collect keys in order to progress through the door. \cite{outlast}
+
+	\item The left4dead developers discuss the gameplay loop needing to allow for moments of calmness in order to prevent the experience from becoming stale. Hiding in my program allows for tension to be built up as the pursuing entity gets closer, whilst being spotted will be where the tension peaks and the player will need to run/hide in order to survive. Once the player successfully gets so a safe spot is where the tension resets and gives a moment of respite in order to prevent the experience from being one-note. \cite{left4dead}
+
+	\item Sound design will be crucial for my project as the pursuing entity will often be out of the players field of view, thus I will need a good/clear way to communicate where the entity is in relation to the player. I need to convey when the entity is near the player, when the entity is actively chasing the player, when the player performs an action that alerts the entity to the player’s location etc. I need to make clear use of sound in my program to evoke emotions of fear from the user. \cite{soundDesign}
+	\end{itemize}
+
+\subsection{Proof of concept programs (limited in approach; demonstrates that the concept can be achieved):}
+	\begin{itemize}
+	\item Movable player character
+
+		\begin{itemize}
+		\item A basic movable character that can run and sprint. Will be influenced through the tutorial on making a movable character shared on a Unity discussion board \cite{unityCC}
+		\item This script provides a first-person character controller (FPCC) for Unity, supporting movement, jumping, crouching, running, and sliding. It includes smooth mouse look, ground and ceiling checks for collision, and adjustable movement speeds for walking, crouching, and sliding. The script interacts with rigidbodies, allowing for object manipulation, and includes debug tools like gizmos for visualizing checks in the editor. It's influenced by community tutorials, including Brackeys' FPS controller, and features a built-in Unity Editor menu function for easy setup of a basic FPCC object during development. \cite{unityCC}
+		\end{itemize}
+
+	\item Entity that follows behind the player
+		\begin{itemize}
+		\item Make use of a simple waypoint system for the AI entity to move towards. Flags will be set to determine which waypoint is active and where the entity should be moving to. \cite{unityWaypoint}
+		\end{itemize}
+
+	\item Keys to open a door
+		\begin{itemize}
+		\item Develop a factory design pattern for collectible objects in the game. \cite{unityFP}
+		\item Use the observer pattern to influence the state of the door (switches from ‘closed’ to ‘open’ when sufficient keys are obtained). \cite{unityOP} \cite{unitySP}
+		\end{itemize}
+
+	\item Entity reacts to sound
+		\begin{itemize}
+		\item Build upon the observer pattern; when the boobytrapped key is collected, the AI entity should start seeking out the player. \cite{unityOP}
+		\end{itemize}
+	\end{itemize}
+
+
+\subsection{Additional assets needed for the full game}
+	\begin{itemize}
+	\item Models for the player character, AI entity, and keys
+		\begin{itemize}
+		\item Will be making use of blender to develop the assets for aforementioned entities \cite{Blender}
+		\item Can make use of the royalty free assets found from the unity marketplace. \cite{unityAssets}
+		\item Can adapt the assets from the unity marketplace in blender. \cite{Blender}
+		\end{itemize}
+
+	\item Graphical assets for the map
+		\begin{itemize}
+		\item Will be making use of royalty free assets found from the unity marketplace. \cite{unityAssets}
+		\item Will be adapting the royalty free assets from the unity marketplace to better suit my desires via blender. \cite{Blender}
+		\end{itemize}
+
+	\item User interface assets for the title screen, menus, ending screen
+		\begin{itemize}
+		\item Will be making user interface through the unity UI toolkit. \cite{UI}
+		\item Can make use of royalty free assets from the unity marketplace. \cite{unityAssets}
+		\end{itemize}
+	\end{itemize}
+
+
+\subsection{Design philosophy for the entities within the full program:}
+	\begin{itemize}	
+
+	\item Using the factory pattern to build the skeleton collectibles in the game (keys thus far; could potentially grow into more items to collect) [2]
+
+	\item Using the observer pattern to allow the entities to interact with one another \cite{gamePatterns}:
+		\begin{itemize}
+		\item The door entity observes the number of keys collected and opens when all 3 are obtained.
+		\item The AI entity observes when a boobytrapped key is obtained and is alerted to the players position.
+		\item The AI entity observes when it is in the same room as the player, and triggers the game over section if in the ‘alert’ state.
+		\end{itemize}
+
+	\item Using the state pattern to allow the player and AI entity to enter specific statuses that affect the flow of the game \cite{gamePatterns}:
+
+The player can shift between the ‘hidden’, ‘roaming’, and ‘exposed’ states:
+	\begin{itemize}
+	\item Hidden is activated when hiding in locations provided throughout the game
+	\item Roaming will be the default status for the player when neither ‘exposed’ or ‘hidden’
+	\item Exposed is activated when the player collects a boobytrapped key and the player is not hiding (this status wears off after 30 seconds)
+	\end{itemize}
+
+The AI entity can shift between ‘roaming’ and ‘alerted’ states:
+	\begin{itemize}
+	\item Roaming will be the default status for the AI entity
+	\item Alerted is activated when the player collects a boobytrapped key (this status wears off after 30 seconds)
+	\end{itemize}
+
+	\end{itemize}
+
+
+\subsection{Deliverables:}
+	\begin{itemize}
+
+	\item Final Game:
+A complete horror game where the player collects keys while avoiding a pursuing entity, featuring mechanics such as AI, movement, hiding, and interaction with environment objects.
+
+	\item Reports:
+Both interim, and final (talking about design patterns in game development).
+
+	\item Code Repository:
+A complete repository of the game's code, along with detailed instructions for running and deploying the game.
+
+	\item 3D Assets and Animations:
+Assets created using Blender for the game, including the environment, player, and entity models.
+
+	\item Day book:
+Outlining tasks performed per day in regards to the project.
+
+	\item Diary.md file at root of repo:
+Detailing progress achieved; 1-2 logs per week
+
+	\item Project plan (this document)
+	\end{itemize}
+
+
+\subsection{Notable theory anticipated for interim report:}
+	\begin{itemize}
+
+	\item Design patterns in game development
+
+	\item AI pathfinding (limitations/workarounds)
+
+	\item Horror through game design
+	\end{itemize}
+
+
+
+
+\newpage
+\section{2. 	Timeline }
+\subsection{Term 1:}
+	\begin{itemize}
+
+	\item Week 1: Research into Unity3D/Blender \& study design patterns relevant for game development. Add this research to the bibliography
+
+Unity/blender will be crucial to developing my project thus I need to understand how they work/interact with each other to ensure a smooth development. Likewise for design patterns such as flyweight, observer, state etc. to ensure the integrity of my code base is not bloated with unnecessary code.
+
+	\item Week 2: Research existing games and thereby develop proof of concept programs. Add this research to the bibliography
+
+Researching developer logs/papers will allow me to understand their ideology when developing their games and allow me to implement those concepts to my own project. Implementing these into my proof of concept programs will let me determine which ideology/development techniques are most relevant and feasible for my project.
+
+Proof of concept programs tackled:
+	\begin{itemize}
+	\item Movable player character
+	\item Keys to open a door
+	\end{itemize}
+
+	\item Week 3: Finalise proof of concept programs \& report on notable theory and design patterns in game development
+
+Allotting 2 weeks to do the proof of concepts gives me time to figure out the best route to developing the full game/prevents rushing in to the full program and making beginner mistakes. This also gives me time to start my report and discuss my findings.
+
+Proof of concept programs tackled:
+	\begin{itemize}
+	\item Entity follows player
+	\item Entity reacts to sound
+	\end{itemize}
+
+	\item Week 4: Develop the player entity, keys/door, \& outline of map – continue report on theory/design patterns in game development
+
+The AI entity will rely on the player/collectibles working as intended, thus makes the most sense to start development on those first. I anticipate making use of the factory design pattern for the base of all of my entities and can thus discuss my use of them.
+
+	\item Week 5-6: Finalise player entity, keys/door \& implement AI entity – continue report on theory/design patterns
+
+The AI entity in the full game will behave differently from the proof of concept. It will only follow the player if it detects them or if an alerting sound is triggered by the player when the AI entity is in vicinity.
+
+	\item Week 7: Finalise AI entity – continue report on theory/design patterns
+
+The AI entity will need to follow the player via a “path” that does not break the rules of the game i.e. they should not go through walls to get behind the player and must find a correct path through rooms to get to the player.
+
+	\item Week 8: Refactoring codebase – continue reports on theory/design patterns
+
+The game should be in a playable state which gives me time to remove clutter from the codebase and give me time to improve reports.
+
+	\item Week 9: Fine tune/add potential additional mechanics – optimise reports done so far
+
+	\item Week 10-12: Finalise interim report and presentation.
+	\end{itemize}
+
+\subsection{Term 2:}
+	\begin{itemize}
+
+	\item Week 1 – 4: Refine game mechanics and optimize performance.
+
+Have time to make sure the AI entity works as intended (a backup period where I can fully implement the AI if unable to do so during term 1).
+
+Refine player movement, key/door system.
+
+	\item Week 5 – 6: Finalize game design, test, and deploy the game.
+
+Refine the user interface for the program.
+
+Refine/optimise/implement graphical/sound based assets in the game.
+
+	\item Week 7-12: Evaluate final project results \& reflect findings in reports.
+	\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Risks and mitigation}
+	\subsection{Hardware Failure}
+		\begin{itemize}
+		\item Risk: My development machine could fail, leading to potential data loss or downtime.
+		\item Mitigation: I will regularly back up my project to cloud storage or an external hard drive. Additionally, I’ll use version control (e.g., Git) to ensure my work is saved incrementally and can be recovered easily if needed.
+		\end{itemize}
+
+	\subsection{Bloat Code in the Program}
+		\begin{itemize}
+		\item Risk: Writing overly complex or inefficient code could slow down development, make debugging difficult, and negatively affect game performance.
+		\item Mitigation: I'll ensure to refactor my code regularly for efficiency and clarity. By following clean coding practices and applying design patterns where appropriate, I can keep the codebase organized and easy to maintain.
+		\end{itemize}
+
+	\subsection{Scope Creep}
+		\begin{itemize}
+		\item Risk: Expanding the project by adding too many features outside the original plan could cause me to miss deadlines and overextend the development process.
+		\item Mitigation: I’ll define a clear project scope at the beginning and stick to it. Breaking the game into smaller milestones and focusing on core features first will help me prioritize, avoiding unnecessary additions unless I have extra time.
+		\end{itemize}
+
+	\subsection{Performance Issues}
+		\begin{itemize}
+		\item Risk: The game may suffer from performance problems, such as lag, low frame rates, or slow AI, especially on lower-end hardware.
+		\item Mitigation: I’ll regularly use Unity’s profiler to monitor performance and identify any bottlenecks. Optimizing assets, reducing polygon counts, and ensuring that my scripts are efficient will be crucial. I’ll also test the game on different hardware configurations to ensure it performs well across devices.
+		\end{itemize}
+
+	\subsection{Learning Curve with Tools}
+		\begin{itemize}
+		\item Risk: My lack of familiarity with tools like Unity3D, Blender, or key design patterns could slow down development.
+		\item Mitigation: I plan to dedicate time early in the project to learn these tools through tutorials and smaller practice tasks. I’ll also make use of online communities and resources whenever I run into challenges.
+		\end{itemize}
+
+	\subsection{Inadequate Testing}
+		\begin{itemize}
+		\item Risk: If I don’t test the game thoroughly, bugs and issues might go unnoticed, which could affect the overall gameplay experience and quality.
+		\item Mitigation: From the very start, I’ll follow Test-Driven Development (TDD). Writing tests before the actual code will help me catch bugs early and maintain high code quality throughout the development process.
+		\end{itemize}
+
+	\subsection{Physics Engine and Collision Bugs}
+		\begin{itemize}
+		\item Risk: Unity's physics engine may cause unexpected collisions, such as the player getting stuck in the environment or objects clipping through walls. This can break immersion and gameplay. 
+		\item Mitigation: I’ll rigorously test collisions using Unity’s physics debugger and adjust colliders, rigidbodies, and layers to avoid conflicts. Adding collision checks or failsafe behaviors in the script can also help prevent characters from becoming stuck.
+		\end{itemize}
+
+	\subsection{AI Pathfinding Performance}
+		\begin{itemize}
+		\item Risk: Complex AI pathfinding (especially in a large map with interconnected rooms) might cause lag or slow response times, particularly if the entity has to navigate dynamically around obstacles. 
+		\item Mitigation: I’ll use Unity’s NavMesh system to optimize pathfinding, baking navigation data to make it efficient. To further optimize, I’ll segment the map and disable pathfinding calculations for areas that are out of range or not relevant to the current gameplay state.
+		\end{itemize}
+
+	\subsection{Shader/Graphical Optimization}
+		\begin{itemize}
+		\item Risk: Using too many high-quality shaders or unoptimized textures can degrade game performance, particularly for mobile platforms. 
+		\item Mitigation: I’ll profile and optimize shaders by reducing texture sizes, using texture atlases, and baking lighting where possible. I will also use Unity’s Level of Detail (LOD) system to reduce the graphical load for objects that are far away from the player’s viewpoint.
+		\end{itemize}
+
+	\subsection{Cross-Platform Compatibility Issues}
+		\begin{itemize}
+		\item Risk: Features that work on PC (e.g., complex UI or controls) may not translate well to mobile platforms, causing issues when deploying the game. 
+		\item Mitigation: I’ll ensure that input handling is abstracted to accommodate different platforms, testing regularly on both PC and mobile. Using Unity’s UI toolkit will allow me to design adaptable UI elements that scale properly across devices. Unity’s platform-dependent compilation and Player Settings will be used to tailor performance and controls for different platforms.
+		\end{itemize}
+
+	\subsection{Complex Asset Creation and High Polygon Count}
+		\begin{itemize}
+		\item Risk: Overly detailed 3D models with a high polygon count can lead to performance issues, especially in Unity, where rendering performance is crucial. 
+		\item Mitigation: I’ll optimize assets by reducing polygon count through decimation and LOD techniques. During asset creation, I’ll focus on using normal maps and texture baking to create the illusion of detail without increasing the polygon count.
+		\end{itemize}
+
+	\subsection{Texture and Material Import Issues}
+		\begin{itemize}
+		\item Risk: When importing Blender assets into Unity, textures and materials might not carry over correctly, leading to visual discrepancies or missing assets. 
+		\item Mitigation: I’ll ensure that I use Unity-compatible formats (like FBX) and that materials are correctly mapped in Blender before export. I'll also use Unity’s material and texture import settings to reassign or adjust any missing textures post-import, testing how assets appear in Unity as part of the pipeline.
+		\end{itemize}
+	
+\newpage
+\section{4. 	bibliography}
+\printbibliography 
+
+\end{document}
