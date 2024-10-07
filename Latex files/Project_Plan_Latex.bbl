@@ -1,0 +1,359 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{nty/global//global/global/global}
+  \entry{left4dead}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=CV}{%
+         family={Corporation},
+         familyi={C\bibinitperiod},
+         given={Valve},
+         giveni={V\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CV1}
+    \strng{fullhash}{CV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{C}
+    \field{sortinithash}{C}
+    \field{note}{[Discusses the psychology of building tension in a horror
+  game/how the tension should be paced. Relevant as I do not want to bloat my
+  game with one-note scares.]}
+    \field{title}{The AI Director of Left 4 Dead}
+    \verb{url}
+    \verb https://modl.ai/the-ai-director-of-left-4-dead/
+    \endverb
+  \endentry
+
+  \entry{unityCC}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=hAU}{%
+         family={handle)},
+         familyi={h\bibinitperiod},
+         given={AlucardJay\bibnamedelima (Unity},
+         giveni={A\bibinitperiod\bibinitdelim U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{hAU1}
+    \strng{fullhash}{hAU1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{note}{[Considering my limited experience with unity, this tutorial
+  is a perfect guide to work as the base of my project. The entire game
+  revolves around the player/what actions they perform thus having a guide to
+  implement the player movement will help tremendously.]}
+    \field{title}{A Basic First-Person Character Controller for Prototyping}
+    \verb{url}
+    \verb https://discussions.unity.com/t/a-basic-first-person-character-contro
+    \verb ller-for-prototyping/855344
+    \endverb
+  \endentry
+
+  \entry{Blender}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=hTY}{%
+         family={handle)},
+         familyi={h\bibinitperiod},
+         given={@TheRoyalSkies\bibnamedelima (Youtube},
+         giveni={T\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{hTY1}
+    \strng{fullhash}{hTY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{note}{[Outlines the process of moving assets bi-directionally from
+  Blender and Unity and how they can be manipulated to better suit individual
+  needs.]}
+    \field{title}{Tutorial on using Blender with Unity}
+    \verb{url}
+    \verb https://www.youtube.com/playlist?list=PLZpDYt0cyiuuDOYU9piUoH14BBSdqL
+    \verb WqQ
+    \endverb
+  \endentry
+
+  \entry{UI}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=hUY}{%
+         family={handle)},
+         familyi={h\bibinitperiod},
+         given={@UIMotionEffects\bibnamedelima (Youtube},
+         giveni={U\bibinitperiod\bibinitdelim Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{hUY1}
+    \strng{fullhash}{hUY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{H}
+    \field{sortinithash}{H}
+    \field{note}{[Will help in making the menu assets for the program; given I
+  have no prior experience with the tool, this tutorial streamlines the process
+  of learning and implementing graphical design elements in the game.]}
+    \field{title}{Tutorial on using the Unity UI toolkit}
+    \verb{url}
+    \verb https://www.youtube.com/watch?v=0mYtI21Fmg4
+    \endverb
+  \endentry
+
+  \entry{outlast}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=IRB}{%
+         family={Inc.},
+         familyi={I\bibinitperiod},
+         given={Red\bibnamedelima Barrels},
+         giveni={R\bibinitperiod\bibinitdelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{IRB1}
+    \strng{fullhash}{IRB1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{I}
+    \field{sortinithash}{I}
+    \field{note}{[The game that inspired the way the player character
+  moves/interacts with the world as well as how my project will play, through
+  no combat allowed from the player and having an entity that pursues the
+  player character.]}
+    \field{title}{Outlast}
+    \verb{url}
+    \verb https://redbarrelsgames.com/games/outlast/
+    \endverb
+  \endentry
+
+  \entry{gamePatterns}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=NR}{%
+         family={Nystrom},
+         familyi={N\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NR1}
+    \strng{fullhash}{NR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{N}
+    \field{sortinithash}{N}
+    \field{note}{[Discusses the ways design patterns can be implemented in a
+  game development sense Crucial for outlining how I should approach/consider
+  concepts in my project to be implemented in code. Outlines structures to keep
+  my codebase modular which should ease how I can implement each entity on its
+  own/how they interact with one another.]}
+    \field{title}{Game Programming Patterns}
+    \verb{url}
+    \verb http://www.gameprogrammingpatterns.com/contents.html
+    \endverb
+  \endentry
+
+  \entry{schelle}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=SJ}{%
+         family={Schelle},
+         familyi={S\bibinitperiod},
+         given={Jesse},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SJ1}
+    \strng{fullhash}{SJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{note}{[The lenses related to storytelling will help me craft an
+  immersive horror narrative, allowing me to balance gameplay with the
+  unfolding story to keep players engaged. Since horror games often rely on
+  fine-tuning atmosphere and player interaction, the book’s emphasis on
+  prototyping and playtesting will guide me in building and refining mechanics
+  that enhance fear and tension throughout the experience.]}
+    \field{title}{The Art of Game Design: A Book on Lenses}
+  \endentry
+
+  \entry{soundDesign}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=SR}{%
+         family={Summers},
+         familyi={S\bibinitperiod},
+         given={Rob},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SR1}
+    \strng{fullhash}{SR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{S}
+    \field{sortinithash}{S}
+    \field{note}{[Discusses the psychology of building tension in a horror game
+  through the use of sound. Crucial for my project as the pursuing entity will
+  often be out of view from the player, thus the use of sound is needed to
+  convey where the entity is in relation to the player.]}
+    \field{title}{Sound in Horror Games}
+    \verb{url}
+    \verb https://robsummers.co.uk/unveiling-the-terrifying-secrets-of-sound-in
+    \verb -horror-games/
+    \endverb
+  \endentry
+
+  \entry{unityDP}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={Unity},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{note}{[An official discussion about the multiple design patterns
+  found in programming and how they can be implemented in Unity.]}
+    \field{title}{Design Patterns in Unity}
+    \verb{url}
+    \verb https://learn.unity.com/project/65de084fedbc2a0699d68bfb?uv=2022.3
+    \endverb
+  \endentry
+
+  \entry{unityFP}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={Unity},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{note}{[Streamlines the process of adapting the factory design
+  pattern to be used with Unity. Design patterns are helpful methodologies to
+  streamline and make code more uniform/modular]}
+    \field{title}{Factory Design Pattern in Unity}
+    \verb{url}
+    \verb https://learn.unity.com/tutorial/65e0df08edbc2a2447bf0b98?uv=2022.3\&
+    \verb projectId=65de084fedbc2a0699d68bfb
+    \endverb
+  \endentry
+
+  \entry{unityOP}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={Unity},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{note}{[Streamlines the process of adapting the observer design
+  pattern to be used with Unity. Design patterns are helpful methodologies to
+  streamline and make code more uniform/modular]}
+    \field{title}{Observer Pattern in Unity}
+    \verb{url}
+    \verb https://learn.unity.com/tutorial/65de086fedbc2a06ac2aca58?uv=2022.3\&
+    \verb projectId=65de084fedbc2a0699d68bfb\#
+    \endverb
+  \endentry
+
+  \entry{unitySP}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={Unity},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{note}{[Streamlines the process of adapting the state design pattern
+  to be used with Unity. Design patterns are helpful methodologies to
+  streamline and make code more uniform/modular]}
+    \field{title}{State Design Pattern in Unity}
+    \verb{url}
+    \verb https://learn.unity.com/tutorial/65df7f9bedbc2a083a63757b?uv=2022.3\&
+    \verb projectId=65de084fedbc2a0699d68bfb\#65df7fc1edbc2a085d054977
+    \endverb
+  \endentry
+
+  \entry{unityAssets}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={Unity},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{U}
+    \field{sortinithash}{U}
+    \field{note}{[Free assets from Unity are ones which can be used
+  commercially without causing licensing concerns. Will be extensively used to
+  allow for more time spent developing the program/reports rather than creating
+  assets from scratch]}
+    \field{title}{Top Free Assets in the Unity Asset Store}
+    \verb{url}
+    \verb https://assetstore.unity.com/top-assets/top-free
+    \endverb
+  \endentry
+
+  \entry{unityWaypoint}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=wYhWR}{%
+         prefix={@walterreid},
+         prefixi={w\bibinitperiod},
+         family={(Youtube\bibnamedelima handle)},
+         familyi={Y\bibinitperiod\bibinitdelim h\bibinitperiod},
+         given={Walter\bibnamedelima Reid},
+         giveni={W\bibinitperiod\bibinitdelim R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{YhWRw1}
+    \strng{fullhash}{YhWRw1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{sortinit}{Y}
+    \field{sortinithash}{Y}
+    \field{note}{[Implements a basic system to tell NPC entities where they
+  should move to. This can be expanded upon with further checks to add complex
+  movement to the pursuing entity.]}
+    \field{title}{Waypoint System for Entities}
+    \verb{url}
+    \verb https://www.youtube.com/watch?v=jGTx7Lq7aak
+    \endverb
+  \endentry
+\enddatalist
+\endinput
