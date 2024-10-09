@@ -6,59 +6,66 @@ using UnityEngine.TestTools;
 
 public class PlayerInputTests
 {
+    private GameObject playerObject;
+    private PlayerMovement playerMovement;
+
+    [SetUp]
+    public void Setup()
+    {
+        // Create a new GameObject and add the PlayerMovement component for each test
+        playerObject = new GameObject();
+        playerMovement = playerObject.AddComponent<PlayerMovement>();
+    }
+
     [Test]
     public void PlayerReadsWKeyForForwardMovement()
     {
-        // Arrange
-        var player = new GameObject().AddComponent<PlayerMovement>();
-        player.input = new MockPlayerInput(KeyCode.W);
+        // Arrange: Set a mock input that simulates pressing the 'W' key
+        playerMovement.input = new MockPlayerInput(KeyCode.W);
 
-        // Act
-        player.HandleInput();
+        // Act: Call the HandleInput method
+        playerMovement.HandleInput();
 
-        // Assert
-        Assert.AreEqual(Vector3.forward, player.LastDirection);
+        // Assert: Check if LastDirection is set to Vector3.forward
+        Assert.AreEqual(Vector3.forward, playerMovement.LastDirection);
     }
 
     [Test]
-    public void PlayerReadsAKeyForLeftMovement()
+    public void PlayerReadsAKeyForForwardMovement()
     {
-        // Arrange
-        var player = new GameObject().AddComponent<PlayerMovement>();
-        player.input = new MockPlayerInput(KeyCode.A);
+        // Arrange: Set a mock input that simulates pressing the 'W' key
+        playerMovement.input = new MockPlayerInput(KeyCode.A);
 
-        // Act
-        player.HandleInput();
+        // Act: Call the HandleInput method
+        playerMovement.HandleInput();
 
-        // Assert
-        Assert.AreEqual(Vector3.left, player.LastDirection);
+        // Assert: Check if LastDirection is set to Vector3.forward
+        Assert.AreEqual(Vector3.left, playerMovement.LastDirection);
     }
 
     [Test]
-    public void PlayerReadsSKeyForBackwardMovement()
+    public void PlayerReadsSKeyForForwardMovement()
     {
-        // Arrange
-        var player = new GameObject().AddComponent<PlayerMovement>();
-        player.input = new MockPlayerInput(KeyCode.S);
+        // Arrange: Set a mock input that simulates pressing the 'W' key
+        playerMovement.input = new MockPlayerInput(KeyCode.S);
 
-        // Act
-        player.HandleInput();
+        // Act: Call the HandleInput method
+        playerMovement.HandleInput();
 
-        // Assert
-        Assert.AreEqual(Vector3.back, player.LastDirection);
+        // Assert: Check if LastDirection is set to Vector3.forward
+        Assert.AreEqual(Vector3.back, playerMovement.LastDirection);
     }
 
     [Test]
-    public void PlayerReadsDKeyForRightMovement()
+    public void PlayerReadsDKeyForForwardMovement()
     {
-        // Arrange
-        var player = new GameObject().AddComponent<PlayerMovement>();
-        player.input = new MockPlayerInput(KeyCode.D);
+        // Arrange: Set a mock input that simulates pressing the 'W' key
+        playerMovement.input = new MockPlayerInput(KeyCode.W);
 
-        // Act
-        player.HandleInput();
+        // Act: Call the HandleInput method
+        playerMovement.HandleInput();
 
-        // Assert
-        Assert.AreEqual(Vector3.right, player.LastDirection);
+        // Assert: Check if LastDirection is set to Vector3.forward
+        Assert.AreEqual(Vector3.right, playerMovement.LastDirection);
     }
 }
