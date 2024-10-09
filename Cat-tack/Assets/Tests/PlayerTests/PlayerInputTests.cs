@@ -18,7 +18,7 @@ public class PlayerInputTests
     public void Teardown()
     {
         // Clean up after each test
-        Object.Destroy(playerObject);
+        Object.DestroyImmediate(playerObject);
     }
 
     [Test]
