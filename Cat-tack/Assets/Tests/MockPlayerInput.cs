@@ -5,15 +5,16 @@ using UnityEngine;
 
 public class MockPlayerInput : IPlayerInput
 {
-    private KeyCode mockKey;
+    private HashSet<KeyCode> simulatedKeys;
 
-    public MockPlayerInput(KeyCode key)
+    public MockPlayerInput(params KeyCode[] keys)
     {
-        mockKey = key;
+        simulatedKeys = new HashSet<KeyCode>(keys);
     }
 
     public bool GetKey(KeyCode key)
     {
-        return key == mockKey;  // Simulates a key press in tests
+        return simulatedKeys.Contains(key);
     }
 }
+
