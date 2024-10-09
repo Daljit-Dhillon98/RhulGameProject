@@ -44,4 +44,19 @@ public class DoorTests
         // Assert: The door should now be back in the closed state
         Assert.IsInstanceOf<DoorClosedState>(door.CurrentState);
     }
+
+    [Test]
+    public void DoorOpensWhenKeyIsCollected()
+    {
+        // Arrange: Create a key and add the door as an observer
+        Collectible key = new RegularKey();
+        key.AddObserver(door);
+
+        // Act: Collect the key
+        key.Collect();
+
+        // Assert: The door should open when the key is collected
+        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
+    }
+}
 }
