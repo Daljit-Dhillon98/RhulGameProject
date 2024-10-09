@@ -43,4 +43,30 @@ public class RandomKeyObjectTests : MonoBehaviour
         // Assert: The assigned key should be a BoobyTrappedKey
         Assert.IsInstanceOf<BoobyTrappedKey>(assignedKey);
     }
+
+    [Test]
+    public void PlayerCollectsRegularKeyAndDoorOpens()
+    {
+        // Arrange: Set up a RegularKey and a Door as an observer
+        Random.InitState(0);  // Seed to ensure RegularKey is created
+        Door door = new Door();
+        keyAssigner.Start();
+        var assignedKey = keyAssigner.GetAssignedKey();
+        if (assignedKey is RegularKey regularKey)
+        {
+            regularKey.AddObserver(door);
+        }
+
+        // Act: Simulate player interaction with the object (key collection)
+        keyAssigner.OnTriggerEnter(new GameObject().AddComponent<Collider>());
+
+        // Assert: The door should now be in the open state
+        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
+    }
+
+    [TearDown]
+    public void Teardown()
+    {
+        Object.Destroy(keyObject);
+    }
 }
