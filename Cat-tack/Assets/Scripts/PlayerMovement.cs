@@ -17,7 +17,14 @@ public class PlayerMovement : MonoBehaviour
     {
         if (input.GetKey(KeyCode.W))
             LastDirection = Vector3.forward;
+        else if (input.GetKey(KeyCode.A))
+            LastDirection = Vector3.left;
+        else if (input.GetKey(KeyCode.S))
+            LastDirection = Vector3.back;
+        else if (input.GetKey(KeyCode.D))
+            LastDirection = Vector3.right;
     }
+}
 }
 
 
