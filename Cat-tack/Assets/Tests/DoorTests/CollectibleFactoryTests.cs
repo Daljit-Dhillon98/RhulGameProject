@@ -14,4 +14,14 @@ public class CollectibleFactoryTests
         // Assert: The collectible should be a RegularKey
         Assert.IsInstanceOf<RegularKey>(collectible);
     }
+
+    [Test]
+    public void CollectibleFactoryCreatesBoobyTrappedKey()
+    {
+        // Act: Use the factory to create a BoobyTrappedKey
+        Collectible collectible = CollectibleFactory.CreateCollectible("BoobyTrappedKey");
+
+        // Assert: The collectible should be a BoobyTrappedKey
+        Assert.IsInstanceOf<BoobyTrappedKey>(collectible);
+    }
 }
