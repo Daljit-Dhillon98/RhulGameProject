@@ -21,4 +21,14 @@ public class DoorTests
         // Assert: The door should start in the closed state
         Assert.IsInstanceOf<DoorClosedState>(door.CurrentState);
     }
+
+    [Test]
+    public void DoorCanTransitionToOpenState()
+    {
+        // Act: Open the door
+        door.OpenDoor();
+
+        // Assert: The door should now be in the open state
+        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
+    }
 }
