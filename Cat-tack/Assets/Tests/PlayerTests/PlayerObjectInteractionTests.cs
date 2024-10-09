@@ -40,4 +40,22 @@ public class PlayerObjectInteractionTests
         // Assert: Ensure the key is collected
         Assert.IsInstanceOf<RegularKey>(assignedKey);
     }
+
+    [Test]
+    public void KeyIsDestroyedAfterCollection()
+    {
+        // Arrange: Set up a scenario where the player collects the key
+        mockInput = new MockPlayerInput(KeyCode.Space);  // Simulate pressing the spacebar
+        keyAssigner.SetPlayerNear(true);  // Simulate that the player is near the key
+        keyAssigner.Start();  // Initialize the key assigner
+
+        var assignedKey = keyAssigner.GetAssignedKey();
+        GameObject keyGameObject = assignedKey.gameObject;
+
+        // Act: Collect the key
+        keyAssigner.CheckForKeyCollection();
+
+        // Assert: Ensure the GameObject is destroyed (destroy happens at the end of the frame)
+        Assert.IsTrue(keyGameObject == null || keyGameObject.Equals(null));  // Check if the key has been destroyed
+    }
 }
