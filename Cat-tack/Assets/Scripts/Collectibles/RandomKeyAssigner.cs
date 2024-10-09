@@ -7,6 +7,8 @@ public class RandomKeyAssigner : MonoBehaviour
     private Collectible assignedKey;
     private bool playerIsNear = false;  // Track if the player is near the key
     private string type = "normal";
+    public IPlayerInput input;
+
 
 
     public void Start()
