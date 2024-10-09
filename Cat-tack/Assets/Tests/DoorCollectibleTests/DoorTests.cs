@@ -49,14 +49,15 @@ public class DoorTests
     public void DoorOpensWhenKeyIsCollected()
     {
         // Arrange: Create a key and add the door as an observer
-        Collectible key = new RegularKey();
+        RegularKey key = new RegularKey();
+        Door door = new Door();
         key.AddObserver(door);
 
         // Act: Collect the key
         key.Collect();
 
-        // Assert: The door should open when the key is collected
+        // Assert: Ensure the door is now in the open state
         Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
     }
 }
-}
+
