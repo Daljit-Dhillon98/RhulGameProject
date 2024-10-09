@@ -68,4 +68,21 @@ public class PlayerInputTests
         // Assert: Check if LastDirection is set to Vector3.forward
         Assert.AreEqual(Vector3.right, playerMovement.LastDirection);
     }
+
+    [Test]
+    public void PlayerMovesForwardWhenWKeyPressed()
+    {
+        // Arrange: Set a mock input that simulates pressing the 'W' key and set a known speed
+        playerMovement.input = new MockPlayerInput(KeyCode.W);
+        playerMovement.speed = 5f;  // Set movement speed
+        Vector3 initialPosition = playerObject.transform.position;
+
+        // Act: Call the HandleInput and MovePlayer methods
+        playerMovement.HandleInput();
+        playerMovement.MovePlayer();  // Move the player
+
+        // Assert: Check if the player moved in the correct direction by the correct amount
+        Vector3 expectedPosition = initialPosition + Vector3.forward * playerMovement.speed * Time.deltaTime;
+        Assert.AreEqual(expectedPosition, playerObject.transform.position);
+    }
 }
