@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Door : IKeyObserver
+public class Door : MonoBehaviour, IKeyObserver
 {
     private IDoorState currentState;
 
@@ -22,6 +22,7 @@ public class Door : IKeyObserver
     public void OpenDoor()
     {
         currentState.Open(this);
+
     }
 
     public void CloseDoor()
@@ -33,5 +34,6 @@ public class Door : IKeyObserver
     public void OnKeyCollected()
     {
         OpenDoor();
+        Destroy(gameObject);
     }
 }

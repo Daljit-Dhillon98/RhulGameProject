@@ -8,5 +8,6 @@ public class BoobyTrappedKey : Collectible
     {
         Debug.Log("Booby-trapped key collected! Boom!");
         // Implement booby-trap behavior here
+
     }
 }

@@ -15,6 +15,29 @@ public class RandomKeyAssigner : MonoBehaviour
     {
         // Assign a random key type to this object
         assignedKey = KeyFactory.CreateRandomKey(type);
+
+        // Try to find the door GameObject in the scene
+        GameObject doorObject = GameObject.Find("Door");
+
+        if (doorObject == null)
+        {
+            Debug.Log("Door GameObject not found in the scene!");
+            return;  // Exit the method if the Door object isn't found
+        }
+
+        Door door = doorObject.GetComponent<Door>();
+
+        if (door == null)
+        {
+            Debug.Log("Door component not found on the 'Door' GameObject!");
+            return;  // Exit the method if the Door component isn't found
+        }
+
+        if (assignedKey is RegularKey regularKey)
+        {
+            Debug.Log("Adding door as observer to RegularKey");
+            regularKey.AddObserver(door);
+        }
     }
 
     public void setType(string type)
@@ -39,7 +62,7 @@ public class RandomKeyAssigner : MonoBehaviour
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
             assignedKey.Collect();  // Trigger key collection when spacebar is pressed
-            Object.Destroy(this.gameObject);  // Destroys the GameObject to which this script is attached
+            Destroy(gameObject);  // Destroys the GameObject to which this script is attached
         }
     }
 
