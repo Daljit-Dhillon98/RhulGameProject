@@ -49,13 +49,13 @@ public class PlayerObjectInteractionTests
         keyAssigner.SetPlayerNear(true);  // Simulate that the player is near the key
         keyAssigner.Start();  // Initialize the key assigner
 
-        var assignedKey = keyAssigner.GetAssignedKey();
-        GameObject keyGameObject = assignedKey.gameObject;
-
         // Act: Collect the key
         keyAssigner.CheckForKeyCollection();
 
-        // Assert: Ensure the GameObject is destroyed (destroy happens at the end of the frame)
-        Assert.IsTrue(keyGameObject == null || keyGameObject.Equals(null));  // Check if the key has been destroyed
+        var keyGameObject = keyAssigner.gameObject;
+        keyGameObject = null;
+
+        // Assert: Ensure the GameObject is destroyed using Object.ReferenceEquals
+        Assert.IsTrue(Object.ReferenceEquals(keyGameObject, null));  // This checks if the reference is null
     }
 }

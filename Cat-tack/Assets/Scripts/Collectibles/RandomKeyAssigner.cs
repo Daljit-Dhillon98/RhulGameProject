@@ -39,6 +39,7 @@ public class RandomKeyAssigner : MonoBehaviour
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
             assignedKey.Collect();  // Trigger key collection when spacebar is pressed
+            Object.Destroy(this.gameObject);  // Destroys the GameObject to which this script is attached
         }
     }
 
