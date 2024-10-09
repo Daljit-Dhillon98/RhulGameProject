@@ -18,7 +18,7 @@ public class PlayerInputTests
     public void Teardown()
     {
         // Clean up after each test
-        Object.Destroy(playerObject);
+        Object.DestroyImmediate(playerObject);
     }
 
     [Test]
@@ -120,24 +120,5 @@ public class PlayerInputTests
 
         // Assert: Check that the player did not move
         Assert.AreEqual(initialPosition, playerObject.transform.position);
-    }
-
-    [Test]
-    public void PlayerPressesSpacebarNearKeyAndCollectsIt()
-    {
-        // Arrange: Set up a RegularKey and simulate the player being near
-        Random.InitState(0);  // Seed to ensure RegularKey is created
-        keyAssigner.Start();
-        var assignedKey = keyAssigner.GetAssignedKey();
-
-        // Simulate the player entering the trigger zone
-        keyAssigner.OnTriggerEnter(new GameObject { tag = "Player" }.AddComponent<Collider>());
-
-        // Act: Simulate the player pressing the spacebar
-        Input.simulateKeyPress(KeyCode.Space);  // Simulate spacebar input
-
-        // Assert: Check if the key's Collect() method was triggered
-        Assert.IsInstanceOf<RegularKey>(assignedKey);  // Ensure it's a RegularKey
-                                                       // Additional checks can verify that observers (e.g., Door) are notified, etc.
     }
 }

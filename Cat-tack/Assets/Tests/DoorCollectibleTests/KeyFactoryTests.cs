@@ -8,7 +8,7 @@ public class KeyFactoryTests
     {
         // Arrange: Simulate a scenario where RegularKey is chosen
         Random.InitState(0);  // Seed for consistency (Optional for test control)
-        Collectible key = KeyFactory.CreateRandomKey();
+        Collectible key = KeyFactory.CreateRandomKey("reg");
 
         // Assert: Ensure the created key is of type RegularKey
         Assert.IsInstanceOf<RegularKey>(key);
@@ -19,7 +19,7 @@ public class KeyFactoryTests
     {
         // Arrange: Simulate a scenario where BoobyTrappedKey is chosen
         Random.InitState(1);  // Seed for consistency (Optional for test control)
-        Collectible key = KeyFactory.CreateRandomKey();
+        Collectible key = KeyFactory.CreateRandomKey("trapped");
 
         // Assert: Ensure the created key is of type BoobyTrappedKey
         Assert.IsInstanceOf<BoobyTrappedKey>(key);

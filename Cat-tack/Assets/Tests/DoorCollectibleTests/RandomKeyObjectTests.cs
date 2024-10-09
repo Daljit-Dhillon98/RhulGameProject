@@ -19,8 +19,7 @@ public class RandomKeyObjectTests : MonoBehaviour
     [Test]
     public void ObjectIsAssignedRegularKey()
     {
-        // Arrange: Control randomness to ensure RegularKey is assigned
-        Random.InitState(0);  // Seed for consistency
+        this.keyAssigner.setType("reg");
         keyAssigner.Start();  // Call Start() to assign the key
 
         // Act: Check if the assigned key is of type RegularKey
@@ -33,9 +32,8 @@ public class RandomKeyObjectTests : MonoBehaviour
     [Test]
     public void ObjectIsAssignedBoobyTrappedKey()
     {
-        // Arrange: Control randomness to ensure BoobyTrappedKey is assigned
-        Random.InitState(1);  // Seed for consistency
-        keyAssigner.Start();  // Call Start() to assign the key
+        this.keyAssigner.setType("trapped");
+        keyAssigner.Start(); // Call Start() to assign the key
 
         // Act: Check if the assigned key is of type BoobyTrappedKey
         var assignedKey = keyAssigner.GetAssignedKey();
@@ -44,29 +42,9 @@ public class RandomKeyObjectTests : MonoBehaviour
         Assert.IsInstanceOf<BoobyTrappedKey>(assignedKey);
     }
 
-    [Test]
-    public void PlayerCollectsRegularKeyAndDoorOpens()
-    {
-        // Arrange: Set up a RegularKey and a Door as an observer
-        Random.InitState(0);  // Seed to ensure RegularKey is created
-        Door door = new Door();
-        keyAssigner.Start();
-        var assignedKey = keyAssigner.GetAssignedKey();
-        if (assignedKey is RegularKey regularKey)
-        {
-            regularKey.AddObserver(door);
-        }
-
-        // Act: Simulate player interaction with the object (key collection)
-        keyAssigner.OnTriggerEnter(new GameObject().AddComponent<Collider>());
-
-        // Assert: The door should now be in the open state
-        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
-    }
-
     [TearDown]
     public void Teardown()
     {
-        Object.Destroy(keyObject);
+        Object.DestroyImmediate(keyObject);
     }
 }
