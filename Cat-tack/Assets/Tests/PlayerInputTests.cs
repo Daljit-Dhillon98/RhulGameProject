@@ -85,4 +85,55 @@ public class PlayerInputTests
         Vector3 expectedPosition = initialPosition + Vector3.forward * playerMovement.speed * Time.deltaTime;
         Assert.AreEqual(expectedPosition, playerObject.transform.position);
     }
+
+    [Test]
+    public void PlayerMovesForwardWhenAKeyPressed()
+    {
+        // Arrange: Set a mock input that simulates pressing the 'W' key and set a known speed
+        playerMovement.input = new MockPlayerInput(KeyCode.A);
+        playerMovement.speed = 5f;  // Set movement speed
+        Vector3 initialPosition = playerObject.transform.position;
+
+        // Act: Call the HandleInput and MovePlayer methods
+        playerMovement.HandleInput();
+        playerMovement.MovePlayer();  // Move the player
+
+        // Assert: Check if the player moved in the correct direction by the correct amount
+        Vector3 expectedPosition = initialPosition + Vector3.left * playerMovement.speed * Time.deltaTime;
+        Assert.AreEqual(expectedPosition, playerObject.transform.position);
+    }
+
+    [Test]
+    public void PlayerMovesForwardWhenSKeyPressed()
+    {
+        // Arrange: Set a mock input that simulates pressing the 'W' key and set a known speed
+        playerMovement.input = new MockPlayerInput(KeyCode.S);
+        playerMovement.speed = 5f;  // Set movement speed
+        Vector3 initialPosition = playerObject.transform.position;
+
+        // Act: Call the HandleInput and MovePlayer methods
+        playerMovement.HandleInput();
+        playerMovement.MovePlayer();  // Move the player
+
+        // Assert: Check if the player moved in the correct direction by the correct amount
+        Vector3 expectedPosition = initialPosition + Vector3.back * playerMovement.speed * Time.deltaTime;
+        Assert.AreEqual(expectedPosition, playerObject.transform.position);
+    }
+
+    [Test]
+    public void PlayerMovesForwardWhenDKeyPressed()
+    {
+        // Arrange: Set a mock input that simulates pressing the 'W' key and set a known speed
+        playerMovement.input = new MockPlayerInput(KeyCode.D);
+        playerMovement.speed = 5f;  // Set movement speed
+        Vector3 initialPosition = playerObject.transform.position;
+
+        // Act: Call the HandleInput and MovePlayer methods
+        playerMovement.HandleInput();
+        playerMovement.MovePlayer();  // Move the player
+
+        // Assert: Check if the player moved in the correct direction by the correct amount
+        Vector3 expectedPosition = initialPosition + Vector3.right * playerMovement.speed * Time.deltaTime;
+        Assert.AreEqual(expectedPosition, playerObject.transform.position);
+    }
 }
