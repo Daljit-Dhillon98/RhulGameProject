@@ -24,4 +24,19 @@ public class CollectibleFactoryTests
         // Assert: The collectible should be a BoobyTrappedKey
         Assert.IsInstanceOf<BoobyTrappedKey>(collectible);
     }
+
+    [Test]
+    public void RegularKeyNotifiesObserversWhenCollected()
+    {
+        // Arrange: Create a RegularKey and add the Door as an observer
+        RegularKey key = new RegularKey();
+        Door door = new Door();
+        key.AddObserver(door);
+
+        // Act: Collect the key
+        key.Collect();
+
+        // Assert: The door should now be in the open state
+        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
+    }
 }
