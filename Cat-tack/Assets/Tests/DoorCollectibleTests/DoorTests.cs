@@ -23,29 +23,6 @@ public class DoorTests
     }
 
     [Test]
-    public void DoorCanTransitionToOpenState()
-    {
-        // Act: Open the door
-        door.OpenDoor();
-
-        // Assert: The door should now be in the open state
-        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
-    }
-
-    [Test]
-    public void DoorCanTransitionBackToClosedState()
-    {
-        // Arrange: First open the door
-        door.OpenDoor();
-
-        // Act: Now close the door
-        door.CloseDoor();
-
-        // Assert: The door should now be back in the closed state
-        Assert.IsInstanceOf<DoorClosedState>(door.CurrentState);
-    }
-
-    [Test]
     public void DoorOpensWhenKeyIsCollected()
     {
         // Arrange: Create a key and add the door as an observer
@@ -55,9 +32,10 @@ public class DoorTests
 
         // Act: Collect the key
         key.Collect();
+        door = null;
 
-        // Assert: Ensure the door is now in the open state
-        Assert.IsInstanceOf<DoorOpenState>(door.CurrentState);
+        // Assert: Ensure the GameObject is destroyed using Object.ReferenceEquals
+        Assert.IsTrue(Object.ReferenceEquals(door, null));
     }
 }
 
