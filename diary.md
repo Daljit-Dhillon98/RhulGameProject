@@ -9,3 +9,5 @@ Further progress has been made in the project plan document, going into full det
 
 ### Week 2
 Finalised the project plan word document then converted it into a LaTex file. Fully implemented the abstract, timeline, bibliography and risks.
+
+Implemented the base character movement and key interactions/door mechanics. Currently opens the door when a regular key is obtained and does nothing when the booby trapped door is obtained.
