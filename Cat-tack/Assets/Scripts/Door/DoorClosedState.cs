@@ -8,6 +8,7 @@ public class DoorClosedState : IDoorState
     {
         door.SetState(new DoorOpenState());
         Debug.Log("The door is now open.");
+        door.DestroyDoor();
     }
 
     public void Close(Door door)

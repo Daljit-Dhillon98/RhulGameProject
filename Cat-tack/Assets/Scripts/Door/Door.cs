@@ -30,10 +30,14 @@ public class Door : MonoBehaviour, IKeyObserver
         currentState.Close(this);
     }
 
+    public void DestroyDoor()
+    {
+        Destroy(gameObject);
+    }
+
     // Observer method: Called when the key is collected
     public void OnKeyCollected()
     {
         OpenDoor();
-        Destroy(gameObject);
     }
 }
