@@ -32,7 +32,6 @@ public class DoorTests
 
         // Act: Collect the key
         key.Collect();
-        door = null;
 
         // Assert: Ensure the GameObject is destroyed using Object.ReferenceEquals
         Assert.IsTrue(Object.ReferenceEquals(door, null));
