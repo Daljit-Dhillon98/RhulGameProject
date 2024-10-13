@@ -23,6 +23,6 @@ public class Player : MonoBehaviour, IKeyObserver
 
     public void OnKeyCollected()
     {
-        throw new System.NotImplementedException();
+        SetState(new PlayerExposedState());
     }
 }
