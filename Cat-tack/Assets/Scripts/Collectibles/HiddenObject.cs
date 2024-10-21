@@ -20,6 +20,22 @@ public class HiddenObject : MonoBehaviour
         }
     }
 
+    // Detect when the player is near the hidden object
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerIsNear = true;
+        }
+    }
 
+    // Detect when the player leaves the hidden object
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerIsNear = false;
+        }
+    }
 
 }
