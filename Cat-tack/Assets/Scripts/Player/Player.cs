@@ -22,6 +22,22 @@ public class Player : MonoBehaviour, IKeyObserver
         currentState.EnterState(this);
     }
 
+    public void ToggleHiddenState()
+    {
+        if (currentState is PlayerHiddenState)
+        {
+            // Transition from hidden to roaming
+            Debug.Log("Player is exiting the hidden state and returning to roaming.");
+            SetState(new PlayerRoamingState());
+        }
+        else if (currentState is PlayerRoamingState)
+        {
+            // Transition from roaming to hidden
+            Debug.Log("Player is entering the hidden state.");
+            SetState(new PlayerHiddenState());
+        }
+    }
+
     public void OnKeyCollected()
     {
         SetState(new PlayerExposedState());
