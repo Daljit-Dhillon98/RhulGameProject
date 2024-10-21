@@ -352,6 +352,7 @@
 "Assets/Scripts/Door/DoorClosedState.cs"
 "Assets/Scripts/Door/DoorOpenState.cs"
 "Assets/Scripts/Door/IDoorState.cs"
+"Assets/Scripts/Player/CameraFollow.cs"
 "Assets/Scripts/Player/IPlayerInput.cs"
 "Assets/Scripts/Player/IPlayerState.cs"
 "Assets/Scripts/Player/Player.cs"
