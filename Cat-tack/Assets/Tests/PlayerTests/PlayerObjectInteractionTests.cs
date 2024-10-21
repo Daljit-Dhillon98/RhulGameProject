@@ -8,6 +8,7 @@ public class PlayerObjectInteractionTests
 {
     private GameObject player;
     private MockPlayerInput mockInput;
+    private GameObject keyObject;
     private RandomKeyAssigner keyAssigner;
 
     [SetUp]
@@ -18,10 +19,11 @@ public class PlayerObjectInteractionTests
         player.tag = "Player";  // Set the player tag to detect interaction
 
         // Create the mock input for the player
-        mockInput = new MockPlayerInput(KeyCode.None);  // Start with no input
+        mockInput = new MockPlayerInput();  // Start with no input
 
-        // Create the key assigner (the object the player will interact with)
-        keyAssigner = player.AddComponent<RandomKeyAssigner>();
+        // Create the key assigner GameObject and assign the RandomKeyAssigner component
+        keyObject = new GameObject("KeyAssigner");
+        keyAssigner = keyObject.AddComponent<RandomKeyAssigner>();
         keyAssigner.input = mockInput;  // Assign the mocked input handler
     }
 
@@ -29,16 +31,19 @@ public class PlayerObjectInteractionTests
     public void PlayerPressesSpacebarAndCollectsKey()
     {
         // Arrange: Set up the key collection scenario
-        mockInput = new MockPlayerInput(KeyCode.Space);  // Simulate pressing the spacebar
+        mockInput.SetKeyState(KeyCode.Space, true);  // Simulate pressing the spacebar
         keyAssigner.SetPlayerNear(true);  // Simulate that the player is near the key
-        keyAssigner.Start();  // Initialize the key assigner
+        keyAssigner.SetType("regular");  // Set the key type to "regular" for testing
+
+        // Initialize the key assigner
+        keyAssigner.Start();
 
         var assignedKey = keyAssigner.GetAssignedKey();
 
         // Act: Check if key collection is triggered when the spacebar is pressed
         keyAssigner.CheckForKeyCollection();
 
-        // Assert: Ensure the key is collected
+        // Assert: Ensure the key is collected and that it's of type RegularKey
         Assert.IsInstanceOf<RegularKey>(assignedKey);
     }
 
@@ -46,30 +51,29 @@ public class PlayerObjectInteractionTests
     public void KeyIsDestroyedAfterCollection()
     {
         // Arrange: Set up a scenario where the player collects the key
-        mockInput = new MockPlayerInput(KeyCode.Space);  // Simulate pressing the spacebar
+        mockInput.SetKeyState(KeyCode.Space, true);  // Simulate pressing the spacebar
         keyAssigner.SetPlayerNear(true);  // Simulate that the player is near the key
-        keyAssigner.Start();  // Initialize the key assigner
+        keyAssigner.SetType("regular");  // Set the key type to "regular" for testing
+
+        // Initialize the key assigner
+        keyAssigner.Start();
 
         // Act: Collect the key
         keyAssigner.CheckForKeyCollection();
 
-        var keyGameObject = keyAssigner.gameObject;
-        keyGameObject = null;
-
-        // Assert: Ensure the GameObject is destroyed using Object.ReferenceEquals
-        Assert.IsTrue(Object.ReferenceEquals(keyGameObject, null));  // This checks if the reference is null
+        // Assert: Ensure the GameObject is destroyed using Unity's reference check
+        Assert.IsTrue(keyAssigner == null || keyAssigner.Equals(null));  // Check if the key assigner's GameObject has been destroyed
     }
 
     [Test]
     public void BoobyTrappedKeyPlaysSoundWhenCollected()
     {
         // Arrange: Set up the key collection scenario
-        mockInput = new MockPlayerInput(KeyCode.Space);  // Simulate pressing the spacebar
+        mockInput.SetKeyState(KeyCode.Space, true);  // Simulate pressing the spacebar
         keyAssigner.SetPlayerNear(true);  // Simulate that the player is near the key
-        keyAssigner.SetType("trapped"); // Force factory to gen a trapped key
+        keyAssigner.SetType("trapped"); // Force factory to generate a trapped key
 
         // Use a real AudioSource component for the test instead of mocking
-        var keyObject = new GameObject();  // Create a GameObject to attach BoobyTrappedKey
         var realAudioSource = keyObject.AddComponent<AudioSource>();  // Add a real AudioSource
 
         // Create a dummy AudioClip (44100 samples, 1 channel, frequency 44100Hz)
@@ -79,7 +83,7 @@ public class PlayerObjectInteractionTests
         keyAssigner.SetKeySound(realAudioSource);
         keyAssigner.Start();  // Call Start() to assign the key
 
-        // Simulate the player collecting the key
+        // Act: Simulate the player collecting the key
         keyAssigner.CheckForKeyCollection();
 
         // Assert: Check if the AudioSource is playing
