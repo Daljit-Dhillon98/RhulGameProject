@@ -5,6 +5,7 @@ public class PlayerInputTests
 {
     private GameObject playerObject;
     private PlayerMovement playerMovement;
+    private MockPlayerInput mockInput;
 
     [SetUp]
     public void Setup()
@@ -12,6 +13,10 @@ public class PlayerInputTests
         // Create a new GameObject and add the PlayerMovement component for each test
         playerObject = new GameObject();
         playerMovement = playerObject.AddComponent<PlayerMovement>();
+
+        // Initialize MockPlayerInput
+        mockInput = new MockPlayerInput();
+        playerMovement.input = mockInput;  // Assign the mocked input handler
     }
 
     [TearDown]
@@ -24,8 +29,8 @@ public class PlayerInputTests
     [Test]
     public void PlayerMovesForwardWhenWKeyPressed()
     {
-        // Arrange: Set a mock input that simulates forward movement and set a known speed
-        playerMovement.input = new MockPlayerInput(KeyCode.W);
+        // Arrange: Simulate pressing the "W" key
+        mockInput.SetKeyState(KeyCode.W, true);
         playerMovement.speed = 5f;  // Set movement speed
         Vector3 initialPosition = playerObject.transform.position;
 
@@ -41,8 +46,8 @@ public class PlayerInputTests
     [Test]
     public void PlayerMovesLeftWhenAKeyPressed()
     {
-        // Arrange: Set a mock input that simulates left movement and set a known speed
-        playerMovement.input = new MockPlayerInput(KeyCode.A);
+        // Arrange: Simulate pressing the "A" key
+        mockInput.SetKeyState(KeyCode.A, true);
         playerMovement.speed = 5f;  // Set movement speed
         Vector3 initialPosition = playerObject.transform.position;
 
@@ -58,8 +63,8 @@ public class PlayerInputTests
     [Test]
     public void PlayerMovesBackwardWhenSKeyPressed()
     {
-        // Arrange: Set a mock input that simulates backward movement and set a known speed
-        playerMovement.input = new MockPlayerInput(KeyCode.S);
+        // Arrange: Simulate pressing the "S" key
+        mockInput.SetKeyState(KeyCode.S, true);
         playerMovement.speed = 5f;  // Set movement speed
         Vector3 initialPosition = playerObject.transform.position;
 
@@ -75,8 +80,8 @@ public class PlayerInputTests
     [Test]
     public void PlayerMovesRightWhenDKeyPressed()
     {
-        // Arrange: Set a mock input that simulates right movement and set a known speed
-        playerMovement.input = new MockPlayerInput(KeyCode.D);
+        // Arrange: Simulate pressing the "D" key
+        mockInput.SetKeyState(KeyCode.D, true);
         playerMovement.speed = 5f;  // Set movement speed
         Vector3 initialPosition = playerObject.transform.position;
 
@@ -92,8 +97,9 @@ public class PlayerInputTests
     [Test]
     public void PlayerMovesDiagonallyWhenWAndDKeysPressed()
     {
-        // Arrange: Set a mock input that simulates diagonal forward-right movement
-        playerMovement.input = new MockPlayerInput(KeyCode.W, KeyCode.D);
+        // Arrange: Simulate pressing the "W" and "D" keys simultaneously
+        mockInput.SetKeyState(KeyCode.W, true);
+        mockInput.SetKeyState(KeyCode.D, true);
         playerMovement.speed = 5f;  // Set movement speed
         Vector3 initialPosition = playerObject.transform.position;
 
@@ -111,7 +117,6 @@ public class PlayerInputTests
     public void PlayerDoesNotMoveWhenNoKeyIsPressed()
     {
         // Arrange: No keys are pressed, and we check for zero movement
-        playerMovement.input = new MockPlayerInput(KeyCode.None);
         Vector3 initialPosition = playerObject.transform.position;
 
         // Act: Call HandleInput and MovePlayer without any input
