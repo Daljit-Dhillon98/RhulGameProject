@@ -8,5 +8,10 @@ public class PlayerInput : IPlayerInput
     {
         return Input.GetKey(key);  // Actual input check in gameplay
     }
+
+    public float GetAxis(string axisName)
+    {
+        return Input.GetAxis(axisName);  // Use Unity's built-in input system
+    }
 }
 
