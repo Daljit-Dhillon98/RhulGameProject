@@ -5,14 +5,21 @@ using UnityEngine;
 public class RegularKey : Collectible
 {
     private List<IKeyObserver> observers = new List<IKeyObserver>();
+    private AudioSource audioSource;
 
     public void AddObserver(IKeyObserver observer)
     {
         observers.Add(observer);
     }
 
+    public void SetAudio(AudioSource sound)
+    {
+        this.audioSource = sound;
+    }
+
     public override void Collect()
     {
+        audioSource.Play();
         Debug.Log("Regular key collected!");
         foreach (var observer in observers)
         {

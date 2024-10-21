@@ -19,7 +19,7 @@ public class RandomKeyObjectTests : MonoBehaviour
     [Test]
     public void ObjectIsAssignedRegularKey()
     {
-        this.keyAssigner.setType("reg");
+        this.keyAssigner.SetType("reg");
         keyAssigner.Start();  // Call Start() to assign the key
 
         // Act: Check if the assigned key is of type RegularKey
@@ -32,7 +32,7 @@ public class RandomKeyObjectTests : MonoBehaviour
     [Test]
     public void ObjectIsAssignedBoobyTrappedKey()
     {
-        this.keyAssigner.setType("trapped");
+        this.keyAssigner.SetType("trapped");
         keyAssigner.Start(); // Call Start() to assign the key
 
         // Act: Check if the assigned key is of type BoobyTrappedKey

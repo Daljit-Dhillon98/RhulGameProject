@@ -4,10 +4,26 @@ using UnityEngine;
 
 public class BoobyTrappedKey : Collectible
 {
+    private List<IKeyObserver> observers = new List<IKeyObserver>();
+    private AudioSource audioSource;
+
+    public void AddObserver(IKeyObserver observer)
+    {
+        observers.Add(observer);
+    }
+
+    public void SetAudio(AudioSource sound)
+    {
+        this.audioSource = sound;
+    }
+
     public override void Collect()
     {
-        Debug.Log("Booby-trapped key collected! Boom!");
-        // Implement booby-trap behavior here
-
+        audioSource.Play();
+        Debug.Log("Booby-trapped key collected! YOU'VE BEEN EXPOSED!");
+        foreach (var observer in observers)
+        {
+            observer.OnKeyCollected();
+        }
     }
 }

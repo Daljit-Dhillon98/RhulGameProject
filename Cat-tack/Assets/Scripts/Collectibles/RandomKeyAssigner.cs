@@ -4,43 +4,85 @@ using UnityEngine;
 
 public class RandomKeyAssigner : MonoBehaviour
 {
+    public IPlayerInput input;
+    public GameObject AudioManager;  // Reference to the empty GameObject that holds the AudioSources
+
+    private AudioSource keySound;
     private Collectible assignedKey;
     private bool playerIsNear = false;  // Track if the player is near the key
-    private string type = "normal";
-    public IPlayerInput input;
+    private string type = "normal"; 
+    private string audioType;
 
 
 
     public void Start()
     {
+        AudioManager = GameObject.Find("AudioManager");
+
         // Assign a random key type to this object
         assignedKey = KeyFactory.CreateRandomKey(type);
 
         // Try to find the door GameObject in the scene
         GameObject doorObject = GameObject.Find("Door");
-
-        if (doorObject == null)
-        {
-            Debug.Log("Door GameObject not found in the scene!");
-            return;  // Exit the method if the Door object isn't found
-        }
-
         Door door = doorObject.GetComponent<Door>();
 
-        if (door == null)
-        {
-            Debug.Log("Door component not found on the 'Door' GameObject!");
-            return;  // Exit the method if the Door component isn't found
-        }
+        // Try to find the player character in the scene
+        GameObject playerObj = GameObject.Find("Player");
+        Player pstates = playerObj.GetComponent<Player>();
 
         if (assignedKey is RegularKey regularKey)
         {
-            Debug.Log("Adding door as observer to RegularKey");
+            this.audioType = "r";
+            LoadAudio();
             regularKey.AddObserver(door);
+            Debug.Log("Added door as observer to RegularKey");
+            regularKey.SetAudio(keySound);
+            Debug.Log("Added sound to RegularKey");
+        }
+
+        if (assignedKey is BoobyTrappedKey trappedKey)
+        {
+            this.audioType = "t";
+            LoadAudio();
+            trappedKey.AddObserver(pstates);
+            Debug.Log("Added player as observer to TrappedKey");
+            trappedKey.SetAudio(keySound);
+            Debug.Log("Added sound to TrappedKey");
         }
     }
 
-    public void setType(string type)
+    // Allows test audio to be set/observed
+    public void SetKeySound(AudioSource keySound)
+    {
+        this.keySound = keySound;
+    }
+
+    // Allows the audio file associated with the object to be manipulated
+    public void LoadAudio()
+    {
+        if (this.type == "normal")
+        {
+            if (this.audioType == "r")
+            {
+                // Retrieve the AudioSources from the AudioManager GameObject
+                this.keySound = AudioManager.transform.Find("RegularKeyAudioSource").GetComponent<AudioSource>();
+            }
+            else
+            {
+                // Retrieve the AudioSources from the AudioManager GameObject
+                this.keySound = AudioManager.transform.Find("TrappedKeyAudioSource").GetComponent<AudioSource>();
+            }
+        }
+    }
+
+    // This method allows the correct versions of LoadAudio to run (namely for testing)
+    public void SetAudioType(string audioType)
+    {
+        this.audioType = audioType;
+    }
+
+    // This method allows different versions of the class to run; testing/real versions
+    public void SetType(string type)
     {
         this.type = type;
     }

@@ -11,3 +11,5 @@ Further progress has been made in the project plan document, going into full det
 Finalised the project plan word document then converted it into a LaTex file. Fully implemented the abstract, timeline, bibliography and risks.
 
 Implemented the base character movement and key interactions/door mechanics. Currently opens the door when a regular key is obtained and does nothing when the booby trapped door is obtained.
+
+The keys now play a sound upon collection depending on which type of key it was. Collecting a trapped key no changes the players state to become exposed. The player begins by starting in the roaming state.
