@@ -26,21 +26,28 @@ public class RandomKeyAssigner : MonoBehaviour
         GameObject doorObject = GameObject.Find("Door");
         Door door = doorObject.GetComponent<Door>();
 
+        // Try to find the player character in the scene
+        GameObject playerObj = GameObject.Find("Player");
+        Player pstates = playerObj.GetComponent<Player>();
+
         if (assignedKey is RegularKey regularKey)
         {
             this.audioType = "r";
             LoadAudio();
-            Debug.Log("Adding door as observer and sound to RegularKey");
             regularKey.AddObserver(door);
+            Debug.Log("Added door as observer to RegularKey");
             regularKey.SetAudio(keySound);
+            Debug.Log("Added sound to RegularKey");
         }
 
         if (assignedKey is BoobyTrappedKey trappedKey)
         {
             this.audioType = "t";
             LoadAudio();
-            Debug.Log("Adding sound to BoobyTrappedKey");
+            trappedKey.AddObserver(pstates);
+            Debug.Log("Added player as observer to TrappedKey");
             trappedKey.SetAudio(keySound);
+            Debug.Log("Added sound to TrappedKey");
         }
     }
 

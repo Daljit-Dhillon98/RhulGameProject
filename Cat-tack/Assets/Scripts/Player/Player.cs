@@ -1,0 +1,45 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour, IKeyObserver
+{
+    private IPlayerState currentState;
+
+    public IPlayerState CurrentState => currentState;  // Expose the current state for testing
+
+    void Start()
+    {
+        // Start in roaming state
+        currentState = new PlayerRoamingState();
+        currentState.EnterState(this);
+    }
+
+    public void SetState(IPlayerState newState)
+    {
+        currentState.ExitState(this);
+        currentState = newState;
+        currentState.EnterState(this);
+    }
+
+    public void ToggleHiddenState()
+    {
+        if (currentState is PlayerHiddenState)
+        {
+            // Transition from hidden to roaming
+            Debug.Log("Player is exiting the hidden state and returning to roaming.");
+            SetState(new PlayerRoamingState());
+        }
+        else
+        {
+            // Transition from roaming to hidden
+            Debug.Log("Player is entering the hidden state.");
+            SetState(new PlayerHiddenState());
+        }
+    }
+
+    public void OnKeyCollected()
+    {
+        SetState(new PlayerExposedState());
+    }
+}
