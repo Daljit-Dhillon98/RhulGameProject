@@ -5,4 +5,5 @@ using UnityEngine;
 public interface IPlayerInput
 {
     bool GetKey(KeyCode key);
+    float GetAxis(string axisName);
 }
