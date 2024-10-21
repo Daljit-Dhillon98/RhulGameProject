@@ -8,10 +8,11 @@ public class Player : MonoBehaviour, IKeyObserver
 
     public IPlayerState CurrentState => currentState;  // Expose the current state for testing
 
-    public Player()
+    void Start()
     {
-        // The door starts in the closed state
+        // Start in roaming state
         currentState = new PlayerRoamingState();
+        currentState.EnterState(this);
     }
 
     public void SetState(IPlayerState newState)
