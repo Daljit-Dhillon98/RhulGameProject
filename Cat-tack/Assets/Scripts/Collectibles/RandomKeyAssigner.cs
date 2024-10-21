@@ -34,18 +34,20 @@ public class RandomKeyAssigner : MonoBehaviour
         {
             this.audioType = "r";
             LoadAudio();
-            Debug.Log("Adding door as observer and sound to RegularKey");
             regularKey.AddObserver(door);
+            Debug.Log("Added door as observer to RegularKey");
             regularKey.SetAudio(keySound);
+            Debug.Log("Added sound to RegularKey");
         }
 
         if (assignedKey is BoobyTrappedKey trappedKey)
         {
             this.audioType = "t";
             LoadAudio();
-            Debug.Log("Adding player as observer and sound to BoobyTrappedKey");
             trappedKey.AddObserver(pstates);
+            Debug.Log("Added player as observer to TrappedKey");
             trappedKey.SetAudio(keySound);
+            Debug.Log("Added sound to TrappedKey");
         }
     }
 

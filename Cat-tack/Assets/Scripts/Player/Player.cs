@@ -30,7 +30,7 @@ public class Player : MonoBehaviour, IKeyObserver
             Debug.Log("Player is exiting the hidden state and returning to roaming.");
             SetState(new PlayerRoamingState());
         }
-        else if (currentState is PlayerRoamingState)
+        else
         {
             // Transition from roaming to hidden
             Debug.Log("Player is entering the hidden state.");

@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class HiddenObject : MonoBehaviour
 {
+    public IPlayerInput input;
     private bool playerIsNear = false;
 
     // Update is called once per frame
@@ -17,11 +18,15 @@ public class HiddenObject : MonoBehaviour
             {
                 player.ToggleHiddenState();  // Let the player handle state toggling
             }
+            else
+            {
+                Debug.Log("Player obj not found");
+            }
         }
     }
 
     // Detect when the player is near the hidden object
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
@@ -30,7 +35,7 @@ public class HiddenObject : MonoBehaviour
     }
 
     // Detect when the player leaves the hidden object
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {
