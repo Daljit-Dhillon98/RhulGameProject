@@ -15,6 +15,12 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         agent = GetComponent<NavMeshAgent>();
         roamingTimer = roamingInterval;
         SetNewRoamingDestination();
+
+        // Setting the AI entity as an observer of the Player
+        Player player = FindObjectOfType<Player>();
+        AIRoaming aiEntity = FindObjectOfType<AIRoaming>();
+
+        player.AddObserver(aiEntity);
     }
 
     void Update()
