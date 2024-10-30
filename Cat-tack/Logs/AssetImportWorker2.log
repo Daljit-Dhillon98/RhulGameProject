@@ -1,0 +1,722 @@
+Using pre-set license
+Built from '2022.3/staging' branch; Version is '2022.3.30f1 (70558241b701) revision 7361922'; Using compiler version '192829333'; Build Type 'Release'
+OS: 'Windows 11  (10.0.22621) 64bit Core' Language: 'en' Physical Memory: 7631 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\2022.3.30f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker2
+-projectPath
+C:/Users/dalji/Final year project/PROJECT/Cat-tack
+-logFile
+Logs/AssetImportWorker2.log
+-srvPort
+56896
+Successfully changed project path to: C:/Users/dalji/Final year project/PROJECT/Cat-tack
+C:/Users/dalji/Final year project/PROJECT/Cat-tack
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [5032] Host "[IP] 192.168.56.1 [Port] 0 [Flags] 2 [Guid] 2090617165 [EditorId] 2090617165 [Version] 1048832 [Id] WindowsEditor(7,PinguTop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+
+Player connection [5032] Host "[IP] 192.168.56.1 [Port] 0 [Flags] 2 [Guid] 2090617165 [EditorId] 2090617165 [Version] 1048832 [Id] WindowsEditor(7,PinguTop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+
+[Physics::Module] Initialized MultithreadedJobDispatcher with 11 workers.
+Refreshing native plugins compatible for Editor in 72.37 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 2022.3.30f1 (70558241b701)
+[Subsystems] Discovering subsystems at path C:/Program Files/2022.3.30f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/dalji/Final year project/PROJECT/Cat-tack/Assets
+GfxDevice: creating device client; threaded=0; jobified=0
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: AMD Radeon(TM) Graphics (ID=0x1636)
+    Vendor:   ATI
+    VRAM:     3815 MB
+    Driver:   27.20.14078.1002
+Initialize mono
+Mono path[0] = 'C:/Program Files/2022.3.30f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/2022.3.30f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/2022.3.30f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56800
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/2022.3.30f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.011892 seconds.
+- Loaded All Assemblies, in  0.762 seconds
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.498 seconds
+Domain Reload Profiling: 1259ms
+	BeginReloadAssembly (337ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (3ms)
+	RebuildCommonClasses (59ms)
+	RebuildNativeTypeToScriptingClass (26ms)
+	initialDomainReloadingComplete (93ms)
+	LoadAllAssembliesAndSetupDomain (244ms)
+		LoadAssemblies (331ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (241ms)
+			TypeCache.Refresh (237ms)
+				TypeCache.ScanAssembly (212ms)
+			ScanForSourceGeneratedMonoScriptInfo (1ms)
+			ResolveRequiredComponents (2ms)
+	FinalizeReload (500ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (384ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (17ms)
+			SetLoadedEditorAssemblies (13ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (5ms)
+			ProcessInitializeOnLoadAttributes (265ms)
+			ProcessInitializeOnLoadMethodAttributes (84ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.728 seconds
+Refreshing native plugins compatible for Editor in 19.78 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  1.373 seconds
+Domain Reload Profiling: 3099ms
+	BeginReloadAssembly (327ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (13ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (38ms)
+	RebuildCommonClasses (48ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (65ms)
+	LoadAllAssembliesAndSetupDomain (1265ms)
+		LoadAssemblies (993ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (487ms)
+			TypeCache.Refresh (421ms)
+				TypeCache.ScanAssembly (372ms)
+			ScanForSourceGeneratedMonoScriptInfo (53ms)
+			ResolveRequiredComponents (10ms)
+	FinalizeReload (1374ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (994ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (13ms)
+			SetLoadedEditorAssemblies (11ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (109ms)
+			ProcessInitializeOnLoadAttributes (815ms)
+			ProcessInitializeOnLoadMethodAttributes (38ms)
+			AfterProcessingInitializeOnLoad (9ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (10ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.17 seconds
+Refreshing native plugins compatible for Editor in 6.71 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3832 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 53 unused Assets / (1.8 MB). Loaded Objects now: 4280.
+Memory consumption went from 154.9 MB to 153.1 MB.
+Total: 6.127700 ms (FindLiveObjects: 0.575300 ms CreateObjectMapping: 0.259200 ms MarkObjects: 4.436400 ms  DeleteObjects: 0.855000 ms)
+
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 9a22284fe3817be447336de3de66b15e -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 58430.544946 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-13.wav
+  artifactKey: Guid(72127805eb2bc4e7fbf2e02eca266cfa) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-13.wav using Guid(72127805eb2bc4e7fbf2e02eca266cfa) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '5f8344a5984d7c1c0213a39350d592e7') in 0.275618 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000149 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-40.wav
+  artifactKey: Guid(0994c12e202f342459a4212e7287f7e8) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-40.wav using Guid(0994c12e202f342459a4212e7287f7e8) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '651e4a3f1df5792d2f3073191f43bb91') in 0.111488 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Scripts/Player/PlayerMovement.cs
+  artifactKey: Guid(73b1dbff2e49fbf47ad9c0f109b0ab0e) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Player/PlayerMovement.cs using Guid(73b1dbff2e49fbf47ad9c0f109b0ab0e) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '3228682c280970215d5ddd4b216d5a32') in 0.043533 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000161 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-31.wav
+  artifactKey: Guid(cf6c0e7fbef9449c98a0cdb5ea0c4d9f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-31.wav using Guid(cf6c0e7fbef9449c98a0cdb5ea0c4d9f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '12e7c648574475a4abe1f3e8ea9b9258') in 0.104234 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Prefab/Aura Smoke.prefab
+  artifactKey: Guid(778a281a2188fc24aab47c804de7dc83) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Prefab/Aura Smoke.prefab using Guid(778a281a2188fc24aab47c804de7dc83) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '8f1deeaf10977eb978ccdbd431047316') in 0.221400 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 10
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-35.wav
+  artifactKey: Guid(89e6bc608da7b47d4914f3d9c2484e48) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-35.wav using Guid(89e6bc608da7b47d4914f3d9c2484e48) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'c27a958167c9d6c826555eb1ee3fabe6') in 0.104350 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000035 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Smoke/Smoke.mat
+  artifactKey: Guid(c178d2abf3fb1ec4bb9f75948e63efff) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Smoke/Smoke.mat using Guid(c178d2abf3fb1ec4bb9f75948e63efff) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ee9dc729f756d6c4c2544bf3e83731c6') in 0.159679 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Trail_ 1.tiff
+  artifactKey: Guid(f316856648304c04894a3e47462902be) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Trail_ 1.tiff using Guid(f316856648304c04894a3e47462902be) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e5a37067a484687ce3ab662cca3998aa') in 0.106200 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Tests/PlayerTests/PlayerObjectInteractionTests.cs
+  artifactKey: Guid(d0b8c9180291f9445a7b174663dc42b7) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Tests/PlayerTests/PlayerObjectInteractionTests.cs using Guid(d0b8c9180291f9445a7b174663dc42b7) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'c7e1ffe82e3e0d0ebef1018c6a02975f') in 0.030138 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Lightning.tiff
+  artifactKey: Guid(b0ce1a4a06f4baf429177b4275d55064) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Lightning.tiff using Guid(b0ce1a4a06f4baf429177b4275d55064) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '3263678144af98441db6f90fbd82f34e') in 0.048067 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-39.wav
+  artifactKey: Guid(3becec1909f194046945d85ac1077772) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-39.wav using Guid(3becec1909f194046945d85ac1077772) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '9494cefaf1cbc7d28593505a4677ddf2') in 0.107334 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000048 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Smoke.mat
+  artifactKey: Guid(c3f1564b141486448b9fb1106e2121b1) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Smoke.mat using Guid(c3f1564b141486448b9fb1106e2121b1) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ada704075b2232110db971b28bcbea05') in 0.041091 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Stars.mat
+  artifactKey: Guid(297a210d0b7846c46be51f03d84e30d3) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Stars.mat using Guid(297a210d0b7846c46be51f03d84e30d3) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e8f5a7518dd674b7e45e0d0d57ee346d') in 0.056966 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000053 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Smoke.mat
+  artifactKey: Guid(073e2f9b733ce3245b83dcfeb515637d) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Smoke.mat using Guid(073e2f9b733ce3245b83dcfeb515637d) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'fc208a1d8a06c008941be0c02e8b1918') in 0.046311 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Crit_2.png
+  artifactKey: Guid(776309fd5dde51940a122c95cc7de8d6) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Crit_2.png using Guid(776309fd5dde51940a122c95cc7de8d6) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '844571f5c5f901f1e0d634a08554a68e') in 0.054586 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000038 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Trail.mat
+  artifactKey: Guid(878664e417ee6654f876b0caca72c895) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Trail.mat using Guid(878664e417ee6654f876b0caca72c895) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '47afcb985d8b53328cb6ce849748c46c') in 0.039316 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000051 seconds.
+  path: Assets/Scripts/Collectibles/HiddenObject.cs
+  artifactKey: Guid(8238fac0469bdc441ae71cc9edfb1411) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Collectibles/HiddenObject.cs using Guid(8238fac0469bdc441ae71cc9edfb1411) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '53fb471d2c9569587804c259ac40d3a6') in 0.025872 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Scenes/SampleScene.unity
+  artifactKey: Guid(9fc0d4010bbf28b4594072e72b8655ab) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scenes/SampleScene.unity using Guid(9fc0d4010bbf28b4594072e72b8655ab) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '7e09aaf63aacaefb28d044c2140bd494') in 0.021773 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Floor/Floor.mat
+  artifactKey: Guid(b6235ce22ba07a143b5ca83fc2745b4c) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Floor/Floor.mat using Guid(b6235ce22ba07a143b5ca83fc2745b4c) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '11844d0037c72c90e57389d6d5b710c6') in 0.149647 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/Scripts/Player/Player.cs
+  artifactKey: Guid(709c82d8e9074174d8a1c7acf7f3449d) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Player/Player.cs using Guid(709c82d8e9074174d8a1c7acf7f3449d) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ba6b5dcfe4093858bc9d3a499d174b0a') in 0.022953 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000054 seconds.
+  path: Assets/Scripts/Player/PlayerInput.cs
+  artifactKey: Guid(eee0bb5c75ce354499b82dac5921c533) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Player/PlayerInput.cs using Guid(eee0bb5c75ce354499b82dac5921c533) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'cdc1e01d10dad8b65843caec234c3154') in 0.022977 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000040 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-26.wav
+  artifactKey: Guid(7bd6b897eb5ca4b7d88a205c4a51640c) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-26.wav using Guid(7bd6b897eb5ca4b7d88a205c4a51640c) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '9fe6eee2dc417417e8301686054e26d6') in 0.092647 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Scripts/Player/IPlayerState.cs
+  artifactKey: Guid(71c517061479fd94f8d15179daa6c193) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Player/IPlayerState.cs using Guid(71c517061479fd94f8d15179daa6c193) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'd7e8b4485aa677c62cfc2b9b2dc8186f') in 0.029652 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000069 seconds.
+  path: Assets/Tests/PlayerTests/MockPlayerInput.cs
+  artifactKey: Guid(9ec5979b5461c894290980d88606ee08) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Tests/PlayerTests/MockPlayerInput.cs using Guid(9ec5979b5461c894290980d88606ee08) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '65ef9e9e58afbd36873324536a22d239') in 0.031822 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Documentation/Readme IMPORTANT.txt
+  artifactKey: Guid(6127b8bddef574a49a978fc45836c5b0) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Documentation/Readme IMPORTANT.txt using Guid(6127b8bddef574a49a978fc45836c5b0) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '71cb60ce7c369e5e5b856d93ef44114d') in 0.034449 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Smoke/Sparks.mat
+  artifactKey: Guid(118ec1fadbfcbe84295f525fd0639e09) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Smoke/Sparks.mat using Guid(118ec1fadbfcbe84295f525fd0639e09) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'aa3c00abc9ff3e5d5d1d4b9bdbdd26f3') in 0.031971 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000040 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-17.wav
+  artifactKey: Guid(b9eff218e132a4e76be78840eca96fb2) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-17.wav using Guid(b9eff218e132a4e76be78840eca96fb2) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '87c2c05b613acb758bf77c9f5425151e') in 0.102673 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Floor/Texture/Albedo.png
+  artifactKey: Guid(b2ee15c7744aecc49b7b13f788755b90) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Floor/Texture/Albedo.png using Guid(b2ee15c7744aecc49b7b13f788755b90) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ca5b65002375a5034812946a0f3f6b86') in 0.036378 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-37.wav
+  artifactKey: Guid(a931da70ee74947d5a047de583170ade) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-37.wav using Guid(a931da70ee74947d5a047de583170ade) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'd29f7c63033d3721bf31597ff42ce41a') in 0.093876 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Sparks.mat
+  artifactKey: Guid(e76a1cfa2bbd2a94b826939d7f681589) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Sparks.mat using Guid(e76a1cfa2bbd2a94b826939d7f681589) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '4521e83ba380230837da491d977a6ae3') in 0.046744 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000049 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Prefab/Aura .prefab
+  artifactKey: Guid(0e1cda1849280884a99fa85ea45ffbbc) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Prefab/Aura .prefab using Guid(0e1cda1849280884a99fa85ea45ffbbc) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '43adda55cac6845e5eae55cf0368dc0a') in 0.089557 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 6
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Documentation/Readme IMPORTANT.pdf
+  artifactKey: Guid(258977ece140643429c23854b411f53f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Documentation/Readme IMPORTANT.pdf using Guid(258977ece140643429c23854b411f53f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '20d7ebad7a6c13522cef8556e8f84890') in 0.021427 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000046 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-28.wav
+  artifactKey: Guid(79180f511d89441b9aa23ccae1992fe0) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-28.wav using Guid(79180f511d89441b9aa23ccae1992fe0) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e10a9edc9810957d86100e2743ef323d') in 0.106531 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Scene Demo/Scene Demo Auras_Profiles/PP Volumen Profile.asset
+  artifactKey: Guid(9fca554738237be4984f074c3c5f85eb) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Scene Demo/Scene Demo Auras_Profiles/PP Volumen Profile.asset using Guid(9fca554738237be4984f074c3c5f85eb) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'f05eb85c91b741ee5a7bacbc12885240') in 0.060017 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000035 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-08.wav
+  artifactKey: Guid(4e1ff8faed12a475eba9be0e46072269) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-08.wav using Guid(4e1ff8faed12a475eba9be0e46072269) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e01da6677819be0bc7ce6f266459c8dd') in 0.105354 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-24.wav
+  artifactKey: Guid(657578e4be6b64dbf9b09deada272e55) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-24.wav using Guid(657578e4be6b64dbf9b09deada272e55) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '9b04c89a0b86b9b43a3ad3cda02a4330') in 0.106250 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000052 seconds.
+  path: Assets/Scripts/Collectibles/Collectible.cs
+  artifactKey: Guid(be812eb2d0796694aa255cd75cbb4727) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Scripts/Collectibles/Collectible.cs using Guid(be812eb2d0796694aa255cd75cbb4727) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ff80dfbb4c6bb82a771788233f048fb1') in 0.022453 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000050 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke 1.mat
+  artifactKey: Guid(12b4de4c8f8863c42afcfc20ba75838f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke 1.mat using Guid(12b4de4c8f8863c42afcfc20ba75838f) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: '00df13a98c248a0fbe037bb61d190fdf') in 0.043839 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Gradient.png
+  artifactKey: Guid(eca5725b6f9e3454a937f6319ba27572) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Gradient.png using Guid(eca5725b6f9e3454a937f6319ba27572) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'fbff7f5463a9297095795bad138fe7a4') in 0.054965 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-25.wav
+  artifactKey: Guid(5fdb13d3756c84fecac96f5a2d124370) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-25.wav using Guid(5fdb13d3756c84fecac96f5a2d124370) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e939237c6d7a5df6d2d5beaad5b2a37a') in 0.108006 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000059 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-02.wav
+  artifactKey: Guid(dc6614beca09347ec9b258f12d154bdd) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-02.wav using Guid(dc6614beca09347ec9b258f12d154bdd) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e619f38d2134dd7d70f692adc07a9de6') in 0.103112 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000049 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Scene Demo/Scene Demo Auras FREE.unity
+  artifactKey: Guid(821dd69c5285f12448c16c3f785b5061) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Scene Demo/Scene Demo Auras FREE.unity using Guid(821dd69c5285f12448c16c3f785b5061) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'e8a86aac9269029cea74438bbd9ee75d') in 0.022332 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000084 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-05.wav
+  artifactKey: Guid(b99da9a57308d4ba1bee1cf1d9038376) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-05.wav using Guid(b99da9a57308d4ba1bee1cf1d9038376) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ceb6df5ea83b13e5b7419e86de447404') in 0.109331 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000045 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Fire_.png
+  artifactKey: Guid(4b298caec9901ee41a492250bce71144) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Textures/3-Fire_.png using Guid(4b298caec9901ee41a492250bce71144) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'ae99b58c5ef5d040cd1f6b400c285924') in 0.033077 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-47.wav
+  artifactKey: Guid(d46323e22e74e46baa241cbf48c85671) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)
+Start importing Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-47.wav using Guid(d46323e22e74e46baa241cbf48c85671) Importer(2089858483,0ecaa5967403d082aa24f35e1b516d23)  -> (artifact id: 'fd42e6a8eb11c0c6ec49375804f2ca56') in 0.093927 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 579.922128 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Buff.mat
+  artifactKey: Guid(1e5f834cdb71af74d9e2b73c84cfee1b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Buff.mat using Guid(1e5f834cdb71af74d9e2b73c84cfee1b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '233da89b072f56dc76921e14d3ba8259') in 0.225589 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000078 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Smoke.mat
+  artifactKey: Guid(073e2f9b733ce3245b83dcfeb515637d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Smoke.mat using Guid(073e2f9b733ce3245b83dcfeb515637d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'edf60cb082cb63d5c35b1846f8829d10') in 0.042291 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000050 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Stars.mat
+  artifactKey: Guid(297a210d0b7846c46be51f03d84e30d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Stars.mat using Guid(297a210d0b7846c46be51f03d84e30d3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'f43234ec89a2285c327a6b256a7ed21d') in 0.048857 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Sparks.mat
+  artifactKey: Guid(85fc1d159c96b18479103f40b0c2b01f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Sparks.mat using Guid(85fc1d159c96b18479103f40b0c2b01f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0e525f6a7387b84f1278ee00e80ba386') in 0.024607 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Sparks.mat
+  artifactKey: Guid(51bcc66afdb76574fb49707eb56b5242) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Sparks.mat using Guid(51bcc66afdb76574fb49707eb56b5242) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '28a2a54975ffbd8f03e2d7a4be30d7e4') in 0.027549 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/FacePickerHDRP.mat
+  artifactKey: Guid(a53ef0dd76f2fe74eb5f43267d7c0195) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/FacePickerHDRP.mat using Guid(a53ef0dd76f2fe74eb5f43267d7c0195) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'cec5e2f886ead45806d3808d16ad1804') in 0.027206 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000034 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Flash.mat
+  artifactKey: Guid(5feeca24152b828409a8d41c5f52ccab) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Flash.mat using Guid(5feeca24152b828409a8d41c5f52ccab) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '60ee4cd0588c40fbb23472252353651a') in 0.013203 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/StandardVertexColorHDRP.mat
+  artifactKey: Guid(c35693c079f3840f7938a4a323096e84) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/StandardVertexColorHDRP.mat using Guid(c35693c079f3840f7938a4a323096e84) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dc0783b01f7a9f151b84e24e282e38f2') in 0.013121 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000033 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/Trigger.mat
+  artifactKey: Guid(a1e97cbf2538241b691aae8243b5fb10) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/Trigger.mat using Guid(a1e97cbf2538241b691aae8243b5fb10) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '9fad26054eda2b0dfd7a23d224802d14') in 0.092757 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000045 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/Collider.mat
+  artifactKey: Guid(bbb235fff4f48426b863b36058ab66d2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/Collider.mat using Guid(bbb235fff4f48426b863b36058ab66d2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '08d02068521d863a7483c5c5ab0ced9a') in 0.043021 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000065 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Sparks.mat
+  artifactKey: Guid(8eae2c0937d801b45b3bec88ffe312e7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Sparks.mat using Guid(8eae2c0937d801b45b3bec88ffe312e7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'b3b9f3282a46e3c66b82cbe5f8ab1dbd') in 0.025248 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Sparks.mat
+  artifactKey: Guid(e76a1cfa2bbd2a94b826939d7f681589) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Sparks.mat using Guid(e76a1cfa2bbd2a94b826939d7f681589) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd4c8458eeadf34a9b534b6e0df682ff4') in 0.024690 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/VertexPicker.mat
+  artifactKey: Guid(30a8575e1d4cc4e01a88ffbf4f973d80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/VertexPicker.mat using Guid(30a8575e1d4cc4e01a88ffbf4f973d80) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd7702a4a8fc6cbbfc23e7a9e0efeba26') in 0.026501 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke.mat
+  artifactKey: Guid(d630578da64d6c84da9e9edff43e7446) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke.mat using Guid(d630578da64d6c84da9e9edff43e7446) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '7c4fbaef62d176b64e75d766d37dad8a') in 0.022368 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Sparks.mat
+  artifactKey: Guid(60739d52054d30d43a649c4513d2faf0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Sparks.mat using Guid(60739d52054d30d43a649c4513d2faf0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'b25e323ae246dfe0b62999521f72f6e9') in 0.012861 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000032 seconds.
+  path: Packages/com.unity.probuilder/Content/Resources/Materials/StandardVertexColorLWRP.mat
+  artifactKey: Guid(077a003b1de1e4c35923be7a21b5d948) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Packages/com.unity.probuilder/Content/Resources/Materials/StandardVertexColorLWRP.mat using Guid(077a003b1de1e4c35923be7a21b5d948) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0ded5cec4a520331b09e0c17c3f56bcb') in 0.010484 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000037 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Smoke.mat
+  artifactKey: Guid(be571e472b7e4aa47bce7a2621e7de7a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Buff/Smoke.mat using Guid(be571e472b7e4aa47bce7a2621e7de7a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'db4eb68e433bb7f3f6fa79cfc4364d35') in 0.014590 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Trail.mat
+  artifactKey: Guid(878664e417ee6654f876b0caca72c895) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Trail.mat using Guid(878664e417ee6654f876b0caca72c895) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '41003487934b068b954f51f2aab7ea65') in 0.035750 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Shockwave.mat
+  artifactKey: Guid(26e7077e70a538a49805a489aa528351) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Stun/Shockwave.mat using Guid(26e7077e70a538a49805a489aa528351) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '6b3ebd1e8e3a74d987e7c390f79369f8') in 0.023327 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Smoke.mat
+  artifactKey: Guid(c3f1564b141486448b9fb1106e2121b1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Burn/Smoke.mat using Guid(c3f1564b141486448b9fb1106e2121b1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '32b8453ad468c132cb7ba8faf97a3c62') in 0.021690 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000036 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke 1.mat
+  artifactKey: Guid(12b4de4c8f8863c42afcfc20ba75838f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura/Smoke 1.mat using Guid(12b4de4c8f8863c42afcfc20ba75838f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '3584fc9e2d74fc92b0ab0ef97ad9d9c9') in 0.031991 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Lightning.mat
+  artifactKey: Guid(9ccb6f2bdece5d64bb204d812dadf275) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Matthew Guz/Status Effects and Auras FREE/Materials/Aura Lightning/Lightning.mat using Guid(9ccb6f2bdece5d64bb204d812dadf275) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'e5d7f6d2db4aa9afa49edb3dfed0b5bd') in 0.025128 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+TcpMessagingSession - receive error: operation aborted. errorcode: 995, details: The I/O operation has been aborted because of either a thread exit or an application request.
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0
