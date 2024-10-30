@@ -6,7 +6,7 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform player;          // The player's transform
     public Vector3 offset;            // Offset from the player
-    public float mouseSensitivity = 100f;  // Sensitivity for mouse movement
+    public float mouseSensitivity = 400f;  // Sensitivity for mouse movement
 
     private float pitch = 0f;         // Vertical rotation (up and down)
     private float yaw = 0f;           // Horizontal rotation (left and right)
