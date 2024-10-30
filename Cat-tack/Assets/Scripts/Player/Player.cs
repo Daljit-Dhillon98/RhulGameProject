@@ -25,6 +25,7 @@ public class Player : MonoBehaviour, IKeyObserver
         // Notify observers if entering the exposed state
         if (newState is PlayerExposedState)
         {
+            Debug.Log(currentState.ToString());
             NotifyExposedObservers();
         }
     }
