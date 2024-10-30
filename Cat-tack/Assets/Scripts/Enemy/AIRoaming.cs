@@ -22,9 +22,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 
         // Setting the AI entity as an observer of the Player
         player = FindObjectOfType<Player>();
-        AIRoaming aiEntity = FindObjectOfType<AIRoaming>();
-
-        player.AddObserver(aiEntity);
+        player.AddObserver(this);
     }
 
     void Update()
@@ -77,6 +75,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     public void OnPlayerExposed(Vector3 playerPosition)
     {
         isChasingPlayer = true;
+        agent.SetDestination(playerPosition);
     }
 
     // Detect when the player enters the AI detection radius
