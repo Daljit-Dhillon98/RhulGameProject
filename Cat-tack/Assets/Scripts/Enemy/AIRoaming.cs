@@ -6,12 +6,13 @@ using UnityEngine.AI;
 public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 {
     public NavMeshAgent agent;
-    public Transform player;  // Set this in the Inspector by dragging the Player object
+    public Transform playerTransform;  // Reference to the Player's Transform, set in Inspector
     public float roamingRadius = 10f;
     public float roamingInterval = 5f;
     public float chaseDistance = 15f;  // Distance to start chasing
     private float roamingTimer;
     private bool isChasingPlayer = false;
+    private Player player;  // Reference to the player script to manage state
 
     void Start()
     {
@@ -20,7 +21,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         SetNewRoamingDestination();
 
         // Setting the AI entity as an observer of the Player
-        Player player = FindObjectOfType<Player>();
+        player = FindObjectOfType<Player>();
         AIRoaming aiEntity = FindObjectOfType<AIRoaming>();
 
         player.AddObserver(aiEntity);
@@ -60,9 +61,9 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 
     void ChasePlayer()
     {
-        if (Vector3.Distance(transform.position, player.position) <= chaseDistance)
+        if (Vector3.Distance(transform.position, playerTransform.position) <= chaseDistance)
         {
-            agent.SetDestination(player.position);
+            agent.SetDestination(playerTransform.position);
         }
         else
         {
@@ -76,5 +77,16 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     public void OnPlayerExposed(Vector3 playerPosition)
     {
         isChasingPlayer = true;
+    }
+
+    // Detect when the player enters the AI detection radius
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            // Set the player to the exposed state when detected
+            player.SetState(new PlayerExposedState());
+            Debug.Log("Player is exposed.");
+        }
     }
 }
