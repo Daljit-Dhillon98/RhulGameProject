@@ -5,6 +5,7 @@ using UnityEngine;
 public class Player : MonoBehaviour, IKeyObserver
 {
     private IPlayerState currentState;
+    private List<IPlayerStateObserver> observers = new List<IPlayerStateObserver>();
 
     public IPlayerState CurrentState => currentState;  // Expose the current state for testing
 
@@ -20,6 +21,12 @@ public class Player : MonoBehaviour, IKeyObserver
         currentState.ExitState(this);
         currentState = newState;
         currentState.EnterState(this);
+
+        // Notify observers if entering the exposed state
+        if (newState is PlayerExposedState)
+        {
+            NotifyExposedObservers();
+        }
     }
 
     public void ToggleHiddenState()
@@ -41,5 +48,19 @@ public class Player : MonoBehaviour, IKeyObserver
     public void OnKeyCollected()
     {
         SetState(new PlayerExposedState());
+    }
+
+    public void AddObserver(IPlayerStateObserver observer)
+    {
+        observers.Add(observer);
+    }
+
+    private void NotifyExposedObservers()
+    {
+        Vector3 playerPosition = transform.position;
+        foreach (var observer in observers)
+        {
+            observer.OnPlayerExposed(playerPosition);
+        }
     }
 }
