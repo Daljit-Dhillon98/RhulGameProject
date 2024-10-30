@@ -2,13 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+
 public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 {
     public NavMeshAgent agent;
+    public Transform player;  // Set this in the Inspector by dragging the Player object
     public float roamingRadius = 10f;
     public float roamingInterval = 5f;
+    public float chaseDistance = 15f;  // Distance to start chasing
     private float roamingTimer;
-    private bool alerted = false;
+    private bool isChasingPlayer = false;
 
     void Start()
     {
@@ -25,14 +28,25 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 
     void Update()
     {
-        if (!alerted)
+        if (isChasingPlayer)
         {
-            roamingTimer -= Time.deltaTime;
-            if (roamingTimer <= 0f)
-            {
-                SetNewRoamingDestination();
-                roamingTimer = roamingInterval;
-            }
+            ChasePlayer();
+        }
+        else
+        {
+            Roam();
+        }
+    }
+
+    void Roam()
+    {
+        roamingTimer -= Time.deltaTime;
+
+        // Set a new roaming destination when the timer reaches zero
+        if (roamingTimer <= 0f)
+        {
+            SetNewRoamingDestination();
+            roamingTimer = roamingInterval;
         }
     }
 
@@ -44,10 +58,23 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         agent.SetDestination(hit.position);
     }
 
+    void ChasePlayer()
+    {
+        if (Vector3.Distance(transform.position, player.position) <= chaseDistance)
+        {
+            agent.SetDestination(player.position);
+        }
+        else
+        {
+            // Stop chasing and return to roaming when the player is out of range
+            isChasingPlayer = false;
+            SetNewRoamingDestination();
+        }
+    }
+
     // Observer method: Called when the player enters the exposed state
     public void OnPlayerExposed(Vector3 playerPosition)
     {
-        alerted = true;
-        agent.SetDestination(playerPosition);
+        isChasingPlayer = true;
     }
 }
