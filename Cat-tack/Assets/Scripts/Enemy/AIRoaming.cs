@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-
-public class AIRoaming : MonoBehaviour
+public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 {
     public NavMeshAgent agent;
     public float roamingRadius = 10f;
     public float roamingInterval = 5f;
     private float roamingTimer;
+    private bool alerted = false;
 
     void Start()
     {
@@ -19,11 +19,14 @@ public class AIRoaming : MonoBehaviour
 
     void Update()
     {
-        roamingTimer -= Time.deltaTime;
-        if (roamingTimer <= 0f)
+        if (!alerted)
         {
-            SetNewRoamingDestination();
-            roamingTimer = roamingInterval;
+            roamingTimer -= Time.deltaTime;
+            if (roamingTimer <= 0f)
+            {
+                SetNewRoamingDestination();
+                roamingTimer = roamingInterval;
+            }
         }
     }
 
@@ -33,5 +36,12 @@ public class AIRoaming : MonoBehaviour
         randomDirection += transform.position;
         NavMesh.SamplePosition(randomDirection, out NavMeshHit hit, roamingRadius, NavMesh.AllAreas);
         agent.SetDestination(hit.position);
+    }
+
+    // Observer method: Called when the player enters the exposed state
+    public void OnPlayerExposed(Vector3 playerPosition)
+    {
+        alerted = true;
+        agent.SetDestination(playerPosition);
     }
 }
