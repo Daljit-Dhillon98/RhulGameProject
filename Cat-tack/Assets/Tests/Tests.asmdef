@@ -5,7 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "NewAssembly",
-        "TNRD.NSubstitute"
+        "TNRD.NSubstitute",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [
         "Editor"
