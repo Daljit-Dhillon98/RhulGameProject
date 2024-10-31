@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class IntroSceneController : MonoBehaviour
 {
-    public string nextSceneName = "Level";  // Set this to the name of your next scene
+    public string nextSceneName = "Level";  // Name of the level Scene
 
     void Update()
     {
