@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public IPlayerInput input;
+    public Transform cameraTransform;  // Reference to the main camera
     public float speed = 5f;  // Speed of movement, adjustable in the Inspector
     public float deceleration = 5f;  // Deceleration factor, adjustable in the Inspector
     private Vector3 movementDirection;  // Direction the player will move in
@@ -12,18 +13,23 @@ public class PlayerMovement : MonoBehaviour
 
     void Awake()
     {
-        // Get the Rigidbody component
         rb = GetComponent<Rigidbody>();
 
         // Ensure Rigidbody is not kinematic since we are using physics for movement
         if (rb != null)
         {
-            rb.isKinematic = false;  // Disable kinematic mode
-            rb.freezeRotation = true;  // Prevent the Rigidbody from rotating (optional, to avoid tilting)
+            rb.isKinematic = false;
+            rb.freezeRotation = true;  // Prevent rotation to avoid unwanted tilting
         }
 
         // Ensure input is assigned to a default implementation if not already set
-        input ??= new PlayerInput();  // Assign the default input implementation
+        input ??= new PlayerInput();
+
+        // Assign the main camera if it's not already assigned in the Inspector
+        if (cameraTransform == null)
+        {
+            cameraTransform = Camera.main.transform;
+        }
     }
 
     void Update()
@@ -33,44 +39,51 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        MovePlayer();   // Move the player based on input direction in FixedUpdate for physics
+        MovePlayer();  // Move the player based on input direction in FixedUpdate for physics
         DecelerateIfNoInput();  // Gradually decelerate if no input is given
     }
 
-    // HandleInput captures input from both axes for smooth, directional movement
     public void HandleInput()
     {
-        // Get horizontal and vertical input (for smoother directional movement)
-        float moveX = input.GetAxis("Horizontal");  // Left (-1) / Right (+1)
-        float moveZ = input.GetAxis("Vertical");    // Forward (+1) / Backward (-1)
+        // Get horizontal and vertical input
+        float moveX = input.GetAxis("Horizontal");
+        float moveZ = input.GetAxis("Vertical");
 
-        // Create a movement direction vector based on input
-        movementDirection = new Vector3(moveX, 0, moveZ).normalized;
+        // Calculate movement direction relative to the camera's orientation
+        Vector3 forward = cameraTransform.forward;
+        Vector3 right = cameraTransform.right;
+
+        // Ignore vertical component to keep movement horizontal
+        forward.y = 0;
+        right.y = 0;
+
+        forward.Normalize();
+        right.Normalize();
+
+        // Calculate the movement direction relative to the camera's forward and right directions
+        movementDirection = (forward * moveZ + right * moveX).normalized;
     }
 
-    // MovePlayer moves the player based on the input direction and speed using Rigidbody velocity
     public void MovePlayer()
     {
-        // Only move if there is input
+        // Move only if there is input
         if (movementDirection.magnitude > 0)
         {
-            // Move the player using Rigidbody's velocity
-            rb.velocity = movementDirection * speed + new Vector3(0, rb.velocity.y, 0);  // Preserve Y velocity for jumping or gravity
+            // Apply movement using Rigidbody velocity, maintaining Y velocity for gravity
+            rb.velocity = movementDirection * speed + new Vector3(0, rb.velocity.y, 0);
         }
     }
 
-    // Gradually decelerate the player when no keys are being pressed
     private void DecelerateIfNoInput()
     {
-        // If no input keys are pressed, gradually reduce the player's movement direction
+        // If no movement keys are pressed, gradually reduce velocity
         if (!input.GetKey(KeyCode.W) && !input.GetKey(KeyCode.A) &&
             !input.GetKey(KeyCode.S) && !input.GetKey(KeyCode.D))
         {
-            // Gradually decrease the player's velocity towards zero on the X and Z axes only
+            // Smoothly decrease velocity towards zero on the X and Z axes
             Vector3 currentVelocity = rb.velocity;
-            Vector3 targetVelocity = new Vector3(0, currentVelocity.y, 0);  // Target velocity (keeping Y-axis)
+            Vector3 targetVelocity = new Vector3(0, currentVelocity.y, 0);  // Preserve Y component
 
-            // Smoothly decelerate towards zero using Lerp for a gradual stop
             rb.velocity = Vector3.Lerp(currentVelocity, targetVelocity, deceleration * Time.fixedDeltaTime);
         }
     }
