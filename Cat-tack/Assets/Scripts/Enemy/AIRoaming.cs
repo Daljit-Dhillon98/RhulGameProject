@@ -13,10 +13,12 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     private float roamingTimer;
     private bool isChasingPlayer = false;
     private Player player;  // Reference to the player script to manage state
+    private Animator animator;  // Reference to Animator component
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();  // Get the Animator component
         roamingTimer = roamingInterval;
         SetNewRoamingDestination();
 
@@ -35,6 +37,9 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         {
             Roam();
         }
+
+        // Update the walking animation state based on movement
+        animator.SetBool("isWalking", agent.velocity.magnitude > 0.1f);
 
         // Rotate AI to face movement direction
         RotateToFaceMovement();
