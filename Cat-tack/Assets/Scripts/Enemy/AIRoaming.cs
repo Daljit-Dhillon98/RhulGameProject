@@ -35,6 +35,9 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         {
             Roam();
         }
+
+        // Rotate AI to face movement direction
+        RotateToFaceMovement();
     }
 
     void Roam()
@@ -51,6 +54,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 
     void SetNewRoamingDestination()
     {
+        // Generate a random point within the roaming radius and set it as the AI's destination
         Vector3 randomDirection = Random.insideUnitSphere * roamingRadius;
         randomDirection += transform.position;
         NavMesh.SamplePosition(randomDirection, out NavMeshHit hit, roamingRadius, NavMesh.AllAreas);
@@ -59,6 +63,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 
     void ChasePlayer()
     {
+        // Move towards the player's position if within chase distance
         if (Vector3.Distance(transform.position, playerTransform.position) <= chaseDistance)
         {
             agent.SetDestination(playerTransform.position);
@@ -71,11 +76,22 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         }
     }
 
+    void RotateToFaceMovement()
+    {
+        // Rotate to face the movement direction if the agent has velocity
+        if (agent.velocity.magnitude > 0)
+        {
+            // Adjust for the rotation offset by 90 degrees on the Y-axis
+            Quaternion targetRotation = Quaternion.LookRotation(agent.velocity.normalized) * Quaternion.Euler(0, 95, 0);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f); // Smooth rotation
+        }
+    }
+
     // Observer method: Called when the player enters the exposed state
     public void OnPlayerExposed(Vector3 playerPosition)
     {
         isChasingPlayer = true;
-        agent.SetDestination(playerPosition);
+        agent.SetDestination(playerPosition);  // Set destination to player's position when exposed
     }
 
     // Detect when the player enters the AI detection radius
