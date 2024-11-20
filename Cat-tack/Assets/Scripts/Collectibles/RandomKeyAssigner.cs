@@ -1,11 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class RandomKeyAssigner : MonoBehaviour
 {
     public IPlayerInput input;
     public GameObject AudioManager;  // Reference to the empty GameObject that holds the AudioSources
+    private TextMeshProUGUI keyInfoText;
+    private TextMeshProUGUI actionText;
 
     private AudioSource keySound;
     private Collectible assignedKey;
@@ -29,6 +33,22 @@ public class RandomKeyAssigner : MonoBehaviour
         // Try to find the player character in the scene
         GameObject playerObj = GameObject.Find("Player");
         Player pstates = playerObj.GetComponent<Player>();
+
+        GameObject canvas = GameObject.Find("MainCamera/Canvas");
+        if (canvas != null)
+        {
+            Transform descriptionTransform = canvas.transform.Find("Description");
+            if (descriptionTransform != null)
+            {
+                keyInfoText = descriptionTransform.GetComponent<TextMeshProUGUI>();
+            }
+
+            Transform actionTransform = canvas.transform.Find("Action");
+            if (actionTransform != null)
+            {
+                actionText = actionTransform.GetComponent<TextMeshProUGUI>();
+            }
+        }
 
         if (assignedKey is RegularKey regularKey)
         {
@@ -104,6 +124,8 @@ public class RandomKeyAssigner : MonoBehaviour
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
             assignedKey.Collect();  // Trigger key collection when spacebar is pressed
+            keyInfoText.text = $"";
+            actionText.text = $"";
             Destroy(gameObject);  // Destroys the GameObject to which this script is attached
         }
     }
@@ -120,6 +142,8 @@ public class RandomKeyAssigner : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             SetPlayerNear(true);  // Player is near the key
+            keyInfoText.text = $"A key that has a {assignedKey.Symbol} symbol and {assignedKey.Colour} colour";
+            actionText.text = $"Press 'Space' to pick up";
         }
     }
 
@@ -129,6 +153,8 @@ public class RandomKeyAssigner : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             SetPlayerNear(false);  // Player is no longer near the key
+            keyInfoText.text = $"";
+            actionText.text = $"";
         }
     }
 }
