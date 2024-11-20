@@ -20,7 +20,7 @@ public class RandomKeyAssigner : MonoBehaviour
         AudioManager = GameObject.Find("AudioManager");
 
         // Assign a random key type to this object
-        assignedKey = KeyFactory.CreateRandomKey(type);
+        assignedKey = KeyFactory.CreateRandomKey();
 
         // Try to find the door GameObject in the scene
         GameObject doorObject = GameObject.Find("Door");
