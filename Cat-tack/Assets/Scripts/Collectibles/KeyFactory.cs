@@ -1,37 +1,30 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public static class KeyFactory
 {
     private static int regularKeyCount = 0; // Counter for RegularKey instances
     private static readonly int maxRegularKeys = 3; // Maximum allowed RegularKeys
+    private static int totalKeysGenerated = 0; // Tracks the total number of keys generated
 
-    public static Collectible CreateRandomKey(string execution)
+    public static Collectible CreateRandomKey()
     {
-        int randomValue;
+        // Retrieve all keys currently in the scene
+        GameObject[] allKeys = GameObject.FindGameObjectsWithTag("Key");
 
-        // Implemented string check for testing
-        switch (execution)
+        // Ensure RegularKeys are forced when the remaining keys must be RegularKeys
+        if (totalKeysGenerated >= allKeys.Length - maxRegularKeys && regularKeyCount < maxRegularKeys)
         {
-            case "normal":
-                // Always generate a key randomly between RegularKey and BoobyTrappedKey
-                randomValue = UnityEngine.Random.Range(0, 2);
-                break;
-
-            case "reg":
-                // Force RegularKey creation
-                randomValue = 0;
-                break;
-
-            default:
-                // Default to BoobyTrappedKey creation
-                randomValue = 1;
-                break;
+            regularKeyCount++;
+            totalKeysGenerated++; // Updates the total number after the check is done to ensure correct comparisons
+            return new RegularKey(); 
         }
 
-        // Ensure only 3 RegularKeys are generated
+        int randomValue = UnityEngine.Random.Range(0, 2);
+
+        totalKeysGenerated++; // Updates the total number when at the default method of generation
+
+        // Generate RegularKey if below the maximum allowed
         if (regularKeyCount < maxRegularKeys && randomValue == 0)
         {
             regularKeyCount++;
@@ -44,7 +37,8 @@ public static class KeyFactory
 
     public static void ResetRegularKeyCount()
     {
-        // Resets the counter for a new level or scene
+        // Resets the counters for a new level or scene
         regularKeyCount = 0;
+        totalKeysGenerated = 0;
     }
 }
