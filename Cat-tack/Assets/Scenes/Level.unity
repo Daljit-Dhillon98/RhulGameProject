@@ -122,12 +122,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> DoorCollectible
 --- !u!1 &53373665
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,12 +250,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-<<<<<<< HEAD
-=======
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
->>>>>>> DoorCollectible
 --- !u!4 &91489236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
@@ -1038,19 +1026,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.x
-<<<<<<< HEAD
-<<<<<<< HEAD
-      value: -18.485
-=======
-<<<<<<< HEAD
       value: -17.985
-=======
-      value: -18.485
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
-      value: -17.985
->>>>>>> DoorCollectible
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1058,19 +1034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.z
-<<<<<<< HEAD
-<<<<<<< HEAD
-      value: -26.747
-=======
-<<<<<<< HEAD
       value: -24.497
-=======
-      value: -26.747
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
-      value: -24.497
->>>>>>> DoorCollectible
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1278,8 +1242,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
-<<<<<<< HEAD
-=======
 --- !u!1 &439752128
 GameObject:
   m_ObjectHideFlags: 0
@@ -1414,7 +1376,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439752128}
   m_CullTransparentMesh: 1
->>>>>>> DoorCollectible
 --- !u!1 &439769963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603,8 +1564,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 439769963}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
-<<<<<<< HEAD
-=======
 --- !u!1 &458712394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1673,7 +1632,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
->>>>>>> DoorCollectible
 --- !u!1 &467176433
 GameObject:
   m_ObjectHideFlags: 0
@@ -8219,12 +8177,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6769232865274545983, guid: 63595670e1005b644a5d30b65484a33d, type: 3}
   m_PrefabInstance: {fileID: 473279477}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> DoorCollectible
 --- !u!1 &492293014
 GameObject:
   m_ObjectHideFlags: 0
@@ -8353,12 +8305,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-<<<<<<< HEAD
-=======
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
->>>>>>> DoorCollectible
 --- !u!43 &521902033
 Mesh:
   m_ObjectHideFlags: 0
@@ -10140,12 +10086,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> DoorCollectible
 --- !u!1 &803163431
 GameObject:
   m_ObjectHideFlags: 0
@@ -10274,12 +10214,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-<<<<<<< HEAD
-=======
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
->>>>>>> DoorCollectible
 --- !u!1001 &808030377
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39350,11 +39284,7 @@ GameObject:
   - component: {fileID: 1423564146}
   m_Layer: 0
   m_Name: Key
-<<<<<<< HEAD
-  m_TagString: Untagged
-=======
   m_TagString: Key
->>>>>>> DoorCollectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40071,19 +40001,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.x
-<<<<<<< HEAD
-<<<<<<< HEAD
-      value: -18.485
-=======
-<<<<<<< HEAD
       value: -17.985
-=======
-      value: -18.485
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
-      value: -17.985
->>>>>>> DoorCollectible
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.y
@@ -40091,19 +40009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.z
-<<<<<<< HEAD
-<<<<<<< HEAD
-      value: -12.747
-=======
-<<<<<<< HEAD
       value: -14.997
-=======
-      value: -12.747
->>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
->>>>>>> Audio
-=======
-      value: -14.997
->>>>>>> DoorCollectible
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalRotation.w
@@ -44521,11 +44427,7 @@ GameObject:
   - component: {fileID: 1712686628}
   m_Layer: 0
   m_Name: Key (3)
-<<<<<<< HEAD
-  m_TagString: Untagged
-=======
   m_TagString: Key
->>>>>>> DoorCollectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45077,8 +44979,6 @@ Mesh:
     offset: 0
     size: 0
     path: 
-<<<<<<< HEAD
-=======
 --- !u!1 &1841250049
 GameObject:
   m_ObjectHideFlags: 0
@@ -45213,7 +45113,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1841250049}
   m_CullTransparentMesh: 1
->>>>>>> DoorCollectible
 --- !u!1001 &1862640553
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45641,12 +45540,8 @@ Transform:
   m_LocalPosition: {x: 5.153, y: 2.209, z: -7.036}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-<<<<<<< HEAD
-  m_Children: []
-=======
   m_Children:
   - {fileID: 1907832863}
->>>>>>> DoorCollectible
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1891893905
@@ -45661,8 +45556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cce2dcb83a718846b693cc1e504f0eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-<<<<<<< HEAD
-=======
 --- !u!1 &1907832862
 GameObject:
   m_ObjectHideFlags: 0
@@ -45766,7 +45659,6 @@ Canvas:
   m_SortingLayerID: -414141207
   m_SortingOrder: 1000
   m_TargetDisplay: 0
->>>>>>> DoorCollectible
 --- !u!1001 &1950035469
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52972,11 +52864,7 @@ GameObject:
   - component: {fileID: 2060002313}
   m_Layer: 0
   m_Name: Key (2)
-<<<<<<< HEAD
-  m_TagString: Untagged
-=======
   m_TagString: Key
->>>>>>> DoorCollectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53117,11 +53005,7 @@ GameObject:
   - component: {fileID: 2085469001}
   m_Layer: 0
   m_Name: Key (1)
-<<<<<<< HEAD
-  m_TagString: Untagged
-=======
   m_TagString: Key
->>>>>>> DoorCollectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53484,7 +53368,4 @@ SceneRoots:
   - {fileID: 473279477}
   - {fileID: 1872767150}
   - {fileID: 1501671620}
-<<<<<<< HEAD
-=======
   - {fileID: 458712397}
->>>>>>> DoorCollectible
