@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Cat-tack/Assets/New Solution Studio.meta
 guid: 2e84cc4e78f55d8418f7d614039b1ef0
+========
+guid: a18ede41f1f939e4d8c09647e91937e6
+>>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.):Cat-tack/Assets/OldLamp.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

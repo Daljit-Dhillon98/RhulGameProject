@@ -122,6 +122,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+<<<<<<< HEAD
 --- !u!1 &53373665
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,6 +251,8 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+=======
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
 --- !u!4 &91489236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
@@ -1026,7 +1029,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.x
+<<<<<<< HEAD
       value: -17.985
+=======
+      value: -18.485
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1034,7 +1041,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< HEAD
       value: -24.497
+=======
+      value: -26.747
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7975,6 +7986,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6769232865274545983, guid: 63595670e1005b644a5d30b65484a33d, type: 3}
   m_PrefabInstance: {fileID: 473279477}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< HEAD
 --- !u!1 &492293014
 GameObject:
   m_ObjectHideFlags: 0
@@ -8103,6 +8115,8 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+=======
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
 --- !u!43 &521902033
 Mesh:
   m_ObjectHideFlags: 0
@@ -9884,6 +9898,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+<<<<<<< HEAD
 --- !u!1 &803163431
 GameObject:
   m_ObjectHideFlags: 0
@@ -10012,6 +10027,8 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+=======
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
 --- !u!1001 &808030377
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39799,7 +39816,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.x
+<<<<<<< HEAD
       value: -17.985
+=======
+      value: -18.485
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.y
@@ -39807,7 +39828,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalPosition.z
+<<<<<<< HEAD
       value: -14.997
+=======
+      value: -12.747
+>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.)
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 6b2a7ea881422644f9cd78cd5b3b9247, type: 3}
       propertyPath: m_LocalRotation.w

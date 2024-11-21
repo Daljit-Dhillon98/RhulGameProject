@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Cat-tack/Assets/Horror Ambient Sounds Pack.meta
 guid: f2bc245e976a53843b7c52aa293f7c6d
+========
+guid: 2e84cc4e78f55d8418f7d614039b1ef0
+>>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.):Cat-tack/Assets/New Solution Studio.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
