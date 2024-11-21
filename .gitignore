@@ -88,6 +88,18 @@ Cat-tack/Assets/'OldLamp'/
 
 # Ignore the UserSettings folder
 Cat-tack/Assets/UserSettings/
+Cat-tack/Assets/'TextMesh Pro'/
+
+
+# Ignore the Unity temp folders
+Cat-tack/Assets/UserSettings/
+Cat-tack/Assets/Library/
+Cat-tack/Assets/Logs/
+Cat-tack/Assets/obj/
+
+
+
+
 
 
 
