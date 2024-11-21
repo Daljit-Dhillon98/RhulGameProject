@@ -20,6 +20,7 @@ public class RegularKey : Collectible
     public override void Collect()
     {
         audioSource.Play();
+        Debug.Log("Regular key collected!");
         Debug.Log($"Regular key collected! Symbol: {Symbol}, Colour: {Colour}");
         foreach (var observer in observers)
         {
