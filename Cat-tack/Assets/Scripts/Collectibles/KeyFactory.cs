@@ -85,4 +85,9 @@ public static class KeyFactory
         regularKeyCombinations.Clear();
         boobyTrappedKeyCombinations.Clear();
     }
+
+    public static List<string> GetRegularKeyCombinations()
+    {
+        return regularKeyCombinations;
+    }
 }
