@@ -1,35 +1,91 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Note : MonoBehaviour
 {
-    public string Symbol { get; private set; }
-    public string Colour { get; private set; }
-
-    private static int _currentIndex = 0; // Tracks the index of the next pair to assign
+    private static int currentIndex = 0;
+    private SpriteRenderer symbolRenderer; // Reference to the Symbol's SpriteRenderer
 
     private void Awake()
     {
-        // Check if there are enough combinations in the regularKeyCombinations list
-        if (_currentIndex < KeyFactory.GetRegularKeyCombinations().Count)
-        {
-            // Retrieve the combination at the current index
-            string combination = KeyFactory.GetRegularKeyCombinations()[_currentIndex];
-            _currentIndex++; // Increment the index for the next note
+        // Deactivate the Note initially
+        gameObject.SetActive(false);
 
-            // Split the combination into symbol and colour
+        // Subscribe to the KeyFactory event
+        KeyFactory.OnAllRegularKeysGenerated += InitializeNote;
+
+        // Find the Symbol child and get its SpriteRenderer
+        symbolRenderer = transform.Find("Symbol").GetComponent<SpriteRenderer>();
+        if (symbolRenderer == null)
+        {
+            Debug.LogError("Symbol SpriteRenderer not found on Note object.");
+        }
+    }
+
+    private void OnDestroy()
+    {
+        // Unsubscribe from the event to prevent memory leaks
+        KeyFactory.OnAllRegularKeysGenerated -= InitializeNote;
+    }
+
+    private void InitializeNote()
+    {
+        // Activate the Note and assign its properties
+        gameObject.SetActive(true);
+
+        if (currentIndex < KeyFactory.GetRegularKeyCombinations().Count)
+        {
+            string combination = KeyFactory.GetRegularKeyCombinations()[currentIndex];
+            currentIndex++;
+
             string[] parts = combination.Split('-');
             if (parts.Length == 2)
             {
-                Symbol = parts[0];
-                Colour = parts[1];
+                string symbol = parts[0];
+                string color = parts[1];
+
+                SetSymbolAndColor(symbol, color);
             }
         }
         else
         {
-            Debug.LogWarning("No more regular key combinations available for Note assignment!");
+            Debug.LogWarning("No more regular key combinations available for Note assignment.");
+        }
+    }
+
+    private void SetSymbolAndColor(string symbol, string colorName)
+    {
+        if (symbolRenderer == null)
+        {
+            Debug.LogError("Symbol SpriteRenderer is not set.");
+            return;
+        }
+
+        // Load and assign the sprite
+        Sprite sprite = Resources.Load<Sprite>($"Symbols/{symbol}");
+        if (sprite != null)
+        {
+            symbolRenderer.sprite = sprite;
+        }
+        else
+        {
+            Debug.LogError($"Symbol sprite '{symbol}' not found in Resources/Symbols/");
+        }
+
+        // Assign the color
+        symbolRenderer.color = ParseColor(colorName);
+    }
+
+    private Color ParseColor(string colorName)
+    {
+        switch (colorName.ToLower())
+        {
+            case "red": return Color.red;
+            case "blue": return Color.blue;
+            case "green": return Color.green;
+            case "yellow": return Color.yellow;
+            default:
+                Debug.LogWarning($"Unknown color '{colorName}'. Defaulting to white.");
+                return Color.white;
         }
     }
 }
-
