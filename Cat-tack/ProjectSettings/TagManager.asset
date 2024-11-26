@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Door
   - Key
+  - uiNoteRenderer
+  - uiKeyRenderer
   layers:
   - Default
   - TransparentFX
