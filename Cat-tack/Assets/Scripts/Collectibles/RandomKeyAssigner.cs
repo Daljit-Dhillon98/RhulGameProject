@@ -14,10 +14,10 @@ public class RandomKeyAssigner : MonoBehaviour
     private AudioSource keySound;
     private Collectible assignedKey;
     private bool playerIsNear = false;  // Track if the player is near the key
-    private string type = "normal"; 
+    private string type = "normal";
     private string audioType;
-
-
+    // Get the SpriteRenderer from the prefab
+    private SpriteRenderer spriteRenderer;
 
     public void Start()
     {
@@ -58,6 +58,9 @@ public class RandomKeyAssigner : MonoBehaviour
             Debug.Log("Added door as observer to RegularKey");
             regularKey.SetAudio(keySound);
             Debug.Log("Added sound to RegularKey");
+
+            // Instantiate and set up the visual representation for the regular key
+            SetUpRegularKeyVisual(regularKey);
         }
 
         if (assignedKey is BoobyTrappedKey trappedKey)
@@ -126,6 +129,8 @@ public class RandomKeyAssigner : MonoBehaviour
             assignedKey.Collect();  // Trigger key collection when spacebar is pressed
             keyInfoText.text = $"";
             actionText.text = $"";
+            // Pass the visual data to the UI
+            ApplyToUI(spriteRenderer.sprite, spriteRenderer.color);
             Destroy(gameObject);  // Destroys the GameObject to which this script is attached
         }
     }
@@ -155,6 +160,63 @@ public class RandomKeyAssigner : MonoBehaviour
             SetPlayerNear(false);  // Player is no longer near the key
             keyInfoText.text = $"";
             actionText.text = $"";
+        }
+    }
+
+    private void SetUpRegularKeyVisual(RegularKey regularKey)
+    {
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            // Load the sprite based on the symbol
+            Sprite sprite = Resources.Load<Sprite>($"Symbols/{regularKey.Symbol}");
+            if (sprite != null)
+            {
+                spriteRenderer.sprite = sprite;
+            }
+            else
+            {
+                Debug.LogError($"Symbol sprite '{regularKey.Symbol}' not found.");
+            }
+
+            // Assign the color
+            spriteRenderer.color = ParseColor(regularKey.Colour);
+        }
+        else
+        {
+            Debug.LogError("No SpriteRenderer found in RegularKey prefab.");
+        }
+        spriteRenderer.enabled = false; // Disables rendering while keeping the data
+    }
+    private void ApplyToUI(Sprite sprite, Color color)
+    {
+        GameObject[] uiRenderers = GameObject.FindGameObjectsWithTag("uiKeyRenderer");
+
+        foreach (GameObject uiObject in uiRenderers)
+        {
+            UnityEngine.UI.Image uiImage = uiObject.GetComponent<UnityEngine.UI.Image>();
+
+            if (uiImage != null && uiImage.sprite == null)
+            {
+                uiImage.sprite = sprite;
+                uiImage.color = color;
+                return; // Stop after assigning to the first available UI renderer
+            }
+        }
+
+        Debug.LogWarning("All 'uiKeyRenderer' objects are already assigned.");
+    }
+    private Color ParseColor(string colorName)
+    {
+        switch (colorName.ToLower())
+        {
+            case "red": return Color.red;
+            case "blue": return Color.blue;
+            case "green": return Color.green;
+            case "yellow": return Color.yellow;
+            default:
+                Debug.LogWarning($"Unknown color '{colorName}'. Defaulting to white.");
+                return Color.white;
         }
     }
 }

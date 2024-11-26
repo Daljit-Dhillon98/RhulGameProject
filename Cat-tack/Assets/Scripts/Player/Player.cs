@@ -16,6 +16,13 @@ public class Player : MonoBehaviour, IKeyObserver
         currentState.EnterState(this);
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+        {
+            UIManager.Instance.ToggleNoteUI();
+        }
+    }
     public void SetState(IPlayerState newState)
     {
         currentState.ExitState(this);
