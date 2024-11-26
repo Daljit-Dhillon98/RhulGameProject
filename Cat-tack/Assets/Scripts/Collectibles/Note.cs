@@ -1,9 +1,11 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
-
 public class Note : MonoBehaviour
 {
     private static int currentIndex = 0;
     private SpriteRenderer symbolRenderer; // Reference to the Symbol's SpriteRenderer
+    public static event Action<Sprite, Color> OnSpriteCreated;
 
     private void Awake()
     {
@@ -44,6 +46,9 @@ public class Note : MonoBehaviour
                 string color = parts[1];
 
                 SetSymbolAndColor(symbol, color);
+
+                // Trigger the event for every initialized note
+                OnSpriteCreated?.Invoke(symbolRenderer.sprite, symbolRenderer.color);
             }
         }
         else
@@ -88,4 +93,10 @@ public class Note : MonoBehaviour
                 return Color.white;
         }
     }
+
+    public SpriteRenderer GetSymbolRenderer()
+    {
+        return symbolRenderer;
+    }
 }
+
