@@ -6,10 +6,10 @@ public class PlayerHiddenState : IPlayerState
 {
     public void EnterState(Player player)
     {
-        Debug.Log("Add blue transition.");
+        player.GetComponent<PlayerMovement>().DisableMovement();
     }
     public void ExitState(Player player)
     {
-        Debug.Log("Add blue transition.");
+        player.GetComponent<PlayerMovement>().EnableMovement();
     }
 }
