@@ -30,3 +30,25 @@ The AI system now uses an observer pattern to respond dynamically when the playe
 Updates to the camera movement enhance gameplay by incorporating camera influence on player direction, creating a more immersive experience. Mouse sensitivity was adjusted to ensure smoother control and improve the responsiveness of player actions.
 
 For screen transitions, fade-in effects were added for UI text, with seamless transitions between intro, level, and game over screens. The main camera now initializes correctly on scene load, triggering the game over screen when the player is detected by the AI.
+
+### Week 6
+Constructed the model for the cat, with idle and walking animations in Blender.
+
+### Week 7
+The finalized cat model, complete with idle and walking animations, was successfully integrated into Unity. Smooth transitions between animations were achieved using an animation controller, providing a polished and cohesive feel. Enhancements to the AI rotation logic ensure the cat consistently faces its movement direction, while updates to the animator enable seamless dynamic animation changes based on the cat's actions.
+
+Additional improvements include applying textures to map objects and implementing multiple light sources to enhance the game's visual appeal. Player audio for the exposed state was also integrated, adding an immersive auditory element. Adjustments were made to the cat's export files, streamlining the process for future iterations.
+
+### Week 8
+Efforts focused on refining key generation and functionality, ensuring consistent creation of three regular keys and implementing door-opening logic tied to their collection. Unique symbol-color pairs were assigned to each key using updated collectible methods, and debug logs were added for clarity during development. The key factory was refactored to align with the current implementation, with UI text adjustments enhancing the user experience.
+
+Integration work included merging the DoorCollectible branch, inheriting updates to the Unity level scene, and updating the .gitignore file to exclude external assets. These steps streamlined the project structure and reduced unnecessary file clutter, improving workflow efficiency.
+
+Additional enhancements involved implementing a getter in the KeyFactory class to retrieve regular key symbol-color pairs and introducing a Note class to manage these assignments dynamically. Unused sections created for testing purposes were removed, further optimizing the codebase for production.
+
+### Week 9
+Work focused on improving the visual and functional aspects of the Note system. Symbol PNGs were edited to include transparency and enhance color clarity within Unity, ensuring visually distinct and accurate representation. The project was refactored to leverage Unity's event-driven system, allowing Notes to awake and initialize dynamically when symbol and color information became available. A note collection system was implemented to remove collected objects from the scene seamlessly upon player interaction.
+
+The UI experience was significantly enhanced through the UIManager class, which managed NoteUI visibility and accurately displayed collected notes. Note methods were repurposed to interact with UI components, showcasing collected regular keys on-screen with dynamically updated symbols and colors. The system provided smooth toggling of NoteUI, hiding elements by repositioning them off-screen, offering a clean and responsive interface for the player.
+
+To support these changes, the scene setup was adjusted to include new tags and UI elements, ensuring compatibility with the updated systems. This integration streamlined the collection and display process, creating a cohesive experience for interacting with notes and regular keys in the game.
