@@ -7,6 +7,7 @@ public class HiddenObject : MonoBehaviour
     public IPlayerInput input;
     private bool playerIsNear = false;
 
+
     // Update is called once per frame
     void Update()
     {
@@ -16,7 +17,7 @@ public class HiddenObject : MonoBehaviour
             Player player = FindObjectOfType<Player>();  // Find the player object
             if (player != null)
             {
-                player.ToggleHiddenState();  // Let the player handle state toggling
+                player.ToggleHiddenState(transform.position);  // Pass this object's position to the player
             }
             else
             {
