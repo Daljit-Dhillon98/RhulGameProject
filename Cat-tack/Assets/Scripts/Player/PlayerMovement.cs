@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public float deceleration = 5f;  // Deceleration factor, adjustable in the Inspector
     private Vector3 movementDirection;  // Direction the player will move in
     private Rigidbody rb;  // Reference to the Rigidbody component
+    private bool canMove = true; // Toggle when player is allowed to move
 
     void Awake()
     {
@@ -34,7 +35,10 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        HandleInput();  // Capture input for directional movement
+        if (canMove)
+        {
+            HandleInput();  // Capture input for directional movement
+        }
     }
 
     void FixedUpdate()
@@ -86,5 +90,15 @@ public class PlayerMovement : MonoBehaviour
 
             rb.velocity = Vector3.Lerp(currentVelocity, targetVelocity, deceleration * Time.fixedDeltaTime);
         }
+    }
+
+    public void DisableMovement()
+    {
+        canMove = false;
+    }
+
+    public void EnableMovement()
+    {
+        canMove = true;
     }
 }
