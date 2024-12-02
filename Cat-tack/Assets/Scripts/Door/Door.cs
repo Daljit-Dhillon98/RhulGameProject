@@ -39,7 +39,6 @@ public class Door : MonoBehaviour, IKeyObserver
     // Observer method: Called when the key is collected
     public void OnKeyCollected()
     {
-        OpenDoor();
         regularKeysCollected++;
         Debug.Log($"Regular Key Collected: {regularKeysCollected}/3");
 
