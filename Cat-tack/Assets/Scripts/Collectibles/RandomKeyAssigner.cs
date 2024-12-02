@@ -130,7 +130,10 @@ public class RandomKeyAssigner : MonoBehaviour
             keyInfoText.text = $"";
             actionText.text = $"";
             // Pass the visual data to the UI
-            ApplyToUI(spriteRenderer.sprite, spriteRenderer.color);
+            if (assignedKey is RegularKey regularKey)
+            {
+                ApplyToUI(spriteRenderer.sprite, spriteRenderer.color);
+            }
             Destroy(gameObject);  // Destroys the GameObject to which this script is attached
         }
     }
