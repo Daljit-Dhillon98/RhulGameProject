@@ -52,3 +52,11 @@ Work focused on improving the visual and functional aspects of the Note system. 
 The UI experience was significantly enhanced through the UIManager class, which managed NoteUI visibility and accurately displayed collected notes. Note methods were repurposed to interact with UI components, showcasing collected regular keys on-screen with dynamically updated symbols and colors. The system provided smooth toggling of NoteUI, hiding elements by repositioning them off-screen, offering a clean and responsive interface for the player.
 
 To support these changes, the scene setup was adjusted to include new tags and UI elements, ensuring compatibility with the updated systems. This integration streamlined the collection and display process, creating a cohesive experience for interacting with notes and regular keys in the game.
+
+### Week 10
+Focused on the documental side of the project. Finalised the presentation to create an engaging and cohesive breakdown of my project.
+
+Began the initial phases of my report, outlining the different sections and sticking to the timeframe I provided myself in the plan.
+
+### Week 11
+Wrapped up the report, covering all requirements needed. Spent considerable time creating a UML diagram and video that covered my project to a satisfactory level.
