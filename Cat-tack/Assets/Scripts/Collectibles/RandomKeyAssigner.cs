@@ -16,9 +16,9 @@ public class RandomKeyAssigner : MonoBehaviour
     private bool playerIsNear = false;  // Track if the player is near the key
     private string type = "normal";
     private string audioType;
-    // Get the SpriteRenderer from the prefab
-    private SpriteRenderer spriteRenderer;
 
+    private SpriteRenderer paperSymbolRenderer; // Renderer for the paper's symbol
+    private GameObject paperObject; // Reference to the paper child object
     public void Start()
     {
         AudioManager = GameObject.Find("AudioManager");
@@ -72,6 +72,18 @@ public class RandomKeyAssigner : MonoBehaviour
             trappedKey.SetAudio(keySound);
             Debug.Log("Added sound to TrappedKey");
         }
+
+        // Find the paper child and its Symbol Renderer
+        paperObject = transform.Find("Paper").gameObject;
+        paperSymbolRenderer = paperObject.transform.Find("Symbol").GetComponent<SpriteRenderer>();
+        if (paperSymbolRenderer == null)
+        {
+            Debug.LogError("Paper Symbol Renderer not found!");
+            return;
+        }
+
+        // Update the paper's visual representation
+        UpdatePaperDisplay();
     }
 
     // Allows test audio to be set/observed
@@ -132,7 +144,7 @@ public class RandomKeyAssigner : MonoBehaviour
             // Pass the visual data to the UI
             if (assignedKey is RegularKey regularKey)
             {
-                ApplyToUI(spriteRenderer.sprite, spriteRenderer.color);
+                ApplyToUI(paperSymbolRenderer.sprite, paperSymbolRenderer.color);
             }
             Destroy(gameObject);  // Destroys the GameObject to which this script is attached
         }
@@ -168,14 +180,13 @@ public class RandomKeyAssigner : MonoBehaviour
 
     private void SetUpRegularKeyVisual(RegularKey regularKey)
     {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null)
+        if (paperSymbolRenderer != null)
         {
             // Load the sprite based on the symbol
             Sprite sprite = Resources.Load<Sprite>($"Symbols/{regularKey.Symbol}");
             if (sprite != null)
             {
-                spriteRenderer.sprite = sprite;
+                paperSymbolRenderer.sprite = sprite;
             }
             else
             {
@@ -183,13 +194,12 @@ public class RandomKeyAssigner : MonoBehaviour
             }
 
             // Assign the color
-            spriteRenderer.color = ParseColor(regularKey.Colour);
+            paperSymbolRenderer.color = ParseColor(regularKey.Colour);
         }
         else
         {
             Debug.LogError("No SpriteRenderer found in RegularKey prefab.");
         }
-        spriteRenderer.enabled = false; // Disables rendering while keeping the data
     }
     private void ApplyToUI(Sprite sprite, Color color)
     {
@@ -220,6 +230,24 @@ public class RandomKeyAssigner : MonoBehaviour
             default:
                 Debug.LogWarning($"Unknown color '{colorName}'. Defaulting to white.");
                 return Color.white;
+        }
+    }
+
+    private void UpdatePaperDisplay()
+    {
+        if (assignedKey != null)
+        {
+            // Load the symbol sprite using the key's symbol
+            Sprite symbolSprite = Resources.Load<Sprite>($"Symbols/{assignedKey.Symbol}");
+            if (symbolSprite != null)
+            {
+                paperSymbolRenderer.sprite = symbolSprite; // Set the sprite
+                paperSymbolRenderer.color = ParseColor(assignedKey.Colour); // Set the color
+            }
+            else
+            {
+                Debug.LogWarning($"Symbol sprite '{assignedKey.Symbol}' not found.");
+            }
         }
     }
 }
