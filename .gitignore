@@ -78,13 +78,18 @@ crashlytics-build.properties
 /[Ll]ibrary/PackageCache/com.unity.postprocessing/
 
 # Ignore external assets
+Cat-tack/Assets/'Abandoned World'/
 Cat-tack/Assets/Cartoon_Texture_Pack/
 Cat-tack/Assets/'Casual Game Sounds U6'/
+Cat-tack/Assets/Corkboard_Desk/
 Cat-tack/Assets/'Day-Night Skyboxes'/
+Cat-tack/Assets/'Diabolical Games'/
 Cat-tack/Assets/'Horror Ambient Sounds Pack'/
 Cat-tack/Assets/'Matthew Guz'/
 Cat-tack/Assets/'New Solution Studio'/
 Cat-tack/Assets/'OldLamp'/
+Cat-tack/Assets/'Rust Key'/
+Cat-tack/Assets/'Street Environment Pack'/
 
 # Ignore the UserSettings folder
 Cat-tack/Assets/UserSettings/
