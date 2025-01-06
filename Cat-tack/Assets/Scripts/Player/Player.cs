@@ -6,6 +6,7 @@ public class Player : MonoBehaviour, IKeyObserver
 {
     private IPlayerState currentState;
     private List<IPlayerStateObserver> observers = new List<IPlayerStateObserver>();
+    private Vector3 previousPosition;  // Store the player's previous position
 
     public IPlayerState CurrentState => currentState;  // Expose the current state for testing
 
@@ -37,18 +38,21 @@ public class Player : MonoBehaviour, IKeyObserver
         }
     }
 
-    public void ToggleHiddenState()
+    public void ToggleHiddenState(Vector3 hiddenObjectPosition)
     {
         if (currentState is PlayerHiddenState)
         {
             // Transition from hidden to roaming
             Debug.Log("Player is exiting the hidden state and returning to roaming.");
+            transform.position = previousPosition;
             SetState(new PlayerRoamingState());
         }
         else
         {
             // Transition from roaming to hidden
             Debug.Log("Player is entering the hidden state.");
+            previousPosition = transform.position;
+            transform.position = hiddenObjectPosition;
             SetState(new PlayerHiddenState());
         }
     }
