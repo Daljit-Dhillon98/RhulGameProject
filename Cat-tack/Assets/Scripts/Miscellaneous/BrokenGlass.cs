@@ -11,6 +11,9 @@ public class BrokenGlass : MonoBehaviour
     // Reference to the empty GameObject that holds the AudioSources
     public GameObject AudioManager;
 
+    // Flag to track if the player is on the broken glass
+    private bool playerIsOnGlass = false;
+
     private void Start()
     {
         // Find the player in the scene
@@ -19,8 +22,6 @@ public class BrokenGlass : MonoBehaviour
         {
             Debug.LogError("Player object not found in the scene.");
         }
-
-        AudioManager = GameObject.Find("AudioManager");
 
         // Find the broken glass audio in the scene
         audioSource = AudioManager.transform.Find("BrokenGlassAudio").GetComponent<AudioSource>();
@@ -35,13 +36,54 @@ public class BrokenGlass : MonoBehaviour
         // Check if the player entered the broken glass path
         if (other.CompareTag("Player") && player != null)
         {
+            playerIsOnGlass = true;
+
             // Plays the broken glass sfx
-            audioSource.Play();
+            if (!audioSource.isPlaying)
+            {
+                audioSource.Play();
+            }
+
             // Transition the player to the exposed state
             player.SetState(new PlayerExposedState());
 
-            // Optionally, add sound or visual effects here
             Debug.Log("Player walked on broken glass and is now exposed!");
         }
     }
+
+    private void OnTriggerExit(Collider other)
+    {
+        // Check if the player left the broken glass path
+        if (other.CompareTag("Player") && player != null)
+        {
+            playerIsOnGlass = false;
+
+            // Stop the broken glass audio
+            if (audioSource.isPlaying)
+            {
+                audioSource.Stop();
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (playerIsOnGlass && player != null)
+        {
+            // Check if the player is stationary
+            Rigidbody playerRb = player.GetComponent<Rigidbody>();
+            if (playerRb != null)
+            {
+                if (playerRb.velocity.magnitude == 0f && audioSource.isPlaying)
+                {
+                    audioSource.Stop();
+                }
+                else if (playerRb.velocity.magnitude > 0f && !audioSource.isPlaying)
+                {
+                    audioSource.Play();
+                }
+            }
+        }
+    }
 }
+
