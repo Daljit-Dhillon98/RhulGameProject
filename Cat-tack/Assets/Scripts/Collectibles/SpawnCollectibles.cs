@@ -4,22 +4,37 @@ using UnityEngine;
 
 public class SpawnCollectibles : MonoBehaviour
 {
-    public GameObject Note; // The GameObject to spawn
-    private int maxNotes = 3; // Maximum number of objects to spawn
+    public GameObject Note; // The note Object to spawn
+    public GameObject Key; // The key Object to spawn
+    private int maxNotes = 3; // Maximum number of notes to spawn
+    private int maxKeys = 9; // Maximum number of keys to spawn
 
     void Start()
     {
         // Find all spawn points with the note specific tag
         GameObject[] noteSpawnPoints = GameObject.FindGameObjectsWithTag("NoteSpawnPoint");
 
+        // Find all spawn points with the key specific tag
+        GameObject[] keySpawnPoints = GameObject.FindGameObjectsWithTag("KeySpawnPoint");
+
         // Shuffle the note spawn points to randomize selection
         List<GameObject> shuffledNoteSpawnPoints = new List<GameObject>(noteSpawnPoints);
         ShuffleList(shuffledNoteSpawnPoints);
+
+        // Shuffle the key spawn points to randomize selection
+        List<GameObject> shuffledKeySpawnPoints = new List<GameObject>(keySpawnPoints);
+        ShuffleList(shuffledKeySpawnPoints);
 
         // Spawn objects at the first `maxNotes` spawn points
         for (int i = 0; i < maxNotes && i < shuffledNoteSpawnPoints.Count; i++)
         {
             Instantiate(Note, shuffledNoteSpawnPoints[i].transform.position, Quaternion.identity);
+        }
+
+        // Spawn objects at the first `maxKeys` spawn points
+        for (int j = 0; j < maxKeys && j < shuffledKeySpawnPoints.Count; j++)
+        {
+            Instantiate(Key, shuffledKeySpawnPoints[j].transform.position, Quaternion.identity);
         }
     }
 
