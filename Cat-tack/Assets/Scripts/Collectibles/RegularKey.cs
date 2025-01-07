@@ -21,10 +21,10 @@ public class RegularKey : Collectible
     {
         audioSource.Play();
         Debug.Log("Regular key collected!");
+        Debug.Log($"Regular key collected! Symbol: {Symbol}, Colour: {Colour}");
         foreach (var observer in observers)
         {
             observer.OnKeyCollected();
         }
     }
 }
-

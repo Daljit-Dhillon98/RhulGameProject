@@ -21,6 +21,7 @@ public class BoobyTrappedKey : Collectible
     {
         audioSource.Play();
         Debug.Log("Booby-trapped key collected! YOU'VE BEEN EXPOSED!");
+        Debug.Log($"Booby-trapped key collected! YOU'VE BEEN EXPOSED! Symbol: {Symbol}, Colour: {Colour}");
         foreach (var observer in observers)
         {
             observer.OnKeyCollected();

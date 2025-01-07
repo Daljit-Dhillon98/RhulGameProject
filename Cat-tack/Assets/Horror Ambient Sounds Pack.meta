@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+<<<<<<< HEAD
+<<<<<<<< HEAD:Cat-tack/Assets/Horror Ambient Sounds Pack.meta
+guid: f2bc245e976a53843b7c52aa293f7c6d
+========
+guid: 2e84cc4e78f55d8418f7d614039b1ef0
+>>>>>>>> 1597622b (Implemented textures for map objects and multiple light sources.):Cat-tack/Assets/New Solution Studio.meta
+=======
+<<<<<<<< HEAD:Cat-tack/Assets/Matthew Guz.meta
+guid: 4f1167cff94c0c94abd7e57439951ffc
+========
+guid: f2bc245e976a53843b7c52aa293f7c6d
+>>>>>>>> DoorCollectible:Cat-tack/Assets/Horror Ambient Sounds Pack.meta
+>>>>>>> DoorCollectible
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
