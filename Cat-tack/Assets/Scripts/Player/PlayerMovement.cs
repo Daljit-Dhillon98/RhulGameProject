@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 movementDirection;  // Direction the player will move in
     private Rigidbody rb;  // Reference to the Rigidbody component
     private bool canMove = true; // Toggle when player is allowed to move
+    public Animator playerAnim;  // Reference to the Animator component
 
     void Awake()
     {
@@ -66,6 +67,14 @@ public class PlayerMovement : MonoBehaviour
 
         // Calculate the movement direction relative to the camera's forward and right directions
         movementDirection = (forward * moveZ + right * moveX).normalized;
+        if (movementDirection.magnitude > 0.1f)
+        {
+            playerAnim.SetBool("Walk", true);
+        }
+        else
+        {
+            playerAnim.SetBool("Walk", false);
+        }
     }
 
     public void MovePlayer()
