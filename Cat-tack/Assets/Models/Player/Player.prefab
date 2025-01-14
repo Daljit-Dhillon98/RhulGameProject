@@ -210,7 +210,7 @@ SkinnedMeshRenderer:
   m_Mesh: {fileID: -6336567329166732831, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
   m_Bones: []
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4453495994995655175}
+  m_RootBone: {fileID: 5730013476462465512}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
@@ -297,7 +297,7 @@ SkinnedMeshRenderer:
   m_Mesh: {fileID: 7551790536619390808, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
   m_Bones: []
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4667587500328385345, guid: 378afcab2a3e6604a87947b9b5b0cfc6, type: 3}
+  m_RootBone: {fileID: 2981375944242610650}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
@@ -510,7 +510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4997961776302763950, guid: ae781d7b36419ad4a890077402766504, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5627110767073555732, guid: ae781d7b36419ad4a890077402766504, type: 3}
       propertyPath: m_LocalPosition.x
@@ -755,15 +755,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6560873650499216803}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7473028063813891701}
   m_SourcePrefab: {fileID: 100100000, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
 --- !u!95 &2770546074192213907 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
   m_PrefabInstance: {fileID: 8581716087284222466}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2981375944242610650 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6793566720875105240, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+  m_PrefabInstance: {fileID: 8581716087284222466}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4453495994995655175 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5392390209365313541, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+  m_PrefabInstance: {fileID: 8581716087284222466}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5730013476462465512 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5143821378416550934, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
   m_PrefabInstance: {fileID: 8581716087284222466}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8111783567696702953 stripped
@@ -930,6 +943,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shoeSlot: {fileID: 240146952521548786}
   shoulderSlot: {fileID: 4177327824839975191}
+--- !u!114 &7473028063813891701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924173489537677139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1798000313985084fba11e570f36e6a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterCustomisation: {fileID: 6560873650499216803}
 --- !u!1001 &8808069408896192633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -938,13 +964,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 240146952521548786}
     m_Modifications:
+    - target: {fileID: 4891999772797283779, guid: 5ff59af8e331c134ea0be12e650bcfe4, type: 3}
+      propertyPath: m_RootBone
+      value: 
+      objectReference: {fileID: 5730013476462465512}
     - target: {fileID: 7977316019051440063, guid: 5ff59af8e331c134ea0be12e650bcfe4, type: 3}
       propertyPath: m_Name
       value: Shoe
       objectReference: {fileID: 0}
     - target: {fileID: 7977316019051440063, guid: 5ff59af8e331c134ea0be12e650bcfe4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8794220639904184802, guid: 5ff59af8e331c134ea0be12e650bcfe4, type: 3}
       propertyPath: m_LocalPosition.x
