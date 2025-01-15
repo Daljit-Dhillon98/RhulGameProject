@@ -758,6 +758,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 512088949724478743}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8451001440548467186}
   m_SourcePrefab: {fileID: 100100000, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
 --- !u!95 &2770546074192213907 stripped
 Animator:
@@ -956,6 +959,21 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 3
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8451001440548467186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924173489537677139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 622f851c1266ebc4dbb5dba00fe8541a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rootTransform: {fileID: 8111783567696702953}
+  targetCamera: {fileID: 0}
+  rotationSpeed: 5
 --- !u!1001 &8808069408896192633
 PrefabInstance:
   m_ObjectHideFlags: 0
