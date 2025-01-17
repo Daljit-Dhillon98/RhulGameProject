@@ -1,13 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public int glassWalked;
-    public int wrongKey;
-    public int time;
-    public int score;
+    [SerializeField] private TextMeshProUGUI glassWalkedText;
+    [SerializeField] private TextMeshProUGUI wrongKeyText;
+    [SerializeField] private TextMeshProUGUI timeText;
+    [SerializeField] private TextMeshProUGUI scoreText;
+
+    private int glassWalked;
+    private int wrongKey;
+    private int time;
+    private int score;
 
     void Start()
     {
@@ -25,15 +31,28 @@ public class ScoreManager : MonoBehaviour
             // Calculate the total score
             score = scoreManager.CalculateTotalScore();
 
-            // Debugging information
-            Debug.Log($"Total Score: {score}");
-            Debug.Log($"Glass Walked: {glassWalked}");
-            Debug.Log($"Wrong Keys: {wrongKey}");
-            Debug.Log($"Time: {time} seconds");
+            // Update UI elements
+            UpdateUI();
         }
         else
         {
             Debug.LogError("Score manager instance not found in the scene!");
         }
     }
+
+    private void UpdateUI()
+    {
+        if (glassWalkedText != null)
+            glassWalkedText.text = $"{glassWalked}";
+
+        if (wrongKeyText != null)
+            wrongKeyText.text = $"{wrongKey}";
+
+        if (timeText != null)
+            timeText.text = $"{time}";
+
+        if (scoreText != null)
+            scoreText.text = $"{score}";
+    }
 }
+
