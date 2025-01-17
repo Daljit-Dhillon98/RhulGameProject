@@ -71,6 +71,7 @@ public class Score : MonoBehaviour
         PlayerPrefs.SetInt("GlassWalked", glassWalked);
         PlayerPrefs.SetInt("WrongKey", wrongKey);
         PlayerPrefs.SetInt("Time", time);
+        PlayerPrefs.SetInt("CurrentScore", CalculateTotalScore());
         PlayerPrefs.Save(); // Ensure data is saved
     }
 
