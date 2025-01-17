@@ -20,4 +20,9 @@ public class MainMenu : MonoBehaviour
     {
         SceneManager.LoadSceneAsync(0);
     }
+
+    public void LoadScore()
+    {
+        SceneManager.LoadSceneAsync(3);
+    }
 }
