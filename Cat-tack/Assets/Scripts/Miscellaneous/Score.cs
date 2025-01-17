@@ -10,6 +10,8 @@ public class Score : MonoBehaviour
     private const int initialScore = 500000;
     private const int timePenalty = 2000; // Penalty every 10 seconds
     private const int actionPenalty = 5000; // Penalty per wrong key or glass walked
+    private int currentScore = 0;
+    private int highScore = 0;
     public bool countTime;
 
     private void Start()
@@ -19,6 +21,9 @@ public class Score : MonoBehaviour
         {
             InvokeRepeating(nameof(IncrementTime), 1f, 1f);
         }
+
+        // Load the high score when the game starts
+        LoadHighScore();
     }
 
     private void IncrementTime()
@@ -56,6 +61,44 @@ public class Score : MonoBehaviour
         int timeScore = initialScore - (time / 10) * timePenalty;
         int penalties = (glassWalked + wrongKey) * actionPenalty;
 
-        return Mathf.Max(0, timeScore - penalties); // Ensure score is not negative
+        currentScore = Mathf.Max(0, timeScore - penalties); // Ensure score is not negative
+
+        return currentScore;
+    }
+
+    public void SaveScoreData()
+    {
+        PlayerPrefs.SetInt("GlassWalked", glassWalked);
+        PlayerPrefs.SetInt("WrongKey", wrongKey);
+        PlayerPrefs.SetInt("Time", time);
+        PlayerPrefs.Save(); // Ensure data is saved
+    }
+
+    public void LoadScoreData()
+    {
+        glassWalked = PlayerPrefs.GetInt("GlassWalked", 0);
+        wrongKey = PlayerPrefs.GetInt("WrongKey", 0);
+        time = PlayerPrefs.GetInt("Time", 0);
+    }
+
+    public void SaveHighScore()
+    {
+        // Update the high score if the current score exceeds it
+        if (currentScore > highScore)
+        {
+            highScore = currentScore;
+            PlayerPrefs.SetInt("HighScore", highScore);
+            PlayerPrefs.Save();
+        }
+    }
+
+    public void LoadHighScore()
+    {
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
+    }
+
+    public int GetHighScore()
+    {
+        return highScore;
     }
 }
