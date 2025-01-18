@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
+        Cursor.lockState = CursorLockMode.Locked;
         SceneManager.LoadSceneAsync(1);
     }
 
@@ -20,11 +21,13 @@ public class MainMenu : MonoBehaviour
 
     public void ReturnToMain()
     {
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadSceneAsync(0);
     }
 
     public void LoadScore()
     {
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadSceneAsync(3);
     }
 

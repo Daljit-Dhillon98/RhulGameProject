@@ -15,9 +15,6 @@ public class CameraFollow : MonoBehaviour
     {
         // Calculate the initial offset based on the camera's starting position relative to the player
         offset = transform.position - player.position;
-
-        // Lock the cursor to the game window (optional, for FPS-like camera control)
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     void LateUpdate()
