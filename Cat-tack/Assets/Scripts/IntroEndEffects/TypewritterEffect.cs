@@ -29,10 +29,18 @@ public class TypewriterEffect : MonoBehaviour
         textMeshPro.text = ""; // Clear the text before starting
         foreach (char c in fullText)
         {
+            // Check for mouse input to skip the effect
+            if (Input.GetMouseButton(0))
+            {
+                textMeshPro.text = fullText; // Immediately display the full text
+                yield break; // Exit the coroutine early
+            }
+
             textMeshPro.text += c; // Append each character
             yield return new WaitForSeconds(typingSpeed); // Wait before adding the next
         }
 
         yield return new WaitForSeconds(0.5f); // Optional delay after typing finishes
     }
+
 }

@@ -39,9 +39,17 @@ public class DynamicValueTypewriterEffect : MonoBehaviour
         textMeshPro.text = ""; // Clear the text before starting
         foreach (char c in dynamicText)
         {
+            // Check for mouse input to skip the effect
+            if (Input.GetMouseButton(0))
+            {
+                textMeshPro.text = dynamicText; // Immediately display the full text
+                yield break; // Exit the coroutine early
+            }
+
             textMeshPro.text += c; // Append each character
             yield return new WaitForSeconds(typingSpeed); // Wait before adding the next
         }
     }
+
 }
 
