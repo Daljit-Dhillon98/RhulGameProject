@@ -537,7 +537,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- {0}'
+  m_text: Seconds {0}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
@@ -687,7 +687,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- {0}'
+  m_text: N.O. {0}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
@@ -1108,7 +1108,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- {0}'
+  m_text: Total {0}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
@@ -1541,7 +1541,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Total Score
+  m_text: Calculating Score
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
@@ -2003,7 +2003,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- MINUS {0}'
+  m_text: MINUS {0}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
@@ -2634,7 +2634,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- {0}'
+  m_text: N.O. {0}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
