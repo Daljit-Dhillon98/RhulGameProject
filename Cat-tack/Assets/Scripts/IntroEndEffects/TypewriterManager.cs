@@ -5,13 +5,14 @@ using UnityEngine;
 public class TypewriterManager : MonoBehaviour
 {
     public static TypewriterManager Instance; // Singleton for easy access
-    public List<TypewriterEffect> staticTextEffects; // For static text
-    public List<DynamicValueTypewriterEffect> dynamicValueEffects; // For dynamic values
-    private int currentIndex = 0; // Tracks the current static effect
-    private int dynamicIndex = 0; // Tracks the current dynamic effect
+    public List<TypewriterEffect> baseTypewriterEffects; // List of base TypewriterEffects
+    public List<DynamicValueTypewriterEffect> dynamicTypewriterEffects; // List of dynamic TypewriterEffects
+    private int baseIndex = 0; // Tracks current base typewriter effect
+    private int dynamicIndex = 0; // Tracks current dynamic typewriter effect
 
     private void Awake()
     {
+        // Singleton pattern to ensure only one instance exists
         if (Instance == null)
         {
             Instance = this;
@@ -24,38 +25,43 @@ public class TypewriterManager : MonoBehaviour
 
     public void StartTyping()
     {
-        if ((staticTextEffects == null || staticTextEffects.Count == 0) &&
-            (dynamicValueEffects == null || dynamicValueEffects.Count == 0))
+        if ((baseTypewriterEffects == null || baseTypewriterEffects.Count == 0) &&
+            (dynamicTypewriterEffects == null || dynamicTypewriterEffects.Count == 0))
         {
-            Debug.LogError("No TypewriterEffect components assigned to TypewriterManager.");
+            Debug.LogError("No TypewriterEffects assigned to TypewriterManager.");
             return;
         }
 
-        // Start the sequence
-        StartCoroutine(StartTypingSequence());
+        // Start alternating typing effects
+        StartCoroutine(StartAlternatingTyping());
     }
 
-    private IEnumerator StartTypingSequence()
+    private IEnumerator StartAlternatingTyping()
     {
-        // Handle static text first
-        if (staticTextEffects != null && staticTextEffects.Count > 0)
+        while (baseIndex < baseTypewriterEffects.Count || dynamicIndex < dynamicTypewriterEffects.Count)
         {
-            foreach (var effect in staticTextEffects)
+            // Alternate between base and dynamic typewriter effects
+            if (baseIndex < baseTypewriterEffects.Count)
             {
-                yield return effect.PlayTypewriterEffect();
+                TypewriterEffect baseEffect = baseTypewriterEffects[baseIndex];
+                if (baseEffect != null)
+                {
+                    yield return baseEffect.PlayTypewriterEffect(); // Play base typewriter effect
+                }
+                baseIndex++;
+            }
+
+            if (dynamicIndex < dynamicTypewriterEffects.Count)
+            {
+                DynamicValueTypewriterEffect dynamicEffect = dynamicTypewriterEffects[dynamicIndex];
+                if (dynamicEffect != null)
+                {
+                    yield return dynamicEffect.PlayTypewriterEffect(); // Play dynamic typewriter effect
+                }
+                dynamicIndex++;
             }
         }
 
-        // Handle dynamic values next
-        if (dynamicValueEffects != null && dynamicValueEffects.Count > 0)
-        {
-            foreach (var effect in dynamicValueEffects)
-            {
-                effect.StartTyping(); // Fetch and start typing the value
-                yield return new WaitForSeconds(effect.typingSpeed * effect.textMeshPro.text.Length);
-            }
-        }
-
-        Debug.Log("All TypewriterEffects (static and dynamic) have been completed.");
+        Debug.Log("All TypewriterEffects have been completed.");
     }
 }
