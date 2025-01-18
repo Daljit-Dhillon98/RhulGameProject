@@ -18,17 +18,17 @@ public class DynamicValueTypewriterEffect : MonoBehaviour
             displayFormat = textMeshPro.text; // Store the initial format
             textMeshPro.text = ""; // Start with an empty text
         }
+        LoadDynamic();
     }
 
-    public void StartTyping()
+    public void LoadDynamic()
     {
         // Fetch data from PlayerPrefs
         int value = PlayerPrefs.GetInt(playerPrefKey, 0);
         dynamicText = string.Format(displayFormat, value); // Populate the dynamic value into the format
-        StartCoroutine(PlayTypewriterEffect());
     }
 
-    private IEnumerator PlayTypewriterEffect()
+    public IEnumerator PlayTypewriterEffect()
     {
         if (textMeshPro == null || string.IsNullOrEmpty(dynamicText))
         {
