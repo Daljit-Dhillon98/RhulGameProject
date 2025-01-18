@@ -14,6 +14,8 @@ public class BrokenGlass : MonoBehaviour
     // Flag to track if the player is on the broken glass
     private bool playerIsOnGlass = false;
 
+    public Score score;
+
     private void Start()
     {
         // Find the player in the scene
@@ -29,6 +31,8 @@ public class BrokenGlass : MonoBehaviour
         {
             Debug.LogError("AudioSource not found on BrokenGlass object.");
         }
+
+        score = FindObjectOfType<Score>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -46,7 +50,7 @@ public class BrokenGlass : MonoBehaviour
 
             // Transition the player to the exposed state
             player.SetState(new PlayerExposedState());
-
+            score.IncrementGlassWalked();
             Debug.Log("Player walked on broken glass and is now exposed!");
         }
     }

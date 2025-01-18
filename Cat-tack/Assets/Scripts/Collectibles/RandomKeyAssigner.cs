@@ -19,6 +19,8 @@ public class RandomKeyAssigner : MonoBehaviour
 
     private SpriteRenderer paperSymbolRenderer; // Renderer for the paper's symbol
     private GameObject paperObject; // Reference to the paper child object
+    public Score score; // Score class attached through inspector
+
     public void Start()
     {
         AudioManager = GameObject.Find("AudioManager");
@@ -50,6 +52,8 @@ public class RandomKeyAssigner : MonoBehaviour
             }
         }
 
+        score = FindObjectOfType<Score>();
+
         if (assignedKey is RegularKey regularKey)
         {
             this.audioType = "r";
@@ -70,6 +74,7 @@ public class RandomKeyAssigner : MonoBehaviour
             trappedKey.AddObserver(pstates);
             Debug.Log("Added player as observer to TrappedKey");
             trappedKey.SetAudio(keySound);
+            trappedKey.SetScore(score);
             Debug.Log("Added sound to TrappedKey");
         }
 

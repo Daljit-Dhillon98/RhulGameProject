@@ -6,12 +6,15 @@ using UnityEngine.SceneManagement;
 public class GameOverDetection : MonoBehaviour
 {
     public string nextSceneName = "GameOver";  // Name of the game over Scene
+    public Score score; // Score class attached through inspector
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             // Temp code that will lead to the game over logic
             Debug.Log("Game over! You were caught");
+            score.SaveScoreData();
             SceneManager.LoadScene(nextSceneName);
         }
     }
