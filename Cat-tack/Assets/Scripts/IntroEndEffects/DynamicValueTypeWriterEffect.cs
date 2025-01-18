@@ -25,6 +25,19 @@ public class DynamicValueTypewriterEffect : MonoBehaviour
     {
         // Fetch data from PlayerPrefs
         int value = PlayerPrefs.GetInt(playerPrefKey, 0);
+        if (playerPrefKey == "Caught")
+        {
+            if (value == 1)
+            {
+                value = 300000;
+                displayFormat = "YES, MINUS {0}";
+            }
+            else 
+            {
+                displayFormat = "NO: {0}";
+            }
+            
+        }
         dynamicText = string.Format(displayFormat, value); // Populate the dynamic value into the format
     }
 
