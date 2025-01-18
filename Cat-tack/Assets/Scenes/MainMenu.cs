@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    public float LoadTime;
+
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);
@@ -29,7 +31,7 @@ public class MainMenu : MonoBehaviour
     // Method to trigger LoadScore after a delay
     public void LoadScoreWithDelay()
     {
-        StartCoroutine(LoadScoreAfterDelay(3f)); // 3 seconds delay
+        StartCoroutine(LoadScoreAfterDelay(LoadTime)); // 3 seconds delay
     }
 
     private IEnumerator LoadScoreAfterDelay(float delay)
