@@ -7,6 +7,7 @@ public class Score : MonoBehaviour
     private int glassWalked = 0;
     private int wrongKey = 0;
     private int time = 0; // In seconds
+    private int caught = 0;
     private const int initialScore = 500000;
     private const int timePenalty = 2000; // Penalty every 10 seconds
     private const int actionPenalty = 5000; // Penalty per wrong key or glass walked
@@ -60,8 +61,9 @@ public class Score : MonoBehaviour
     {
         int timeScore = initialScore - (time / 10) * timePenalty;
         int penalties = (glassWalked + wrongKey) * actionPenalty;
+        int caughtPenalty = caught * 300000;
 
-        currentScore = Mathf.Max(0, timeScore - penalties); // Ensure score is not negative
+        currentScore = Mathf.Max(0, timeScore - penalties - caughtPenalty); // Ensure score is not negative
 
         return currentScore;
     }
@@ -75,11 +77,18 @@ public class Score : MonoBehaviour
         PlayerPrefs.Save(); // Ensure data is saved
     }
 
+    public void Caught()
+    {
+        PlayerPrefs.SetInt("Caught", 1);
+        caught = 1;
+    }
+
     public void LoadScoreData()
     {
         glassWalked = PlayerPrefs.GetInt("GlassWalked", 0);
         wrongKey = PlayerPrefs.GetInt("WrongKey", 0);
         time = PlayerPrefs.GetInt("Time", 0);
+        caught = PlayerPrefs.GetInt("Caught", 0);
     }
 
     public void SaveHighScore()

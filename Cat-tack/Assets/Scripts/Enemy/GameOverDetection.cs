@@ -14,6 +14,7 @@ public class GameOverDetection : MonoBehaviour
         {
             // Temp code that will lead to the game over logic
             Debug.Log("Game over! You were caught");
+            score.Caught();
             score.SaveScoreData();
             SceneManager.LoadScene(nextSceneName);
         }
