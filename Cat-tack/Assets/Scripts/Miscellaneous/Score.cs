@@ -65,6 +65,8 @@ public class Score : MonoBehaviour
 
         currentScore = Mathf.Max(0, timeScore - penalties - caughtPenalty); // Ensure score is not negative
 
+        SaveHighScore();
+
         return currentScore;
     }
 
@@ -83,6 +85,12 @@ public class Score : MonoBehaviour
         caught = 1;
     }
 
+    public void Escaped()
+    {
+        PlayerPrefs.SetInt("Caught", 0);
+        caught = 0;
+    }
+
     public void LoadScoreData()
     {
         glassWalked = PlayerPrefs.GetInt("GlassWalked", 0);
@@ -97,6 +105,7 @@ public class Score : MonoBehaviour
         if (currentScore > highScore)
         {
             highScore = currentScore;
+            Debug.Log($"Player High Score: {highScore}");
             PlayerPrefs.SetInt("HighScore", highScore);
             PlayerPrefs.Save();
         }
@@ -105,6 +114,12 @@ public class Score : MonoBehaviour
     public void LoadHighScore()
     {
         highScore = PlayerPrefs.GetInt("HighScore", 0);
+    }
+
+    public void ResetHighScore()
+    {
+        PlayerPrefs.SetInt("HighScore", 0);
+        highScore = 0;
     }
 
     public int GetHighScore()
