@@ -3,7 +3,27 @@ guid: cf1ef17abe1a39047b54f71c590ba574
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Body
+    second: {fileID: 2100000, guid: 1a934381255fc0b44acc428f9677d43b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Eye out
+    second: {fileID: 2100000, guid: 991f55b4447888742ae77e680a0f98fe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Feet
+    second: {fileID: 2100000, guid: fca9bf47f1dd73b4997729b02428d2d1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nose
+    second: {fileID: 2100000, guid: 5ec114f098b5f9d42b113645814fe6cb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
