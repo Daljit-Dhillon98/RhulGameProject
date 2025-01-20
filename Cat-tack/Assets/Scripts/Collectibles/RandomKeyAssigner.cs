@@ -167,7 +167,7 @@ public class RandomKeyAssigner : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             SetPlayerNear(true);  // Player is near the key
-            keyInfoText.text = $"A key that has a {assignedKey.Symbol} symbol and {assignedKey.Colour} colour";
+            keyInfoText.text = $"Oh? A key!";
             actionText.text = $"Press 'Space' to pick up";
         }
     }

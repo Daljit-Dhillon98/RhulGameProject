@@ -2,12 +2,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class NoteCollection : MonoBehaviour
 {
     public IPlayerInput input;
     private bool playerIsNear = false;
     private Note note;
+    private TextMeshProUGUI noteInfoText;
+    private TextMeshProUGUI actionText;
 
     private void Awake()
     {
@@ -20,12 +23,30 @@ public class NoteCollection : MonoBehaviour
 
         // Activate immediately and set up the note logic
         gameObject.SetActive(true);
+
+        GameObject canvas = GameObject.Find("MainCamera/Canvas");
+        if (canvas != null)
+        {
+            Transform descriptionTransform = canvas.transform.Find("Description");
+            if (descriptionTransform != null)
+            {
+                noteInfoText = descriptionTransform.GetComponent<TextMeshProUGUI>();
+            }
+
+            Transform actionTransform = canvas.transform.Find("Action");
+            if (actionTransform != null)
+            {
+                actionText = actionTransform.GetComponent<TextMeshProUGUI>();
+            }
+        }
     }
 
     private void Update()
     {
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
+            noteInfoText.text = $"";
+            actionText.text = $"";
             CollectNote();
         }
     }
@@ -72,6 +93,8 @@ public class NoteCollection : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerIsNear = true;
+            noteInfoText.text = $"Oh? A note!";
+            actionText.text = $"Press 'Space' to pick up";
         }
     }
 
@@ -80,6 +103,8 @@ public class NoteCollection : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerIsNear = false;
+            noteInfoText.text = $"";
+            actionText.text = $"";
         }
     }
 }
