@@ -541,7 +541,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -691,7 +692,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1112,7 +1114,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1262,7 +1265,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1410,7 +1414,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1545,7 +1550,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1708,7 +1714,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -1843,7 +1850,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -2007,7 +2015,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -2350,7 +2359,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -2665,7 +2675,8 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_sharedMaterial: {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
-  m_fontSharedMaterials: []
+  m_fontSharedMaterials:
+  - {fileID: 8805628073193865798, guid: 437ab5655279b844d89da1a9ae1aabcf, type: 2}
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
