@@ -40,7 +40,7 @@ public class WalkableGraphGenerator : MonoBehaviour
             MeshFilter meshFilter = area.GetComponent<MeshFilter>();
             if (meshFilter != null && meshFilter.sharedMesh != null)
             {
-                ExtractStandardMeshData(meshFilter, combinedVertices, combinedTriangles);
+                ExtractStandardMeshData(meshFilter, area, combinedVertices, combinedTriangles);
             }
         }
 
@@ -83,21 +83,28 @@ public class WalkableGraphGenerator : MonoBehaviour
         Debug.Log($"Generated graph with {walkableGraph.nodes.Count} nodes.");
     }
 
-    private void ExtractStandardMeshData(MeshFilter meshFilter, List<Vector3> vertices, List<int> triangles)
+    private void ExtractStandardMeshData(MeshFilter meshFilter, WalkableAreaFilter areaFilter, List<Vector3> vertices, List<int> triangles)
     {
         Mesh mesh = meshFilter.sharedMesh;
         if (mesh == null) return;
 
-        // Transform vertices to world space
         Vector3[] localVertices = mesh.vertices;
+
+        // Transform vertices to world space
         for (int i = 0; i < localVertices.Length; i++)
         {
             vertices.Add(meshFilter.transform.TransformPoint(localVertices[i]));
         }
 
-        // Add triangles
-        triangles.AddRange(mesh.triangles);
+        // Use pre-filtered walkable triangles from WalkableAreaFilter
+        foreach (var triangle in areaFilter.walkableTriangles)
+        {
+            triangles.Add(triangle[0]);
+            triangles.Add(triangle[1]);
+            triangles.Add(triangle[2]);
+        }
     }
+
 
     private void ExtractProBuilderMeshData(ProBuilderMesh proBuilderMesh, List<Vector3> vertices, List<int> triangles)
     {
@@ -105,18 +112,49 @@ public class WalkableGraphGenerator : MonoBehaviour
         Vector3[] localVertices = new Vector3[proBuilderMesh.positions.Count];
         proBuilderMesh.positions.CopyTo(localVertices, 0);
 
-        // Transform ProBuilder vertices to world space
+        // Track the current vertex offset
+        int vertexOffset = vertices.Count;
+
+        // Transform ProBuilder vertices to world space and add to the global list
         for (int i = 0; i < localVertices.Length; i++)
         {
             vertices.Add(proBuilderMesh.transform.TransformPoint(localVertices[i]));
         }
 
-        // Extract triangle indices directly from each face
+        // Add triangle indices, filtering for walkable faces
         foreach (var face in proBuilderMesh.faces)
         {
-            triangles.AddRange(face.indexes); // Use the face's indexes property
+            // Convert the ReadOnlyCollection<int> to an array
+            int[] indexes = new List<int>(face.indexes).ToArray();
+
+            if (indexes.Length < 3) continue; // Skip degenerate faces
+
+            // Get the first three vertices of the face
+            Vector3 v0 = proBuilderMesh.transform.TransformPoint(localVertices[indexes[0]]);
+            Vector3 v1 = proBuilderMesh.transform.TransformPoint(localVertices[indexes[1]]);
+            Vector3 v2 = proBuilderMesh.transform.TransformPoint(localVertices[indexes[2]]);
+
+            // Compute the face normal
+            Vector3 edge1 = v1 - v0;
+            Vector3 edge2 = v2 - v0;
+            Vector3 faceNormal = Vector3.Cross(edge1, edge2).normalized;
+
+            // Check if the face is walkable (floor-like)
+            if (Vector3.Dot(faceNormal, Vector3.up) < 0.9f) // Adjust threshold as needed
+            {
+                continue; // Skip non-floor triangles
+            }
+
+            // Add triangle indices, adjusting for the vertex offset
+            foreach (var index in indexes)
+            {
+                triangles.Add(index + vertexOffset);
+            }
         }
     }
+
+
+
 
 
     public GraphNode FindClosestNode(Vector3 position)
