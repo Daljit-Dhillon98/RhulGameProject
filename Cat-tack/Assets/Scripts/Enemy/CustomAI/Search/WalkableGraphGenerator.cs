@@ -4,15 +4,19 @@ using UnityEngine;
 
 public class WalkableGraphGenerator : MonoBehaviour
 {
-    public MeshFilter meshFilter; // The walkable area's mesh
     public WalkableAreaFilter walkableAreaFilter; // Reference to your walkable area filter
     public Graph walkableGraph = new Graph();
 
-    void GenerateGraph()
+    // Debug settings
+    public Color nodeColor = Color.blue; // Color for graph nodes
+    public Color edgeColor = Color.cyan; // Color for edges between nodes
+    public float nodeRadius = 0.2f; // Radius of nodes in the debug view
+
+    public void GenerateGraph()
     {
         walkableGraph.nodes.Clear();
 
-        // Get the walkable triangles
+        // Ensure the WalkableAreaFilter has valid walkable triangles
         var walkableTriangles = walkableAreaFilter.walkableTriangles;
         if (walkableTriangles == null || walkableTriangles.Count == 0)
         {
@@ -20,19 +24,16 @@ public class WalkableGraphGenerator : MonoBehaviour
             return;
         }
 
-        // Map triangle centroids to nodes
         Dictionary<Vector3, GraphNode> nodeLookup = new Dictionary<Vector3, GraphNode>();
 
+        // Get the vertices and process the filtered triangles
+        Vector3[] vertices = walkableAreaFilter.meshFilter.sharedMesh.vertices;
         foreach (var triangle in walkableTriangles)
         {
-            Vector3[] vertices = meshFilter.sharedMesh.vertices;
-
             // Get the world-space positions of the triangle's vertices
-            Vector3 v0 = meshFilter.transform.TransformPoint(vertices[triangle[0]]);
-            Vector3 v1 = meshFilter.transform.TransformPoint(vertices[triangle[1]]);
-            Vector3 v2 = meshFilter.transform.TransformPoint(vertices[triangle[2]]);
-
-            // Calculate the centroid of the triangle
+            Vector3 v0 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[0]]);
+            Vector3 v1 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[1]]);
+            Vector3 v2 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[2]]);
             Vector3 centroid = (v0 + v1 + v2) / 3f;
 
             // Create or reuse a node for the centroid
@@ -43,8 +44,7 @@ public class WalkableGraphGenerator : MonoBehaviour
                 walkableGraph.AddNode(node);
             }
 
-            // Connect the centroid to its vertices (shared vertices = adjacency)
-            foreach (var vertex in new[] { v0, v1, v2 })
+            foreach (Vector3 vertex in new[] { v0, v1, v2 })
             {
                 if (!nodeLookup.TryGetValue(vertex, out GraphNode neighbor))
                 {
@@ -56,7 +56,60 @@ public class WalkableGraphGenerator : MonoBehaviour
             }
         }
 
-        Debug.Log($"Generated walkable graph with {walkableGraph.nodes.Count} nodes.");
+        Debug.Log($"Generated graph with {walkableGraph.nodes.Count} nodes.");
+    }
+
+    public GraphNode FindClosestNode(Vector3 position)
+    {
+        float minDistance = float.MaxValue;
+        GraphNode closestNode = null;
+
+        // Iterate through all nodes in the graph
+        foreach (var node in walkableGraph.nodes)
+        {
+            float distance = Vector3.Distance(position, node.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closestNode = node;
+            }
+        }
+
+        return closestNode;
+    }
+
+    void OnDrawGizmos()
+    {
+        if (walkableGraph == null || walkableGraph.nodes.Count == 0)
+            return;
+
+        // Draw nodes
+        Gizmos.color = nodeColor;
+        foreach (var node in walkableGraph.nodes)
+        {
+            Gizmos.DrawSphere(node.position, nodeRadius);
+        }
+
+        // Draw edges
+        Gizmos.color = edgeColor;
+        foreach (var node in walkableGraph.nodes)
+        {
+            foreach (var neighbor in node.neighbors)
+            {
+                Gizmos.DrawLine(node.position, neighbor.position);
+            }
+        }
+    }
+
+    void OnValidate()
+    {
+        if (walkableAreaFilter == null)
+            return;
+
+        GenerateGraph();
     }
 }
+
+
+
 
