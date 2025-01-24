@@ -2,30 +2,32 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[ExecuteInEditMode]
 public class WalkableAreaFilter : MonoBehaviour
 {
     public MeshFilter meshFilter; // Assign the mesh filter in the inspector
     public List<int[]> walkableTriangles = new List<int[]>(); // Store walkable triangles (indices)
 
     [Range(0f, 1f)] public float normalTolerance = 0.01f; // Tolerance for normal checking
-    public Color debugColor = Color.magenta; // Color for visualizing walkable triangles
+    [Range(0f, 1f)] public float padding = 0f; // Padding percentage (0–1)
+    public Color debugColor = Color.magenta; // Debug color for visualization
 
-    private Mesh mesh; // Cached mesh for Gizmos
+    private Mesh mesh;
 
-    void Start()
+    void OnValidate()
     {
-        if (meshFilter == null)
-        {
-            Debug.LogError("MeshFilter is not assigned!");
+        if (meshFilter == null || meshFilter.sharedMesh == null)
             return;
-        }
 
-        mesh = meshFilter.mesh;
+        mesh = meshFilter.sharedMesh; // Use sharedMesh to avoid leaking meshes
         FilterWalkableTriangles();
     }
 
     void FilterWalkableTriangles()
     {
+        if (mesh == null) return;
+
+        walkableTriangles.Clear();
         Vector3[] vertices = mesh.vertices;
         int[] triangles = mesh.triangles;
 
@@ -57,36 +59,39 @@ public class WalkableAreaFilter : MonoBehaviour
 
         Vector3[] vertices = mesh.vertices;
 
-        // Draw each walkable triangle
+        // Calculate the center of the object in world space
+        Vector3 meshCenter = Vector3.zero;
+        foreach (var vertex in vertices)
+        {
+            meshCenter += meshFilter.transform.TransformPoint(vertex);
+        }
+        meshCenter /= vertices.Length; // Average position of all vertices
+
         Gizmos.color = debugColor;
+
         foreach (int[] triangle in walkableTriangles)
         {
+            // Transform triangle vertices to world space
             Vector3 v0 = meshFilter.transform.TransformPoint(vertices[triangle[0]]);
             Vector3 v1 = meshFilter.transform.TransformPoint(vertices[triangle[1]]);
             Vector3 v2 = meshFilter.transform.TransformPoint(vertices[triangle[2]]);
 
-            // Draw the edges of the triangle
+            // Move vertices towards the mesh center based on padding
+            v0 = Vector3.Lerp(v0, meshCenter, padding);
+            v1 = Vector3.Lerp(v1, meshCenter, padding);
+            v2 = Vector3.Lerp(v2, meshCenter, padding);
+
+            // Draw the padded triangle edges
             Gizmos.DrawLine(v0, v1);
             Gizmos.DrawLine(v1, v2);
             Gizmos.DrawLine(v2, v0);
 
-            // Optionally, draw the center of the triangle
-            Vector3 center = (v0 + v1 + v2) / 3f;
-            Gizmos.DrawSphere(center, 0.1f);
+            // Optionally, draw the mesh center as a reference point
+            Gizmos.DrawSphere(meshCenter, 0.1f);
         }
     }
 
-    void OnValidate()
-    {
-        if (meshFilter == null || meshFilter.sharedMesh == null)
-            return;
-
-        if (!Application.isPlaying) // Ensure we're not running this during Play Mode
-        {
-            mesh = meshFilter.sharedMesh;
-            FilterWalkableTriangles();
-        }
-    }
 }
+
 
 
