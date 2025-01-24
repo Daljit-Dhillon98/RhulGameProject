@@ -21,4 +21,23 @@ public class Graph
         if (bidirectional && !nodeB.neighbors.Contains(nodeA))
             nodeB.neighbors.Add(nodeA);
     }
+
+    // Find the closest node to a given position
+    public GraphNode FindClosestNode(Vector3 position)
+    {
+        GraphNode closestNode = null;
+        float minDistance = float.MaxValue;
+
+        foreach (var node in nodes)
+        {
+            float distance = Vector3.Distance(position, node.position);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closestNode = node;
+            }
+        }
+
+        return closestNode;
+    }
 }
