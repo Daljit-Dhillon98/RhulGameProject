@@ -2,7 +2,9 @@
     "name": "NewAssembly",
     "rootNamespace": "",
     "references": [
-        "GUID:6055be8ebefd69e48b49212b09b47b2f"
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:1826c0224c0d048b88112c79bbb0cd85",
+        "GUID:2cfd637d8bffa4f3ebad425f3bdd33a2"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,6 +1,11 @@
 using System.Collections;
-using System.Collections.Generic;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
+using UnityEngine.ProBuilder; // ProBuilder API
+using UnityEngine.ProBuilder.MeshOperations;
+using System.Collections.Generic;
 
 public class WalkableGraphGenerator : MonoBehaviour
 {
@@ -16,24 +21,43 @@ public class WalkableGraphGenerator : MonoBehaviour
     {
         walkableGraph.nodes.Clear();
 
-        // Ensure the WalkableAreaFilter has valid walkable triangles
-        var walkableTriangles = walkableAreaFilter.walkableTriangles;
-        if (walkableTriangles == null || walkableTriangles.Count == 0)
+        // Find all objects with WalkableAreaFilter
+        WalkableAreaFilter[] walkableAreas = FindObjectsOfType<WalkableAreaFilter>();
+        List<Vector3> combinedVertices = new List<Vector3>();
+        List<int> combinedTriangles = new List<int>();
+
+        foreach (var area in walkableAreas)
         {
-            Debug.LogError("No walkable triangles found!");
+            // Check for ProBuilderMesh
+            var proBuilderMesh = area.GetComponent<ProBuilderMesh>();
+            if (proBuilderMesh != null)
+            {
+                ExtractProBuilderMeshData(proBuilderMesh, combinedVertices, combinedTriangles);
+                continue;
+            }
+
+            // Fall back to standard MeshFilter
+            MeshFilter meshFilter = area.GetComponent<MeshFilter>();
+            if (meshFilter != null && meshFilter.sharedMesh != null)
+            {
+                ExtractStandardMeshData(meshFilter, combinedVertices, combinedTriangles);
+            }
+        }
+
+        if (combinedVertices.Count == 0 || combinedTriangles.Count == 0)
+        {
+            Debug.LogError("No walkable mesh data found!");
             return;
         }
 
+        // Generate nodes from combined mesh data
         Dictionary<Vector3, GraphNode> nodeLookup = new Dictionary<Vector3, GraphNode>();
 
-        // Get the vertices and process the filtered triangles
-        Vector3[] vertices = walkableAreaFilter.meshFilter.sharedMesh.vertices;
-        foreach (var triangle in walkableTriangles)
+        for (int i = 0; i < combinedTriangles.Count; i += 3)
         {
-            // Get the world-space positions of the triangle's vertices
-            Vector3 v0 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[0]]);
-            Vector3 v1 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[1]]);
-            Vector3 v2 = walkableAreaFilter.meshFilter.transform.TransformPoint(vertices[triangle[2]]);
+            Vector3 v0 = combinedVertices[combinedTriangles[i]];
+            Vector3 v1 = combinedVertices[combinedTriangles[i + 1]];
+            Vector3 v2 = combinedVertices[combinedTriangles[i + 2]];
             Vector3 centroid = (v0 + v1 + v2) / 3f;
 
             // Create or reuse a node for the centroid
@@ -58,6 +82,42 @@ public class WalkableGraphGenerator : MonoBehaviour
 
         Debug.Log($"Generated graph with {walkableGraph.nodes.Count} nodes.");
     }
+
+    private void ExtractStandardMeshData(MeshFilter meshFilter, List<Vector3> vertices, List<int> triangles)
+    {
+        Mesh mesh = meshFilter.sharedMesh;
+        if (mesh == null) return;
+
+        // Transform vertices to world space
+        Vector3[] localVertices = mesh.vertices;
+        for (int i = 0; i < localVertices.Length; i++)
+        {
+            vertices.Add(meshFilter.transform.TransformPoint(localVertices[i]));
+        }
+
+        // Add triangles
+        triangles.AddRange(mesh.triangles);
+    }
+
+    private void ExtractProBuilderMeshData(ProBuilderMesh proBuilderMesh, List<Vector3> vertices, List<int> triangles)
+    {
+        // Convert the IList<Vector3> positions to an array
+        Vector3[] localVertices = new Vector3[proBuilderMesh.positions.Count];
+        proBuilderMesh.positions.CopyTo(localVertices, 0);
+
+        // Transform ProBuilder vertices to world space
+        for (int i = 0; i < localVertices.Length; i++)
+        {
+            vertices.Add(proBuilderMesh.transform.TransformPoint(localVertices[i]));
+        }
+
+        // Extract triangle indices directly from each face
+        foreach (var face in proBuilderMesh.faces)
+        {
+            triangles.AddRange(face.indexes); // Use the face's indexes property
+        }
+    }
+
 
     public GraphNode FindClosestNode(Vector3 position)
     {
@@ -103,12 +163,14 @@ public class WalkableGraphGenerator : MonoBehaviour
 
     void OnValidate()
     {
-        if (walkableAreaFilter == null)
-            return;
-
         GenerateGraph();
     }
 }
+
+
+
+
+
 
 
 
