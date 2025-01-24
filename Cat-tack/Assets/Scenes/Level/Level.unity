@@ -7032,7 +7032,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 4ad8db39942fe9f4bb661c6d065192d8, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ea9485aef908c6a44a8443285deb4671, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1290353339
 Transform:
@@ -12363,6 +12363,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 769143103}
+    - target: {fileID: 9144804591641150430, guid: 050b2dae10f2b5845ae521fb249cd2f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.92
+      objectReference: {fileID: 0}
     - target: {fileID: 9187534774095635586, guid: 050b2dae10f2b5845ae521fb249cd2f1, type: 3}
       propertyPath: m_Mesh
       value: 

@@ -66,12 +66,13 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         agent.SetDestination(hit.position);
     }
 
-    void ChasePlayer()
+    public void ChasePlayer()
     {
         // Move towards the player's position if within chase distance
         if (Vector3.Distance(transform.position, playerTransform.position) <= chaseDistance)
         {
             agent.SetDestination(playerTransform.position);
+            return;
         }
         else
         {
@@ -97,6 +98,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     {
         isChasingPlayer = true;
         agent.SetDestination(playerPosition);  // Set destination to player's position when exposed
+        return;
     }
 
     // Detect when the player enters the AI detection radius

@@ -5,6 +5,7 @@ public class AIDetection : MonoBehaviour
 {
     public Transform player;
     public float detectionRadius = 10f;
+    public AIRoaming aiRoaming;
 
     private void OnTriggerStay(Collider other)
     {
@@ -21,6 +22,7 @@ public class AIDetection : MonoBehaviour
                 {
                     Debug.Log("Player detected with clear line of sight!");
                     // Call a method to engage or pursue the player
+                    aiRoaming.ChasePlayer();
                 }
                 else
                 {

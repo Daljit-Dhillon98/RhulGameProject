@@ -502,6 +502,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   detectionRadius: 40
+  aiRoaming: {fileID: 4483701226921974845}
 --- !u!95 &8924156447933114307
 Animator:
   serializedVersion: 5
