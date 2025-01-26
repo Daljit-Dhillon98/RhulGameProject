@@ -11,9 +11,13 @@ public class NoteCollection : MonoBehaviour
     private Note note;
     private TextMeshProUGUI noteInfoText;
     private TextMeshProUGUI actionText;
+    private Animator playerAnim; // Reference to the player's Animator
 
     private void Awake()
     {
+        // Try to find the player character in the scene
+        GameObject playerObj = GameObject.Find("Player");
+        playerAnim = playerObj.GetComponent<Animator>();
         note = GetComponent<Note>();
         if (note == null)
         {
@@ -45,6 +49,7 @@ public class NoteCollection : MonoBehaviour
     {
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
+            playerAnim.SetTrigger("Collect?");
             noteInfoText.text = $"";
             actionText.text = $"";
             CollectNote();
