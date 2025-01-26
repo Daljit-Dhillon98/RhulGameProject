@@ -53,8 +53,8 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Idle (1)
-      takeName: Idle
+      name: Walk (1)
+      takeName: Walk
       internalID: 8349542763059015795
       firstFrame: 0
       lastFrame: 29
