@@ -9,20 +9,12 @@ public class Player : MonoBehaviour, IKeyObserver
     private Vector3 previousPosition;  // Store the player's previous position
 
     public IPlayerState CurrentState => currentState;  // Expose the current state for testing
-    private Animator animator;
 
     void Start()
     {
         // Start in roaming state
         currentState = new PlayerRoamingState();
         currentState.EnterState(this);
-
-        // Assign the Animator component
-        animator = GetComponent<Animator>();
-        if (animator == null)
-        {
-            Debug.LogError("Animator component is missing on the Player object!");
-        }
     }
 
     void Update()
@@ -30,12 +22,6 @@ public class Player : MonoBehaviour, IKeyObserver
         if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
         {
             UIManager.Instance.ToggleNoteUI();
-        }
-
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            // Update animation to 'collect'
-            animator.SetTrigger("Collect?");
         }
     }
     public void SetState(IPlayerState newState)

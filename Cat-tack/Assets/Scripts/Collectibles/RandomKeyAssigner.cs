@@ -20,6 +20,8 @@ public class RandomKeyAssigner : MonoBehaviour
     private SpriteRenderer paperSymbolRenderer; // Renderer for the paper's symbol
     private GameObject paperObject; // Reference to the paper child object
     public Score score; // Score class attached through inspector
+    private Animator playerAnim; // Reference to the player's Animator
+
 
     public void Start()
     {
@@ -35,6 +37,7 @@ public class RandomKeyAssigner : MonoBehaviour
         // Try to find the player character in the scene
         GameObject playerObj = GameObject.Find("Player");
         Player pstates = playerObj.GetComponent<Player>();
+        playerAnim = playerObj.GetComponent<Animator>();
 
         GameObject canvas = GameObject.Find("MainCamera/Canvas");
         if (canvas != null)
@@ -143,6 +146,7 @@ public class RandomKeyAssigner : MonoBehaviour
     {
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
+            playerAnim.SetTrigger("Collect?");
             assignedKey.Collect();  // Trigger key collection when spacebar is pressed
             keyInfoText.text = $"";
             actionText.text = $"";
