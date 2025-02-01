@@ -11,6 +11,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     private bool isInvestigatingProjectile = false;
     private Animator animator;
     public float rotationSpeed = 5f;
+    private bool isWaiting = false; // Prevents immediate movement after reaching the projectile
 
     void Awake()
     {
@@ -47,7 +48,7 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
     void Update()
     {
         bool isMoving = agent.velocity.magnitude > 0.1f;
-        animator.SetBool("isWalking", agent.velocity.magnitude > 0.1f);
+        animator.SetBool("isWalking", isMoving);
 
         if (isMoving)
         {
@@ -59,20 +60,18 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
             // If chasing, keep moving to the player's position
             agent.SetDestination(FindObjectOfType<Player>().transform.position);
         }
-        else if (isInvestigatingProjectile && !agent.pathPending && agent.remainingDistance < 0.5f)
+        else if (isInvestigatingProjectile && !agent.pathPending && agent.remainingDistance < 0.5f && !isWaiting)
         {
-            // Once the AI reaches the projectile impact, go back to roaming
-            isInvestigatingProjectile = false;
-            SetNewRoamingTarget();
+            // AI waits before resuming roaming after investigating projectile
+            StartCoroutine(WaitBeforeRoaming());
         }
-        else if (!isInvestigatingProjectile && !isChasingPlayer && agent.remainingDistance < 0.5f)
+        else if (!isInvestigatingProjectile && !isChasingPlayer && agent.remainingDistance < 0.5f && !isWaiting)
         {
             // Continue roaming when not investigating or chasing
             SetNewRoamingTarget();
         }
     }
 
-    // Handles Player Exposure (Existing Feature)
     public void OnPlayerExposed(Vector3 playerPosition)
     {
         isChasingPlayer = true;
@@ -80,7 +79,6 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         agent.SetDestination(playerPosition);
     }
 
-    // Handles Projectile Impact (New Feature)
     private void MoveToProjectileImpact(Vector3 impactPosition)
     {
         if (!isChasingPlayer) // Only investigate if not chasing player
@@ -91,7 +89,6 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
         }
     }
 
-    // Roaming Behavior (Existing Feature)
     private void SetNewRoamingTarget()
     {
         Vector3 randomDirection = Random.insideUnitSphere * 10f; // Random roaming radius
@@ -116,5 +113,15 @@ public class AIRoaming : MonoBehaviour, IPlayerStateObserver
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
-}
 
+    private IEnumerator WaitBeforeRoaming()
+    {
+        isWaiting = true;
+        float waitTime = Random.Range(2f, 4f); // Waits between 2-4 seconds
+        Debug.Log($"AI waiting for {waitTime} seconds before resuming roaming.");
+        yield return new WaitForSeconds(waitTime);
+        isInvestigatingProjectile = false;
+        SetNewRoamingTarget();
+        isWaiting = false;
+    }
+}
