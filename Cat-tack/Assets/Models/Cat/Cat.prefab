@@ -110,7 +110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cf1ef17abe1a39047b54f71c590ba574, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.0000000074505797
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cf1ef17abe1a39047b54f71c590ba574, type: 3}
       propertyPath: m_LocalRotation.y
@@ -118,7 +118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cf1ef17abe1a39047b54f71c590ba574, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: -0.0000000074505797
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cf1ef17abe1a39047b54f71c590ba574, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -435,11 +435,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2543a49da1366c84cabf0bdfe831171a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  agent: {fileID: 6492562923542971135}
-  playerTransform: {fileID: 0}
-  roamingRadius: 10
-  roamingInterval: 5
-  chaseDistance: 15
+  rotationSpeed: 5
 --- !u!54 &1623546065010636766
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -500,7 +496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8598d0ca22866148a10b99af3341db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 0}
+  player: {fileID: 8111783567696702953, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
   detectionRadius: 40
   aiRoaming: {fileID: 4483701226921974845}
 --- !u!95 &8924156447933114307
