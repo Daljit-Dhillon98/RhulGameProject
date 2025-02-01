@@ -5,110 +5,116 @@ using UnityEngine.AI;
 
 public class AIRoaming : MonoBehaviour, IPlayerStateObserver
 {
-    public NavMeshAgent agent;
-    public Transform playerTransform;  // Reference to the Player's Transform, set in Inspector
-    public float roamingRadius = 10f;
-    public float roamingInterval = 5f;
-    public float chaseDistance = 15f;  // Distance to start chasing
-    private float roamingTimer;
+    private NavMeshAgent agent;
+    private Vector3 roamingTarget;
     private bool isChasingPlayer = false;
-    private Player player;  // Reference to the player script to manage state
-    private Animator animator;  // Reference to Animator component
+    private bool isInvestigatingProjectile = false;
+    private Animator animator;
+    public float rotationSpeed = 5f;
 
-    void Start()
+    void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
-        animator = GetComponent<Animator>();  // Get the Animator component
-        roamingTimer = roamingInterval;
-        SetNewRoamingDestination();
+        animator = GetComponent<Animator>();
+        SetNewRoamingTarget(); // Start with a roaming target
+    }
 
-        // Setting the AI entity as an observer of the Player
-        player = FindObjectOfType<Player>();
-        player.AddObserver(this);
+    void OnEnable()
+    {
+        // Subscribe to player exposure event
+        Player player = FindObjectOfType<Player>(); // Find player reference
+        if (player != null)
+        {
+            player.AddObserver(this);
+        }
+
+        // Subscribe to projectile impact event
+        CustomProjectile.OnProjectileHit += MoveToProjectileImpact;
+    }
+
+    void OnDisable()
+    {
+        // Unsubscribe from player exposure and projectile impact events
+        Player player = FindObjectOfType<Player>();
+        if (player != null)
+        {
+            player.AddObserver(this);
+        }
+
+        CustomProjectile.OnProjectileHit -= MoveToProjectileImpact;
     }
 
     void Update()
     {
-        if (isChasingPlayer)
-        {
-            ChasePlayer();
-        }
-        else
-        {
-            Roam();
-        }
-
-        // Update the walking animation state based on movement
+        bool isMoving = agent.velocity.magnitude > 0.1f;
         animator.SetBool("isWalking", agent.velocity.magnitude > 0.1f);
 
-        // Rotate AI to face movement direction
-        RotateToFaceMovement();
-    }
-
-    void Roam()
-    {
-        roamingTimer -= Time.deltaTime;
-
-        // Set a new roaming destination when the timer reaches zero
-        if (roamingTimer <= 0f)
+        if (isMoving)
         {
-            SetNewRoamingDestination();
-            roamingTimer = roamingInterval;
+            RotateTowardsMovementDirection();
+        }
+
+        if (isChasingPlayer)
+        {
+            // If chasing, keep moving to the player's position
+            agent.SetDestination(FindObjectOfType<Player>().transform.position);
+        }
+        else if (isInvestigatingProjectile && !agent.pathPending && agent.remainingDistance < 0.5f)
+        {
+            // Once the AI reaches the projectile impact, go back to roaming
+            isInvestigatingProjectile = false;
+            SetNewRoamingTarget();
+        }
+        else if (!isInvestigatingProjectile && !isChasingPlayer && agent.remainingDistance < 0.5f)
+        {
+            // Continue roaming when not investigating or chasing
+            SetNewRoamingTarget();
         }
     }
 
-    void SetNewRoamingDestination()
-    {
-        // Generate a random point within the roaming radius and set it as the AI's destination
-        Vector3 randomDirection = Random.insideUnitSphere * roamingRadius;
-        randomDirection += transform.position;
-        NavMesh.SamplePosition(randomDirection, out NavMeshHit hit, roamingRadius, NavMesh.AllAreas);
-        agent.SetDestination(hit.position);
-    }
-
-    public void ChasePlayer()
-    {
-        // Move towards the player's position if within chase distance
-        if (Vector3.Distance(transform.position, playerTransform.position) <= chaseDistance)
-        {
-            agent.SetDestination(playerTransform.position);
-            return;
-        }
-        else
-        {
-            // Stop chasing and return to roaming when the player is out of range
-            isChasingPlayer = false;
-            SetNewRoamingDestination();
-        }
-    }
-
-    void RotateToFaceMovement()
-    {
-        // Rotate to face the movement direction if the agent has velocity
-        if (agent.velocity.magnitude > 0)
-        {
-            // Adjust for the rotation offset by 90 degrees on the Y-axis
-            Quaternion targetRotation = Quaternion.LookRotation(agent.velocity.normalized) * Quaternion.Euler(0, 95, 0);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 5f); // Smooth rotation
-        }
-    }
-
-    // Observer method: Called when the player enters the exposed state
+    // Handles Player Exposure (Existing Feature)
     public void OnPlayerExposed(Vector3 playerPosition)
     {
         isChasingPlayer = true;
-        agent.SetDestination(playerPosition);  // Set destination to player's position when exposed
-        return;
+        isInvestigatingProjectile = false; // Chase takes priority over projectiles
+        agent.SetDestination(playerPosition);
     }
 
-    // Detect when the player enters the AI detection radius
-    private void OnTriggerEnter(Collider other)
+    // Handles Projectile Impact (New Feature)
+    private void MoveToProjectileImpact(Vector3 impactPosition)
     {
-        if (other.CompareTag("Player"))
+        if (!isChasingPlayer) // Only investigate if not chasing player
         {
-            // Set the player to the exposed state when detected
-            player.SetState(new PlayerExposedState());
-            Debug.Log("Player is exposed.");
+            Debug.Log($"AI investigating projectile impact at {impactPosition}");
+            isInvestigatingProjectile = true;
+            agent.SetDestination(impactPosition);
+        }
+    }
+
+    // Roaming Behavior (Existing Feature)
+    private void SetNewRoamingTarget()
+    {
+        Vector3 randomDirection = Random.insideUnitSphere * 10f; // Random roaming radius
+        randomDirection += transform.position;
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(randomDirection, out hit, 10f, NavMesh.AllAreas))
+        {
+            roamingTarget = hit.position;
+            agent.SetDestination(roamingTarget);
+        }
+    }
+
+    // Smoothly rotates AI to face its movement direction
+    private void RotateTowardsMovementDirection()
+    {
+        Vector3 moveDirection = agent.velocity.normalized;
+        if (moveDirection != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
+            targetRotation *= Quaternion.Euler(0, 110, 0);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
 }
+
