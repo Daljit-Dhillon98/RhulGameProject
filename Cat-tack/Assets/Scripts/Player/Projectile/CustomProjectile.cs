@@ -12,17 +12,16 @@ public class CustomProjectile : MonoBehaviour
         velocity = initialVelocity;
     }
 
-    void Update()
+    void FixedUpdate() // Use FixedUpdate for physics consistency
     {
-        velocity.y += gravity * Time.deltaTime; // Apply gravity
-        transform.position += velocity * Time.deltaTime; // Update position
+        velocity.y += gravity * Time.fixedDeltaTime; // Apply gravity
+        transform.position += velocity * Time.fixedDeltaTime; // Move projectile
 
-        // Destroy if it collides with something (use a simple Raycast)
-        if (Physics.Raycast(transform.position, velocity.normalized, out RaycastHit hit, velocity.magnitude * Time.deltaTime))
+        // Destroy if it collides with something
+        if (Physics.Raycast(transform.position, velocity.normalized, out RaycastHit hit, velocity.magnitude * Time.fixedDeltaTime))
         {
-            transform.position = hit.point; // Snap to impact point
-            Destroy(this.gameObject); // Destroy projectile on impact
+            transform.position = hit.point;
+            Destroy(gameObject);
         }
     }
 }
-

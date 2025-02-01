@@ -6,10 +6,10 @@ using UnityEngine;
 public class TrajectoryVisualiser : MonoBehaviour
 {
     public int resolution = 30; // Number of trajectory points
-    public float timeStep = 0.05f; // Time between each step
     public float gravity = -9.81f; // Custom gravity
     public float lineWidth = 0.05f; // Width of the trajectory line
-    public Material trajectoryMaterial; // Material for rendering
+    public Material trajectoryMaterial;
+    public float heightOffset = -0.05f;
 
     private Mesh trajectoryMesh;
     private MeshFilter meshFilter;
@@ -20,12 +20,11 @@ public class TrajectoryVisualiser : MonoBehaviour
     {
         meshFilter = GetComponent<MeshFilter>();
         trajectoryMesh = new Mesh();
-        trajectoryMesh.name = "Trajectory Mesh"; // Add a name for debugging
+        trajectoryMesh.name = "Trajectory Mesh";
         meshFilter.mesh = trajectoryMesh;
 
         GetComponent<MeshRenderer>().material = trajectoryMaterial;
     }
-
 
     public void CalculateTrajectory(Vector3 startPos, Vector3 velocity)
     {
@@ -34,16 +33,19 @@ public class TrajectoryVisualiser : MonoBehaviour
         Vector3 currentVelocity = velocity;
         isDrawing = true;
 
-        for (int i = 0; i < resolution; i++)
+        float simulationTimeStep = Time.fixedDeltaTime; // Match Unity's physics timestep
+
+        trajectoryPoints.Add(transform.InverseTransformPoint(currentPosition)); // First point
+
+        for (int i = 1; i < resolution; i++) // Start at 1 to avoid duplicate first point
         {
-            trajectoryPoints.Add(transform.InverseTransformPoint(currentPosition)); // Convert to local space
-            currentVelocity.y += gravity * timeStep;
-            currentPosition += currentVelocity * timeStep;
+            currentVelocity.y += gravity * simulationTimeStep; // Apply gravity
+            currentPosition += currentVelocity * simulationTimeStep; // Update position
+            trajectoryPoints.Add(transform.InverseTransformPoint(currentPosition));
         }
 
         UpdateMesh();
     }
-
 
     public void HideTrajectory()
     {
@@ -53,11 +55,7 @@ public class TrajectoryVisualiser : MonoBehaviour
 
     private void UpdateMesh()
     {
-        if (trajectoryPoints.Count < 2)
-        {
-            Debug.LogWarning("Trajectory update skipped: Not enough points!");
-            return;
-        }
+        if (trajectoryPoints.Count < 2) return;
 
         int vertexCount = trajectoryPoints.Count * 2;
         int triangleCount = (trajectoryPoints.Count - 1) * 6;
@@ -65,12 +63,12 @@ public class TrajectoryVisualiser : MonoBehaviour
         Vector3[] vertices = new Vector3[vertexCount];
         int[] triangles = new int[triangleCount];
 
-        Debug.Log($"Generating trajectory mesh with {trajectoryPoints.Count} points...");
+        Vector3 heightOffsetVector = new Vector3(0, heightOffset, 0); // Adjustable height offset
 
         for (int i = 0; i < trajectoryPoints.Count; i++)
         {
-            Vector3 point = trajectoryPoints[i] * 10f; // Scale up the positions
-            Vector3 rightOffset = Vector3.right * (lineWidth * 10f);
+            Vector3 point = trajectoryPoints[i] + heightOffsetVector; // Apply height offset
+            Vector3 rightOffset = Vector3.right * lineWidth;
 
             vertices[i * 2] = point + rightOffset;
             vertices[i * 2 + 1] = point - rightOffset;
@@ -96,15 +94,8 @@ public class TrajectoryVisualiser : MonoBehaviour
         trajectoryMesh.RecalculateBounds();
         trajectoryMesh.RecalculateNormals();
 
-        //Force Unity to refresh the mesh
+        // Force Unity to refresh the mesh
         meshFilter.mesh = null;
         meshFilter.mesh = trajectoryMesh;
-
-
-        Debug.Log($"Trajectory mesh assigned: {trajectoryMesh.vertexCount} vertices.");
     }
 }
-
-
-
-
