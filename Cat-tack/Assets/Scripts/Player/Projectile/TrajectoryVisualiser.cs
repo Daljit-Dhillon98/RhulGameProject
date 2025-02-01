@@ -9,6 +9,7 @@ public class TrajectoryVisualiser : MonoBehaviour
     public float gravity = -9.81f; // Custom gravity
 
     private List<Vector3> trajectoryPoints = new List<Vector3>();
+    private bool isDrawing = false; // Flag to control Gizmo rendering
 
     // Calculate the trajectory and store the points
     public void CalculateTrajectory(Vector3 startPos, Vector3 velocity)
@@ -16,6 +17,7 @@ public class TrajectoryVisualiser : MonoBehaviour
         trajectoryPoints.Clear();
         Vector3 currentPosition = startPos;
         Vector3 currentVelocity = velocity;
+        isDrawing = true; // Enable drawing
 
         for (int i = 0; i < resolution; i++)
         {
@@ -25,10 +27,16 @@ public class TrajectoryVisualiser : MonoBehaviour
         }
     }
 
+    public void HideTrajectory()
+    {
+        isDrawing = false; // Disable drawing
+        trajectoryPoints.Clear(); // Clear stored points
+    }
+
     // Custom trajectory rendering without LineRenderer
     private void OnDrawGizmos()
     {
-        if (trajectoryPoints.Count < 2) return;
+        if (!isDrawing || trajectoryPoints.Count < 2) return; // Don't draw if disabled
 
         Gizmos.color = Color.red;
         for (int i = 0; i < trajectoryPoints.Count - 1; i++)
@@ -37,4 +45,5 @@ public class TrajectoryVisualiser : MonoBehaviour
         }
     }
 }
+
 

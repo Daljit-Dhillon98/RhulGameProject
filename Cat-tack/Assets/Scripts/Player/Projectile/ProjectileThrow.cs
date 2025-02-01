@@ -30,11 +30,13 @@ public class ProjectileThrow : MonoBehaviour
         {
             LaunchProjectile();
             isAiming = false;
+            trajectoryVisualiser.HideTrajectory(); // Hide after throwing
         }
 
         if (Input.GetMouseButtonDown(1)) // Cancel throw
         {
             isAiming = false;
+            trajectoryVisualiser.HideTrajectory(); // Hide after cancelling
         }
     }
 
