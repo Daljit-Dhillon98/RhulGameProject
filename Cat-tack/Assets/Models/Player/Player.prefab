@@ -1093,9 +1093,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b57d161f847c59141943cd31085b42fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 2538914852586814733, guid: 083c14e4a97ddc2459367a58f390a781, type: 3}
   launchPoint: {fileID: 7797733271039047603}
   throwStrength: 15
+  inventory: {fileID: 0}
+  rockPrefab: {fileID: 7878135609164569214, guid: 1c8a5a98bd24b9d418b7ed5ab75f040c, type: 3}
+  glassBottlePrefab: {fileID: 4362144952478099598, guid: 03eefd0825fe36744aad7285cb255cce, type: 3}
   trajectoryVisualiser: {fileID: 4141723650352466059}
 --- !u!1001 &8808069408896192633
 PrefabInstance:
