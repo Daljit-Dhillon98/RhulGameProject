@@ -8,13 +8,28 @@ public class ProjectileInventory : MonoBehaviour
     private List<string> availableProjectiles = new List<string> { "Rock", "GlassBottle" }; // Default types
     private int selectedProjectileIndex = 0;
 
+    public GameObject projectileUI; // Drag and drop the "Projectiles" parent GameObject in the Inspector
+    private Dictionary<string, GameObject> projectileUIElements = new Dictionary<string, GameObject>();
+
     void Start()
     {
+        // Initialize projectile UI elements dynamically
+        if (projectileUI != null)
+        {
+            foreach (Transform child in projectileUI.transform)
+            {
+                projectileUIElements[child.name] = child.gameObject;
+            }
+        }
+
         // Initialize projectile counts
         foreach (string projectile in availableProjectiles)
         {
             projectileCounts[projectile] = 0;
         }
+
+        // Ensure the correct projectile UI is shown at the start
+        UpdateUI(availableProjectiles[selectedProjectileIndex]);
     }
 
     void Update()
@@ -47,13 +62,34 @@ public class ProjectileInventory : MonoBehaviour
     // Handles scrolling to switch projectiles
     private void HandleProjectileSwitching()
     {
+        bool switched = false;
+
         if (Input.GetAxis("Mouse ScrollWheel") > 0f)
         {
             selectedProjectileIndex = (selectedProjectileIndex + 1) % availableProjectiles.Count;
+            switched = true;
         }
         else if (Input.GetAxis("Mouse ScrollWheel") < 0f)
         {
             selectedProjectileIndex = (selectedProjectileIndex - 1 + availableProjectiles.Count) % availableProjectiles.Count;
+            switched = true;
+        }
+
+        // Update the UI when switching projectiles
+        if (switched)
+        {
+            UpdateUI(availableProjectiles[selectedProjectileIndex]);
+        }
+    }
+
+    // Dynamically updates UI visibility based on selected projectile
+    private void UpdateUI(string active)
+    {
+        foreach (var entry in projectileUIElements)
+        {
+            bool isActive = entry.Key == active;
+            entry.Value.SetActive(isActive);
+            Debug.Log($"Setting {entry.Key} UI to {isActive}");
         }
     }
 
@@ -62,4 +98,3 @@ public class ProjectileInventory : MonoBehaviour
         return availableProjectiles[selectedProjectileIndex];
     }
 }
-
