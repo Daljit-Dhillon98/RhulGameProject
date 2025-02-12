@@ -868,6 +868,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9095146422609672419}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3266845510133373433}
   m_SourcePrefab: {fileID: 100100000, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
 --- !u!95 &2770546074192213907 stripped
 Animator:
@@ -1095,10 +1098,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   launchPoint: {fileID: 7797733271039047603}
   throwStrength: 15
-  inventory: {fileID: 0}
+  inventory: {fileID: 3266845510133373433}
   rockPrefab: {fileID: 7878135609164569214, guid: 1c8a5a98bd24b9d418b7ed5ab75f040c, type: 3}
   glassBottlePrefab: {fileID: 7829216475633857801, guid: 1fc12760133236947a8660aee551c28c, type: 3}
   trajectoryVisualiser: {fileID: 4141723650352466059}
+--- !u!114 &3266845510133373433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924173489537677139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 920e6443f5bebf148a801791ade3c17c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectileUI: {fileID: 0}
 --- !u!1001 &8808069408896192633
 PrefabInstance:
   m_ObjectHideFlags: 0
