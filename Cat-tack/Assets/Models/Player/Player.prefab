@@ -1097,7 +1097,7 @@ MonoBehaviour:
   throwStrength: 15
   inventory: {fileID: 0}
   rockPrefab: {fileID: 7878135609164569214, guid: 1c8a5a98bd24b9d418b7ed5ab75f040c, type: 3}
-  glassBottlePrefab: {fileID: 4362144952478099598, guid: 03eefd0825fe36744aad7285cb255cce, type: 3}
+  glassBottlePrefab: {fileID: 7829216475633857801, guid: 1fc12760133236947a8660aee551c28c, type: 3}
   trajectoryVisualiser: {fileID: 4141723650352466059}
 --- !u!1001 &8808069408896192633
 PrefabInstance:
