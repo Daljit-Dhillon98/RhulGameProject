@@ -31,6 +31,12 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadSceneAsync(3);
     }
 
+    public void LoadDebug()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        SceneManager.LoadSceneAsync(4);
+    }
+
     // Method to trigger LoadScore after a delay
     public void LoadScoreWithDelay()
     {
