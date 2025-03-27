@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Score : MonoBehaviour
 {
@@ -8,12 +9,34 @@ public class Score : MonoBehaviour
     private int wrongKey = 0;
     private int time = 0; // In seconds
     private int caught = 0;
+    private int commonCol = 0;
+    private int rareCol = 0;
+    private int ultraCol = 0;
     private const int initialScore = 500000;
     private const int timePenalty = 2000; // Penalty every 10 seconds
     private const int actionPenalty = 5000; // Penalty per wrong key or glass walked
     private int currentScore = 0;
     private int highScore = 0;
     public bool countTime;
+    private TextMeshProUGUI currentScoreText;
+    private System.Action updateLogic;
+
+
+    private void Awake()
+    {
+        GameObject scoreObj = GameObject.Find("Canvas/NoteUI/CurrentScore");
+
+        if (scoreObj != null)
+        {
+            currentScoreText = scoreObj.GetComponent<TextMeshProUGUI>();
+            updateLogic = () => ShowCurrent();
+        }
+    }
+
+    private void Update()
+    {
+        updateLogic?.Invoke(); // Only updates text if delegate is set
+    }
 
     private void Start()
     {
@@ -35,6 +58,21 @@ public class Score : MonoBehaviour
     public void IncrementGlassWalked()
     {
         glassWalked++;
+    }
+
+    public void IncrementScoreCollectible(string type)
+    {
+        switch (type) {
+            case ("Rare"):
+                rareCol++;
+                break;
+            case ("Ultra"):
+                ultraCol++;
+                break;
+            default:
+                commonCol++;
+                break;
+        }
     }
 
     public void IncrementWrongKey()
@@ -62,8 +100,9 @@ public class Score : MonoBehaviour
         int timeScore = initialScore - (time / 10) * timePenalty;
         int penalties = (glassWalked + wrongKey) * actionPenalty;
         int caughtPenalty = caught * 300000;
+        int collectibleBonus = (commonCol * 5000) + (rareCol * 20000) + (ultraCol * 50000);
 
-        currentScore = Mathf.Max(0, timeScore - penalties - caughtPenalty); // Ensure score is not negative
+        this.currentScore = Mathf.Max(0, timeScore - penalties - caughtPenalty + collectibleBonus); // Ensure score is not negative
 
         SaveHighScore();
 
@@ -126,4 +165,11 @@ public class Score : MonoBehaviour
     {
         return highScore;
     }
+
+    public void ShowCurrent()
+    {
+        currentScoreText.text = $"Current Score: {CalculateTotalScore()}";
+        Debug.Log($"Player High Score: {currentScore}");
+    }
+
 }

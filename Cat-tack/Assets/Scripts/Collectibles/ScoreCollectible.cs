@@ -6,7 +6,7 @@ public class ScoreCollectible : Collectible
 {
     private AudioSource audioSource;
     private Score score;
-    public int scoreValue = 1000;
+    private string scoreColType;
 
     public void SetAudio(AudioSource sound)
     {
@@ -18,13 +18,17 @@ public class ScoreCollectible : Collectible
         this.score = score;
     }
 
+    public void SetScoreType(string type)
+    {
+        this.scoreColType = type;
+    }
+
     public override void Collect()
     {
         if (audioSource != null)
             audioSource.Play();
 
-        Debug.Log($"Score collectible collected! +{scoreValue} points.");
-        score.IncrementGlassWalked(); // Or create a new method like IncrementScoreCollectibles if you'd prefer.
+        score.IncrementScoreCollectible(scoreColType); // Or create a new method like IncrementScoreCollectibles if you'd prefer.
 
         // Destroy the visual GameObject elsewhere (in the assigner)
     }

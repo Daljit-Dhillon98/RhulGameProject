@@ -12,6 +12,7 @@ public class ScoreCollectibleAssigner : MonoBehaviour
     private bool playerIsNear = false;
     private Animator playerAnim;
     private Score score;
+    private string scoreColType;
     private TextMeshProUGUI infoText;
     private TextMeshProUGUI actionText;
 
@@ -21,6 +22,19 @@ public class ScoreCollectibleAssigner : MonoBehaviour
         playerAnim = GameObject.Find("Player").GetComponent<Animator>();
         score = FindObjectOfType<Score>();
         assignedCollectible.SetScore(score);
+
+        switch (gameObject.tag) {
+            case ("Rare"):
+                this.scoreColType = "Rare";
+                break;
+            case ("Ultra"):
+                this.scoreColType = "Ultra";
+                break;
+            default:
+                this.scoreColType = "Common";
+                break;
+        }
+        assignedCollectible.SetScoreType(scoreColType);
 
         AudioManager = GameObject.Find("AudioManager");
         if (AudioManager != null)
