@@ -6,8 +6,10 @@ public class SpawnCollectibles : MonoBehaviour
 {
     public GameObject Note; // The note Object to spawn
     public GameObject Key; // The key Object to spawn
+    public GameObject ScoreCollectible; // The score collectible to spawn
     private int maxNotes = 3; // Maximum number of notes to spawn
     private int maxKeys = 9; // Maximum number of keys to spawn
+    private int maxScoreCollectibles = 5; // Maximum number of collectibles to spawn
 
     void Start()
     {
@@ -17,13 +19,20 @@ public class SpawnCollectibles : MonoBehaviour
         // Find all spawn points with the key specific tag
         GameObject[] keySpawnPoints = GameObject.FindGameObjectsWithTag("KeySpawnPoint");
 
-        // Shuffle the note spawn points to randomize selection
+        // Find all spawn points with the score specific tag
+        GameObject[] scorePoints = GameObject.FindGameObjectsWithTag("ScoreSpawnPoint");
+
+        // Shuffle the note spawn points to randomise selection
         List<GameObject> shuffledNoteSpawnPoints = new List<GameObject>(noteSpawnPoints);
         ShuffleList(shuffledNoteSpawnPoints);
 
-        // Shuffle the key spawn points to randomize selection
+        // Shuffle the key spawn points to randomise selection
         List<GameObject> shuffledKeySpawnPoints = new List<GameObject>(keySpawnPoints);
         ShuffleList(shuffledKeySpawnPoints);
+
+        // Shuffle the score spawn points to randomise selection
+        List<GameObject> shuffledScorePoints = new List<GameObject>(scorePoints);
+        ShuffleList(shuffledScorePoints);
 
         // Spawn objects at the first `maxNotes` spawn points
         for (int i = 0; i < maxNotes && i < shuffledNoteSpawnPoints.Count; i++)
@@ -35,6 +44,12 @@ public class SpawnCollectibles : MonoBehaviour
         for (int j = 0; j < maxKeys && j < shuffledKeySpawnPoints.Count; j++)
         {
             Instantiate(Key, shuffledKeySpawnPoints[j].transform.position, Quaternion.identity);
+        }
+
+        // Spawn objects at the first `score` spawn points
+        for (int i = 0; i < maxScoreCollectibles && i < shuffledScorePoints.Count; i++)
+        {
+            Instantiate(ScoreCollectible, shuffledScorePoints[i].transform.position, Quaternion.identity);
         }
     }
 
