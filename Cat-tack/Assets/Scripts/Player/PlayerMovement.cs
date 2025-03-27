@@ -38,7 +38,6 @@ public class PlayerMovement : MonoBehaviour
             if (noInput)
             {
                 motor.OnInputStopped();
-                Debug.Log("input stopped");
             }
         }
     }
