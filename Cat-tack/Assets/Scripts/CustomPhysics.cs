@@ -10,13 +10,17 @@ public class CustomPhysics : MonoBehaviour
     public float groundCheckDistance = 0.2f;
 
     [Header("Step Settings")]
-    public float stepHeight = 0.3f;          // Max height the player can step up
-    public float stepForwardDistance = 0.5f; // Distance forward to check for steps
-    public int stepRays = 3;                 // Number of rays to check for steps
+    public float stepHeight = 0.3f;
+    public float stepForwardDistance = 0.5f;
+    public int stepRays = 3;
+
+    [Header("Anti-Slide Settings")]
+    public float antiSlideStrength = 0.05f;
 
     private Vector3 velocity;
     private bool isGrounded;
     private bool lockY = false;
+    private Vector3 lastMoveDir = Vector3.zero;
 
     private Transform playerTransform;
 
@@ -38,7 +42,8 @@ public class CustomPhysics : MonoBehaviour
 
         if (direction.magnitude > 0.01f)
         {
-            lockY = false; // Unlock Y when moving
+            lockY = false;
+            lastMoveDir = direction.normalized;
             TryStep(direction.normalized);
         }
 
@@ -98,11 +103,26 @@ public class CustomPhysics : MonoBehaviour
                     if (stepY > playerY && stepY - playerY <= stepHeight)
                     {
                         playerTransform.position = new Vector3(playerTransform.position.x, stepY, playerTransform.position.z);
-                        lockY = true; // Freeze vertical movement if player stops mid-step
+                        lockY = true;
                         return;
                     }
                 }
             }
+        }
+    }
+
+    public void OnInputStopped()
+    {
+        if (lockY)
+        {
+            Stop();
+            Vector3 newPos = new Vector3(
+                playerTransform.position.x,
+                playerTransform.position.y,
+                playerTransform.position.z
+            );
+
+            playerTransform.position = newPos;
         }
     }
 
