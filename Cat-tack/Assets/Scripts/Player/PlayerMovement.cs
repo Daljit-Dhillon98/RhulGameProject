@@ -17,7 +17,6 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         motor = GetComponent<CustomPhysics>();
-
         input ??= new PlayerInput();
 
         if (cameraTransform == null)
@@ -31,6 +30,16 @@ public class PlayerMovement : MonoBehaviour
         if (canMove)
         {
             HandleInput();
+
+            // Detect input stop and notify physics
+            bool noInput = Mathf.Abs(input.GetAxis("Horizontal")) < 0.01f &&
+                           Mathf.Abs(input.GetAxis("Vertical")) < 0.01f;
+
+            if (noInput)
+            {
+                motor.OnInputStopped();
+                Debug.Log("input stopped");
+            }
         }
     }
 
@@ -63,7 +72,6 @@ public class PlayerMovement : MonoBehaviour
         right.Normalize();
 
         movementDirection = (forward * moveZ + right * moveX).normalized;
-
         playerAnim.SetBool("Walk", movementDirection.magnitude > 0.1f);
     }
 
