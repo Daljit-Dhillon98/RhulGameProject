@@ -352,7 +352,7 @@ MonoBehaviour:
   gravity: -9.81
   lineWidth: 0.2
   trajectoryMaterial: {fileID: 2100000, guid: 1cecf61058fbf064e8606ec1ab7e8fe3, type: 2}
-  heightOffset: 3
+  heightOffset: -3
 --- !u!33 &4858846377692221212
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -739,27 +739,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.10025779
+      value: 0.1002578
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.10025779
+      value: 0.10026
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.10025779
+      value: 0.1002578
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -46.40833
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 144.40396
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -43.80024
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       propertyPath: m_LocalRotation.w
@@ -871,6 +871,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3266845510133373433}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6928743928545300459}
   m_SourcePrefab: {fileID: 100100000, guid: 843bb4955a02a8b49b9237e90d1a0fff, type: 3}
 --- !u!95 &2770546074192213907 stripped
 Animator:
@@ -982,8 +985,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -1115,6 +1118,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectileUI: {fileID: 0}
+--- !u!114 &6928743928545300459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8924173489537677139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be7ab1b22c6a6148a813a4b95a6bb02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gravity: -9.81
+  groundCheckDistance: 0.3
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  stairsLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  stepHeight: 0.5
+  stepForwardDistance: 1
+  stepRays: 5
+  antiSlideStrength: 3
+  wallHeightThreshold: 1
+  bodyRadius: 0.3
 --- !u!1001 &8808069408896192633
 PrefabInstance:
   m_ObjectHideFlags: 0
