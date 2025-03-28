@@ -132,7 +132,6 @@ GameObject:
   m_Component:
   - component: {fileID: 45735272}
   - component: {fileID: 45735274}
-  - component: {fileID: 45735273}
   m_Layer: 0
   m_Name: Spawner
   m_TagString: Untagged
@@ -155,19 +154,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1662401165}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &45735273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 45735271}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ab7249707fac7e49b1a2ddc733d338f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  countTime: 1
 --- !u!114 &45735274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,7 +1035,15 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1045113750053848025, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1045113750053848025, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
       propertyPath: m_ImplicitCom
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1045113750053848025, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
+      propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1903045594614996734, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
