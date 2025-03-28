@@ -4322,18 +4322,18 @@ MonoBehaviour:
   - {fileID: 52646074}
   - {fileID: 976381983}
   - {fileID: 1834198533}
-  - {fileID: 448151389}
-  - {fileID: 448151389}
-  - {fileID: 448151389}
+  - {fileID: 859941082}
+  - {fileID: 1814919278}
+  - {fileID: 1320834432}
   - {fileID: 448151389}
   dynamicTypewriterEffects:
   - {fileID: 282652115}
   - {fileID: 1121368200}
   - {fileID: 554170140}
   - {fileID: 663120831}
-  - {fileID: 1901355278}
-  - {fileID: 1901355278}
-  - {fileID: 1901355278}
+  - {fileID: 1127041098}
+  - {fileID: 1929742033}
+  - {fileID: 2143007190}
   - {fileID: 1901355278}
 --- !u!1 &1594960450
 GameObject:
