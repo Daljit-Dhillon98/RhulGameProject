@@ -6,8 +6,13 @@ public class CustomPhysics : MonoBehaviour
 {
     [Header("General Settings")]
     public float gravity = -9.81f;
-    public LayerMask groundLayer;
     public float groundCheckDistance = 0.2f;
+
+    [Header("Layer Settings")]
+    public LayerMask groundLayer;
+    public LayerMask stairsLayer;
+    public LayerMask wallLayer;
+
 
     [Header("Step Settings")]
     public float stepHeight = 0.3f;
@@ -21,6 +26,9 @@ public class CustomPhysics : MonoBehaviour
     private bool isGrounded;
     private bool lockY = false;
     private Vector3 lastMoveDir = Vector3.zero;
+
+    public float wallHeightThreshold = 0.5f; // anything above this is a wall
+    public float bodyRadius = 0.3f; // width of the player body
 
     private Transform playerTransform;
 
@@ -36,19 +44,61 @@ public class CustomPhysics : MonoBehaviour
 
     public void Move(Vector3 direction, float speed)
     {
-        Vector3 move = direction * speed;
-        velocity.x = move.x;
-        velocity.z = move.z;
-
         if (direction.magnitude > 0.01f)
         {
             lockY = false;
             lastMoveDir = direction.normalized;
-            TryStep(direction.normalized);
+
+            // Only move forward if we didn't step or stepped successfully
+            bool stepped = TryStep(direction.normalized, speed);
+
+            if (!stepped)
+            {
+                Vector3 move = direction * speed;
+                velocity.x = move.x;
+                velocity.z = move.z;
+
+                playerTransform.position += new Vector3(velocity.x, 0, velocity.z) * Time.deltaTime;
+            }
+        }
+    }
+
+
+    private bool BlockedByWall(Vector3 direction, float distance)
+    {
+        Vector3 origin = playerTransform.position + Vector3.up * 0.05f;
+
+        if (Physics.Raycast(origin, direction, out RaycastHit hit, distance + bodyRadius))
+        {
+            GameObject hitObject = hit.collider.gameObject;
+
+            // If it's a wall — immediately block
+            if ((wallLayer.value & (1 << hitObject.layer)) != 0)
+            {
+                return true;
+            }
+
+            // If it's stairs, try to step — we’ll handle that in TryStep separately
+            if ((stairsLayer.value & (1 << hitObject.layer)) != 0)
+            {
+                Vector3 stepCheckOrigin = hit.point + Vector3.up * wallHeightThreshold;
+
+                if (Physics.Raycast(stepCheckOrigin, Vector3.down, out RaycastHit stepHit, wallHeightThreshold + 0.1f, stairsLayer))
+                {
+                    float stepY = stepHit.point.y;
+                    float playerY = playerTransform.position.y;
+
+                    if (stepY - playerY > stepHeight)
+                    {
+                        return true; // stair is too high to climb then treat as wall
+                    }
+                }
+            }
         }
 
-        playerTransform.position += new Vector3(velocity.x, 0, velocity.z) * Time.deltaTime;
+        return false;
     }
+
 
     public void Decelerate(float deceleration)
     {
@@ -82,7 +132,7 @@ public class CustomPhysics : MonoBehaviour
         isGrounded = Physics.Raycast(playerTransform.position, Vector3.down, groundCheckDistance, groundLayer);
     }
 
-    private void TryStep(Vector3 moveDir)
+    private bool TryStep(Vector3 moveDir, float speed)
     {
         Vector3 origin = playerTransform.position + Vector3.up * 0.05f;
         float[] rayOffsets = new float[] { 0f, -0.2f, 0.2f };
@@ -91,25 +141,37 @@ public class CustomPhysics : MonoBehaviour
         {
             Vector3 rayOrigin = origin + Vector3.Cross(Vector3.up, moveDir) * offset;
 
-            if (Physics.Raycast(rayOrigin, moveDir, out RaycastHit hit, stepForwardDistance, groundLayer))
+            if (Physics.Raycast(rayOrigin, moveDir, out RaycastHit hit, stepForwardDistance, stairsLayer))
             {
-                Vector3 stepUpOrigin = new Vector3(hit.point.x, hit.point.y + stepHeight + 0.01f, hit.point.z);
+                Vector3 stepUpOrigin = hit.point + moveDir * 0.05f + Vector3.up * (stepHeight + 0.01f);
 
-                if (Physics.Raycast(stepUpOrigin, Vector3.down, out RaycastHit stepHit, stepHeight + 0.1f, groundLayer))
+                if (Physics.Raycast(stepUpOrigin, Vector3.down, out RaycastHit stepHit, stepHeight + 0.1f, groundLayer | stairsLayer))
                 {
                     float stepY = stepHit.point.y;
                     float playerY = playerTransform.position.y;
+                    float deltaY = stepY - playerY;
 
-                    if (stepY > playerY && stepY - playerY <= stepHeight)
+                    if (deltaY > 0 && deltaY <= stepHeight)
                     {
-                        playerTransform.position = new Vector3(playerTransform.position.x, stepY, playerTransform.position.z);
+                        // Step up + move forward
+                        Vector3 stepForward = moveDir * speed * Time.deltaTime;
+                        playerTransform.position = new Vector3(
+                            playerTransform.position.x + stepForward.x,
+                            stepY,
+                            playerTransform.position.z + stepForward.z
+                        );
                         lockY = true;
-                        return;
+                        return true;
                     }
                 }
             }
         }
+
+        return false;
     }
+
+
+
 
     public void OnInputStopped()
     {
