@@ -145,15 +145,14 @@ public class CustomPhysics : MonoBehaviour
             {
                 Vector3 stepUpOrigin = hit.point + moveDir * 0.05f + Vector3.up * (stepHeight + 0.01f);
 
-                if (Physics.Raycast(stepUpOrigin, Vector3.down, out RaycastHit stepHit, stepHeight + 0.1f, groundLayer | stairsLayer))
+                // Primary downward check (stair or ground top)
+                if (Physics.Raycast(stepUpOrigin, Vector3.down, out RaycastHit stepHit, stepHeight + 0.2f, groundLayer | stairsLayer))
                 {
                     float stepY = stepHit.point.y;
                     float playerY = playerTransform.position.y;
-                    float deltaY = stepY - playerY;
 
-                    if (deltaY > 0 && deltaY <= stepHeight)
+                    if (stepY > playerY && stepY - playerY <= stepHeight)
                     {
-                        // Step up + move forward
                         Vector3 stepForward = moveDir * speed * Time.deltaTime;
                         playerTransform.position = new Vector3(
                             playerTransform.position.x + stepForward.x,
@@ -164,11 +163,32 @@ public class CustomPhysics : MonoBehaviour
                         return true;
                     }
                 }
+                else
+                {
+                    // Fallback: look ahead and catch ground surface for final landing
+                    Vector3 forwardStep = stepUpOrigin + moveDir * 0.2f;
+
+                    if (Physics.Raycast(forwardStep, Vector3.down, out RaycastHit groundHit, stepHeight + 0.5f, groundLayer))
+                    {
+                        float groundY = groundHit.point.y + 0.5f;
+                        Vector3 stepForward = moveDir * speed * Time.deltaTime;
+
+                        playerTransform.position = new Vector3(
+                            playerTransform.position.x + stepForward.x,
+                            groundY,
+                            playerTransform.position.z + stepForward.z
+                        );
+                        lockY = true;
+                        Debug.Log("[TryStep] Fallback: Snapped to ground Y + 0.5f");
+                        return true;
+                    }
+                }
             }
         }
 
         return false;
     }
+
 
 
 
