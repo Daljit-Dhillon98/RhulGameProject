@@ -114,6 +114,9 @@ public class Score : MonoBehaviour
         PlayerPrefs.SetInt("GlassWalked", glassWalked);
         PlayerPrefs.SetInt("WrongKey", wrongKey);
         PlayerPrefs.SetInt("Time", time);
+        PlayerPrefs.SetInt("commonCol", commonCol);
+        PlayerPrefs.SetInt("rareCol", rareCol);
+        PlayerPrefs.SetInt("ultraCol", ultraCol);
         PlayerPrefs.SetInt("CurrentScore", CalculateTotalScore());
         PlayerPrefs.Save(); // Ensure data is saved
     }
@@ -136,6 +139,9 @@ public class Score : MonoBehaviour
         wrongKey = PlayerPrefs.GetInt("WrongKey", 0);
         time = PlayerPrefs.GetInt("Time", 0);
         caught = PlayerPrefs.GetInt("Caught", 0);
+        commonCol = PlayerPrefs.GetInt("commonCol", 0);
+        rareCol = PlayerPrefs.GetInt("rareCol", 0);
+        ultraCol = PlayerPrefs.GetInt("ultraCol", 0);
     }
 
     public void SaveHighScore()
@@ -166,10 +172,28 @@ public class Score : MonoBehaviour
         return highScore;
     }
 
+    public int ShowTotalScore()
+    {
+        int timeScore = initialScore - (time / 10) * timePenalty;
+        int penalties = (glassWalked + wrongKey) * actionPenalty;
+        int caughtPenalty = caught * 300000;
+        int collectibleBonus = (commonCol * 5000) + (rareCol * 20000) + (ultraCol * 50000);
+
+        return Mathf.Max(0, timeScore - penalties - caughtPenalty + collectibleBonus);
+    }
+
+
     public void ShowCurrent()
     {
-        currentScoreText.text = $"Current Score: {CalculateTotalScore()}";
-        Debug.Log($"Player High Score: {currentScore}");
+        int newScore = ShowTotalScore();
+
+        if (newScore != currentScore)
+        {
+            currentScore = newScore;
+            currentScoreText.text = $"Current Score: {currentScore}";
+            Debug.Log($"Player Current Score: {currentScore}");
+        }
     }
+
 
 }
