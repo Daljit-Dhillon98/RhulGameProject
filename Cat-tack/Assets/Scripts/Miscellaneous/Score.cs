@@ -5,25 +5,37 @@ using TMPro;
 
 public class Score : MonoBehaviour
 {
+    // Penalty tracking
     private int glassWalked = 0;
     private int wrongKey = 0;
     private int time = 0; // In seconds
     private int caught = 0;
+
+    // Collectible counts
     private int commonCol = 0;
     private int rareCol = 0;
     private int ultraCol = 0;
+
+    // Score config constants
     private const int initialScore = 500000;
     private const int timePenalty = 2000; // Penalty every 10 seconds
     private const int actionPenalty = 5000; // Penalty per wrong key or glass walked
+
+    // Runtime score tracking
     private int currentScore = 0;
     private int highScore = 0;
+
+    // Toggle to enable time tracking
     public bool countTime;
+
+    // UI references
     private TextMeshProUGUI currentScoreText;
     private System.Action updateLogic;
 
 
     private void Awake()
     {
+        // Try to find the current score text in the UI
         GameObject scoreObj = GameObject.Find("Canvas/NoteUI/CurrentScore");
 
         if (scoreObj != null)
@@ -50,16 +62,19 @@ public class Score : MonoBehaviour
         LoadHighScore();
     }
 
+    // Increments the internal time counter by 1 second.
     private void IncrementTime()
     {
         time++;
     }
 
+    // Adds to the glass walked penalty counter.
     public void IncrementGlassWalked()
     {
         glassWalked++;
     }
 
+    // Increases collectible counts based on the type.
     public void IncrementScoreCollectible(string type)
     {
         switch (type) {
@@ -75,6 +90,7 @@ public class Score : MonoBehaviour
         }
     }
 
+    // Adds to the wrong key penalty counter.
     public void IncrementWrongKey()
     {
         wrongKey++;
@@ -95,6 +111,10 @@ public class Score : MonoBehaviour
         return time;
     }
 
+    /// <summary>
+    /// Calculates and returns the current total score.
+    /// Also updates the internal currentScore and saves high score if needed.
+    /// </summary>
     public int CalculateTotalScore()
     {
         int timeScore = initialScore - (time / 10) * timePenalty;
@@ -109,6 +129,7 @@ public class Score : MonoBehaviour
         return currentScore;
     }
 
+    // Saves all score-related data to PlayerPrefs.
     public void SaveScoreData()
     {
         PlayerPrefs.SetInt("GlassWalked", glassWalked);
@@ -121,18 +142,21 @@ public class Score : MonoBehaviour
         PlayerPrefs.Save(); // Ensure data is saved
     }
 
+    // Flags the player as caught and saves the status.
     public void Caught()
     {
         PlayerPrefs.SetInt("Caught", 1);
         caught = 1;
     }
 
+    // Flags the player as having escaped.
     public void Escaped()
     {
         PlayerPrefs.SetInt("Caught", 0);
         caught = 0;
     }
 
+    // Loads all score-related data from PlayerPrefs.
     public void LoadScoreData()
     {
         glassWalked = PlayerPrefs.GetInt("GlassWalked", 0);
@@ -144,9 +168,9 @@ public class Score : MonoBehaviour
         ultraCol = PlayerPrefs.GetInt("ultraCol", 0);
     }
 
+    // Saves a new high score if the current score exceeds the previous best.
     public void SaveHighScore()
     {
-        // Update the high score if the current score exceeds it
         if (currentScore > highScore)
         {
             highScore = currentScore;
@@ -156,11 +180,13 @@ public class Score : MonoBehaviour
         }
     }
 
+    // Loads the previously saved high score.
     public void LoadHighScore()
     {
         highScore = PlayerPrefs.GetInt("HighScore", 0);
     }
 
+    // Resets the high score to zero.
     public void ResetHighScore()
     {
         PlayerPrefs.SetInt("HighScore", 0);
@@ -172,6 +198,7 @@ public class Score : MonoBehaviour
         return highScore;
     }
 
+    // Calculates the current score but does not update internal state or save anything.
     public int ShowTotalScore()
     {
         int timeScore = initialScore - (time / 10) * timePenalty;
@@ -182,7 +209,7 @@ public class Score : MonoBehaviour
         return Mathf.Max(0, timeScore - penalties - caughtPenalty + collectibleBonus);
     }
 
-
+    // Updates the on-screen score text if the score has changed.
     public void ShowCurrent()
     {
         int newScore = ShowTotalScore();

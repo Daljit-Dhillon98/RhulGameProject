@@ -5,24 +5,29 @@ using TMPro;
 
 public class ScoreCollectibleAssigner : MonoBehaviour
 {
-    public IPlayerInput input;
-    public GameObject AudioManager;
-    private AudioSource scoreSound;
-    private ScoreCollectible assignedCollectible;
-    private bool playerIsNear = false;
-    private Animator playerAnim;
-    private Score score;
-    private string scoreColType;
+    public IPlayerInput input; // Optional input abstraction, currently unused
+    public GameObject AudioManager; // Reference to global audio system
+
+    private AudioSource scoreSound; // Sound to play on collection
+    private ScoreCollectible assignedCollectible; // Logic container for this collectible
+    private bool playerIsNear = false; // Tracks if player is within trigger range
+    private Animator playerAnim; // Player animation controller
+    private Score score; // Reference to Score system
+    private string scoreColType; // Type of this collectible ("Common", "Rare", "Ultra")
+
+    // UI references
     private TextMeshProUGUI infoText;
     private TextMeshProUGUI actionText;
 
     void Start()
     {
+        // Create a new logic object and configure references
         assignedCollectible = new ScoreCollectible();
         playerAnim = GameObject.Find("Player").GetComponent<Animator>();
         score = FindObjectOfType<Score>();
         assignedCollectible.SetScore(score);
 
+        // Determine collectible type based on GameObject tag
         switch (gameObject.tag) {
             case ("Rare"):
                 this.scoreColType = "Rare";
@@ -36,6 +41,7 @@ public class ScoreCollectibleAssigner : MonoBehaviour
         }
         assignedCollectible.SetScoreType(scoreColType);
 
+        // Load the score sound from the AudioManager
         AudioManager = GameObject.Find("AudioManager");
         if (AudioManager != null)
         {
@@ -43,6 +49,7 @@ public class ScoreCollectibleAssigner : MonoBehaviour
             assignedCollectible.SetAudio(scoreSound);
         }
 
+        // Load reference to on-screen text UI
         GameObject canvas = GameObject.Find("Canvas");
         if (canvas != null)
         {
@@ -62,16 +69,20 @@ public class ScoreCollectibleAssigner : MonoBehaviour
 
     void Update()
     {
+        // When player is near and presses Space, collect the item
         if (playerIsNear && Input.GetKeyDown(KeyCode.Space))
         {
             playerAnim.SetTrigger("Collect?");
             assignedCollectible.Collect();
+
+            // Clear UI text
             infoText.text = $"";
             actionText.text = $"";
             Destroy(gameObject); // Destroy the collectible object
         }
     }
 
+    // Trigger when player enters collectible's proximity
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -82,6 +93,7 @@ public class ScoreCollectibleAssigner : MonoBehaviour
         }
     }
 
+    // Trigger when player leaves collectible's proximity
     void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))

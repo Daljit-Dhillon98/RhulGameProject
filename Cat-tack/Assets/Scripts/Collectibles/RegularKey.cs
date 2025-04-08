@@ -5,7 +5,7 @@ using UnityEngine;
 public class RegularKey : Collectible
 {
     private List<IKeyObserver> observers = new List<IKeyObserver>();
-    private AudioSource audioSource;
+    private AudioSource audioSource; // Audio associated with key
 
     public void AddObserver(IKeyObserver observer)
     {

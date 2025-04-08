@@ -22,13 +22,15 @@ public class CustomPhysics : MonoBehaviour
     [Header("Anti-Slide Settings")]
     public float antiSlideStrength = 0.05f;
 
+    // Movement and state tracking
     private Vector3 velocity;
     private bool isGrounded;
-    private bool lockY = false;
+    private bool lockY = false; // Locks vertical movement when stepping
     private Vector3 lastMoveDir = Vector3.zero;
 
-    public float wallHeightThreshold = 0.5f; // anything above this is a wall
-    public float bodyRadius = 0.3f; // width of the player body
+    // Wall detection thresholds
+    public float wallHeightThreshold = 0.5f;
+    public float bodyRadius = 0.3f;
 
     private Transform playerTransform;
 
@@ -42,6 +44,7 @@ public class CustomPhysics : MonoBehaviour
         ApplyGravity();
     }
 
+    // Moves the player in the given direction, applying stair logic or blocking by walls.
     public void Move(Vector3 direction, float speed)
     {
         if (direction.magnitude > 0.01f)
@@ -63,7 +66,7 @@ public class CustomPhysics : MonoBehaviour
         }
     }
 
-
+    // Checks if movement is blocked by a wall or an unclimbable stair.
     private bool BlockedByWall(Vector3 direction, float distance)
     {
         Vector3 origin = playerTransform.position + Vector3.up * 0.05f;
@@ -99,7 +102,7 @@ public class CustomPhysics : MonoBehaviour
         return false;
     }
 
-
+    // Applies horizontal deceleration to simulate friction/drag.
     public void Decelerate(float deceleration)
     {
         velocity.x = Mathf.Lerp(velocity.x, 0, deceleration * Time.deltaTime);
@@ -108,6 +111,7 @@ public class CustomPhysics : MonoBehaviour
         playerTransform.position += new Vector3(velocity.x, 0, velocity.z) * Time.deltaTime;
     }
 
+    // Applies vertical gravity to the player if not grounded or mid-step.
     private void ApplyGravity()
     {
         CheckGround();
@@ -127,11 +131,13 @@ public class CustomPhysics : MonoBehaviour
         }
     }
 
+    // Performs a raycast to check if the player is grounded.
     private void CheckGround()
     {
         isGrounded = Physics.Raycast(playerTransform.position, Vector3.down, groundCheckDistance, groundLayer);
     }
 
+    // Attempts to step up onto stairs or nearby raised ground.
     private bool TryStep(Vector3 moveDir, float speed)
     {
         Vector3 origin = playerTransform.position + Vector3.up * 0.05f;
@@ -189,10 +195,7 @@ public class CustomPhysics : MonoBehaviour
         return false;
     }
 
-
-
-
-
+    // Called when player stops moving to prevent vertical fall during stepping.
     public void OnInputStopped()
     {
         if (lockY)
@@ -208,16 +211,19 @@ public class CustomPhysics : MonoBehaviour
         }
     }
 
+    // Resets all velocity values to zero.
     public void Stop()
     {
         velocity = Vector3.zero;
     }
 
+    // Returns the current velocity vector.
     public Vector3 GetVelocity()
     {
         return velocity;
     }
 
+    // Gizmo helper to visualize ground check in the Scene view.
     void OnDrawGizmosSelected()
     {
         Gizmos.color = lockY ? Color.cyan : (isGrounded ? Color.green : Color.red);
