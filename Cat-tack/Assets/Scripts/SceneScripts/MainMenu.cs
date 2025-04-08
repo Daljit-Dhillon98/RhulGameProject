@@ -48,4 +48,10 @@ public class MainMenu : MonoBehaviour
         yield return new WaitForSeconds(delay);
         LoadScore(); // Call the existing LoadScore method
     }
+
+    public void LoadWin()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        SceneManager.LoadSceneAsync(5);
+    }
 }
