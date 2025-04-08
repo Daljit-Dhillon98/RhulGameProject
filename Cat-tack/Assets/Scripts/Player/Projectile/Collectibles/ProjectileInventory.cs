@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class ProjectileInventory : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class ProjectileInventory : MonoBehaviour
 
     public GameObject projectileUI; // Drag and drop the "Projectiles" parent GameObject in the Inspector
     private Dictionary<string, GameObject> projectileUIElements = new Dictionary<string, GameObject>();
+
+    public TextMeshProUGUI projectileCountText;
+
 
     void Start()
     {
@@ -43,6 +47,7 @@ public class ProjectileInventory : MonoBehaviour
         if (projectileCounts.ContainsKey(projectileType))
         {
             projectileCounts[projectileType]++;
+            UpdateUI(availableProjectiles[selectedProjectileIndex]);
         }
     }
 
@@ -54,6 +59,7 @@ public class ProjectileInventory : MonoBehaviour
         if (projectileCounts[currentProjectile] > 0)
         {
             projectileCounts[currentProjectile]--;
+            UpdateUI(currentProjectile);
             return true;
         }
         return false; // Not enough projectiles
@@ -90,6 +96,13 @@ public class ProjectileInventory : MonoBehaviour
             bool isActive = entry.Key == active;
             entry.Value.SetActive(isActive);
             Debug.Log($"Setting {entry.Key} UI to {isActive}");
+        }
+
+        if (projectileCountText != null)
+        {
+            string current = availableProjectiles[selectedProjectileIndex];
+            int count = projectileCounts[current];
+            projectileCountText.text = $"{count}";
         }
     }
 
