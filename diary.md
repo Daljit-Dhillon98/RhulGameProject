@@ -60,3 +60,34 @@ Began the initial phases of my report, outlining the different sections and stic
 
 ### Week 11
 Wrapped up the report, covering all requirements needed. Spent considerable time creating a UML diagram and video that covered my project to a satisfactory level.
+
+########## Development through Winter break to ease workload during term time ##########
+
+### Week 15
+Enhanced collectible key visuals by pairing each with a symbolic paper note. Updated .gitignore to streamline asset handling and merged key Unity branches to unify scene logic. Spawned notes and keys procedurally using central spawn manager logic.
+
+### Week 16
+Modeled, rigged, and animated the player character in Blender, then imported and configured the model in Unity. Implemented a full customization system with UI-driven shoulder/shoe options saved across scenes. Ensured all prefabs and animation controllers functioned seamlessly with new assets.
+
+### Week 17
+Developed and integrated a scoring system complete with typewriter animations and scene transitions. Tracked player performance metrics and incorporated penalties for gameplay mistakes. Added cosmetic rewards for high scores and implemented character customization using saved preferences.
+
+####################
+
+### Week 18
+Implemented collection animations for notes and keys triggered by player interaction. Integrated a key detection system and adjusted enemy hitboxes for smoother traversal. Updated terrain prefab and ensured synchronized deployment across systems.
+
+### Week 19
+Introduced rock and bottle projectile types with full inventory tracking and pickup system. Created visual and auditory feedback for projectile impact. Extended projectile logic with AI observer pattern and trajectory visualizer based on custom gravity.
+
+### Week 21
+Refined projectile UI elements, repositioned the canvas display, and added relevant text. Integrated UI-prefab for projectile display and ensured proper synchronization with player inventory. Updated projectile prefab visuals and implemented bottle interactions.
+
+### Week 26
+Added UI buttons for scene transitions including loading and returning from debug levels. Implemented debug utilities to streamline testing workflows.
+
+### Week 27
+Overhauled the custom physics class, refining stair traversal and enforcing proper step handling. Integrated scoring visuals with collectible interactions and implemented dynamic typewriter effects. Adjusted scene layers, added test buttons for score scene access, and cleaned up class structures.
+
+### Week 29
+Finalized and refactored key classes with clear documentation. Added new prefab variants for collectible score items (common, rare, ultra) and implemented differentiated spawn logic. Introduced win condition triggers and created a system to launch the win screen both through gameplay and debug buttons.
