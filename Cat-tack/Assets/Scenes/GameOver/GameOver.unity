@@ -1333,6 +1333,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6928743928545300459, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
+      propertyPath: gravity
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7473028063813891701, guid: aa0273fe6580b5a4689b5a2253b99cd2, type: 3}
       propertyPath: m_Enabled
       value: 1
