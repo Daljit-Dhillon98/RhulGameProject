@@ -91,3 +91,4 @@ Overhauled the custom physics class, refining stair traversal and enforcing prop
 
 ### Week 29
 Finalized and refactored key classes with clear documentation. Added new prefab variants for collectible score items (common, rare, ultra) and implemented differentiated spawn logic. Introduced win condition triggers and created a system to launch the win screen both through gameplay and debug buttons.
+Finalized the report, video and other minor changes such as README
