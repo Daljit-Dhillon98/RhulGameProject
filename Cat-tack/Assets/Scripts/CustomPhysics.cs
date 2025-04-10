@@ -49,6 +49,11 @@ public class CustomPhysics : MonoBehaviour
     {
         if (direction.magnitude > 0.01f)
         {
+            if (BlockedByWall(direction, stepForwardDistance))
+            {
+                return;
+            }
+
             lockY = false;
             lastMoveDir = direction.normalized;
 
@@ -65,6 +70,7 @@ public class CustomPhysics : MonoBehaviour
             }
         }
     }
+
 
     // Checks if movement is blocked by a wall or an unclimbable stair.
     private bool BlockedByWall(Vector3 direction, float distance)
