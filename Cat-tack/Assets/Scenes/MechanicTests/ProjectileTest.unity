@@ -199,9 +199,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Note: {fileID: 0}
   Key: {fileID: 0}
-  ScoreCollectible: {fileID: 8409459952131282229, guid: 969cbeadf19262440ac90172e067e035, type: 3}
   Rock: {fileID: 7878135609164569214, guid: d85e1b11fe9ffee4eb94c4a4fc8d12b1, type: 3}
   Bottle: {fileID: 7829216475633857801, guid: d55fc85695bad054b9944756d350ccbb, type: 3}
+  CommonCollectible: {fileID: 0}
+  RareCollectible: {fileID: 0}
+  UltraCollectible: {fileID: 0}
 --- !u!1 &197906573
 GameObject:
   m_ObjectHideFlags: 0
@@ -1189,7 +1191,7 @@ GameObject:
   - component: {fileID: 1001170074}
   - component: {fileID: 1001170073}
   - component: {fileID: 1001170072}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
